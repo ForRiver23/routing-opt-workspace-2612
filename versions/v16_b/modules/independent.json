@@ -1,0 +1,51 @@
+{
+ "window_projection": {
+  "recipe": "partall",
+  "file": "window_projection.patch",
+  "sha256": "5a86cf49b55835e1b0a3f22a5d491c3ce5414997b5ab23d6ac802cabc633ad7a",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "ef6002db2e1298e00fbd04deca696ed6c151987b5dfeba5889aec448de6946b3"
+ },
+ "layout": {
+  "recipe": "odd+csr",
+  "file": "layout.patch",
+  "sha256": "d5ca2b6f9718eb3e66abfff905e8b27659c5abe89c790a19d21d61d6d20bb6ef",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "1161060e60581074e18f6b7e9ab625cb43e2eb1bf310c7a6cf471691ae2095c6"
+ },
+ "layout_and_projection": {
+  "recipe": "odd+csr+partall",
+  "file": "layout_and_projection.patch",
+  "sha256": "d8da6097bd2ec03fede8c3c826568185e972eb6d269dfdbce1596062d5505364",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "594db8dfd83f9d4b8606bd7b14ed11300f0e9a84a22b0993d0ba5e2ddd94704f"
+ },
+ "stable_projection": {
+  "recipe": "tailcsr",
+  "file": "stable_projection.patch",
+  "sha256": "9f6b557072ec424a2064296c069e95c5f80506f53d28bcbd5a4f40be715a7d27",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "f488a5ffc84e3a7e41b8bd16d3fef9245ede158099bd6052aefc90285d21fbaf"
+ },
+ "stable_layout_and_projection": {
+  "recipe": "odd+csr+tailcsr",
+  "file": "stable_layout_and_projection.patch",
+  "sha256": "b6c9179c13229525e0c6b810e791aa5020c237c955f0a764848ca72b9c66432a",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "443ec472fec68180e4a2c13e27d672c440020ffd9301ac2846d69608e4f5e3ab"
+ },
+ "tailrank": {
+  "recipe": "tailrank",
+  "file": "tailrank.patch",
+  "sha256": "675fb968a21764177d00bb1eace19f489d6c2f6d22354adf891d4977b2671dcc",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "1bec69eff6d591c382cd7e325acc528e14baad4c9a9c8e27f619b9d624ef6eba"
+ },
+ "c4_unannotated": {
+  "recipe": "odd+csr+tailcsr+tailrank",
+  "file": "c4_unannotated.patch",
+  "sha256": "2cd15f8d0b1216248ed38fe6dee6ea0ff760eb6adc703aebb4207b4df64fd196",
+  "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+  "target": "dfb54fdb91f300d758c89c695e19cdad4de25485db077182cadda291d95e97f0"
+ }
+}

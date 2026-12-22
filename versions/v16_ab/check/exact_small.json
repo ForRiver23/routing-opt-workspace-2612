@@ -1,0 +1,931 @@
+{
+ "reference": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "94eb91b25377953590e07d1d48dfab6f5c0587a4993ee816a26e265313a8e0ce",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "3d6c3e4c6dd1080433c954dea531b9dd179401915601499a9839564fb2b39a54",
+  "time": "2026-12-22T05:36:37.550192+00:00",
+  "build_seconds": 1.9059999999590218,
+  "diagnostics": 0
+ },
+ "cases": [
+  {
+   "sha256": "0d66fb31d93ae4607f2e843fa3c6f73f8ace365afde50197f05c56862c3cdf33",
+   "name": "smallN1",
+   "n": 1,
+   "permutations": 1,
+   "legal": 1,
+   "optimum": 77.8800783071405
+  },
+  {
+   "sha256": "110ee764cc3f79350fbecebeb499ffdfb9312a55bdf58bed022afba8731ac3f2",
+   "name": "small000_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "7d96126615701f4d19f2a8e019d910ff6a6b985c4ed778288ffc36e2479368e9",
+   "name": "small001_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 3,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "164c20b8972b024277e00e9ffdaf483a0e06621aec8f5c0891209ff834cad9e3",
+   "name": "small002_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 8,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "754ab1379fad2cd61a2b94bb97b4885e0834cac652c6fde43b1d76c20509e9cf",
+   "name": "small003_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 1,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "0ff601f1d02f5355fe23d110caabe9a96bf3d3861bcb069b57dfd017aced0ecf",
+   "name": "small004_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 20,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "5d015839a7566df3741978f2da4127a4b75acdd5df7999c136efca49e735ef35",
+   "name": "small005_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 2,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "7ab41cd8f1fbcaf999c98c01460bf29ee415f65e36aa6c3137ba173491acbd3c",
+   "name": "small006_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 129,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "7e3cc561383ffefab35cee14e90e0ba0e66e2aa209c01e1cf9db3fb4d60fa339",
+   "name": "small007_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 404,
+   "optimum": 0.0
+  },
+  {
+   "sha256": "16ef0f657c3858d343f3b36e1a0c53ec54e358af0f60341895c28b005062b495",
+   "name": "small008_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 2,
+   "optimum": 99.99957183098014
+  },
+  {
+   "sha256": "1e0e28c3e75b97c1c5761e8009d804dae0faf77cf7e933002b5bb067fd2ab670",
+   "name": "small009_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 6,
+   "optimum": 99.60078593655129
+  },
+  {
+   "sha256": "af91d9356b13c89593909cb19f40098e399856e01eb69328eacf07a948e257f1",
+   "name": "small010_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 24,
+   "optimum": 99.6004005844715
+  },
+  {
+   "sha256": "cb5b0d8bf5f1b05ac3a2a721d7f235007fae360f008a26ab043fe5af3afc4f3f",
+   "name": "small011_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 120,
+   "optimum": 99.79965735646661
+  },
+  {
+   "sha256": "13ebe507234f4373ae43d914da6e871299196a35b187959ba588e857f1560231",
+   "name": "small012_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 720,
+   "optimum": 85.96902584886826
+  },
+  {
+   "sha256": "64ea3396a404baa51dc9d25fba668d3c8667738e489128dfa29ad462c2a5381d",
+   "name": "small013_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 5040,
+   "optimum": 99.79942036063059
+  },
+  {
+   "sha256": "3fd1adb7dab18f02aaae02eec9c01b294e607843d9ed7f459eda4a2b628a8a51",
+   "name": "small014_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 40320,
+   "optimum": 99.79840499003107
+  },
+  {
+   "sha256": "f743f5e61611b5e1dde358c9b60fa279df1d84551e33b16c488def8ed38c0699",
+   "name": "small015_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 362880,
+   "optimum": 99.9988690218273
+  },
+  {
+   "sha256": "8bda17b9066bead168fc8e4394c09728e686335eaf0666098b22bf4a7d533b6a",
+   "name": "small016_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 24.276209401821497
+  },
+  {
+   "sha256": "dadbd67e172f61eeb712ee28ab460275ab3f9789ebe09f26460b5ea681db6db3",
+   "name": "small017_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 33.2001814886727
+  },
+  {
+   "sha256": "f8a917f1f0abe7616cb47bc458ae3317a107579e4e05f5fd1b93002227d14e9e",
+   "name": "small018_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 4,
+   "optimum": 33.04538972934754
+  },
+  {
+   "sha256": "efa95c7aa1b6307dc99c508d89d4d596b4270d9a229b11e885cd98d9f206cfd2",
+   "name": "small019_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 1,
+   "optimum": 25.709686610657172
+  },
+  {
+   "sha256": "441818a97d6f8a34c29c7446d10e04907f4f185516ecbd53eaeddb03055246e4",
+   "name": "small020_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 8,
+   "optimum": 33.94274525902475
+  },
+  {
+   "sha256": "363b9ff63925f3036dd1fdcf5a968a1cf5d022862732cb72b6a60f0ef75bea98",
+   "name": "small021_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 3,
+   "optimum": 25.416915941373553
+  },
+  {
+   "sha256": "ecbac99224ed837fb7b84cb2e9a641f0a6e2598114e141bd9539843a82e750cf",
+   "name": "small022_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 399,
+   "optimum": 32.001029265051635
+  },
+  {
+   "sha256": "088d8abcc9706cecbcaedad41508da22014e9a06792a671105ecbd8edd63de6f",
+   "name": "small023_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 292,
+   "optimum": 31.19647493434632
+  },
+  {
+   "sha256": "b7f9ce43300870667def2b42c8da52f1ecf8fe233e334376c4cab50d6fb85334",
+   "name": "small024_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 23.607283107127696
+  },
+  {
+   "sha256": "64b0cd928631fa352744edb961ddac1f7960934426c4f67c230898acb50ddf9e",
+   "name": "small025_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 22.19970263253592
+  },
+  {
+   "sha256": "84075d2ed47bcc7e758a4f9258c6842df898675e018ee36224b6323edf0c3c1e",
+   "name": "small026_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 1,
+   "optimum": 27.597217081515304
+  },
+  {
+   "sha256": "42b7d4d35c884d9c636ded1818426fdcc43a763f782418b42e5070f72cd262d8",
+   "name": "small027_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 3,
+   "optimum": 30.56387516940591
+  },
+  {
+   "sha256": "b03ad1dd847ec652cbf468f3c08083a66afaf94333f4ec19948d35f4fc9ab94b",
+   "name": "small028_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 1,
+   "optimum": 28.110808902195956
+  },
+  {
+   "sha256": "4c81ad8316c213f9a69f69fdb8d452c0ccefc665c32f10e80820e49c9e821a8d",
+   "name": "small029_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 7,
+   "optimum": 31.490878411160327
+  },
+  {
+   "sha256": "73310dd5537d4c351448d0a5625234ee32bfd2df0f3ecca478352f9d7622ed38",
+   "name": "small030_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 5,
+   "optimum": 27.50755169968201
+  },
+  {
+   "sha256": "1651641c32cfdd67f654ee1878120a4fa1107a1f6f9747cc97e6584ab0712354",
+   "name": "small031_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 27,
+   "optimum": 30.744976545948287
+  },
+  {
+   "sha256": "acf95dfa48d26394dcc4b1e00b6055c5a495b1403f4755ec7870e3e28837521c",
+   "name": "small032_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 61.15671067606506
+  },
+  {
+   "sha256": "e10182deb1c5991630ebe4310f0a54cd6c080296dac9cd4c4c11ce954c5569d2",
+   "name": "small033_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 72.43099604841906
+  },
+  {
+   "sha256": "d6555a8800b25c6f4d6fbc694d652d48dfe3c3676e714fb30a1ea403e53e044b",
+   "name": "small034_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 2,
+   "optimum": 72.52585528864059
+  },
+  {
+   "sha256": "c6b7e65ed00d5b9fd146f3895e08724fbb8642d8174ad2e7945ba7949bf5abca",
+   "name": "small035_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 2,
+   "optimum": 79.41693442544026
+  },
+  {
+   "sha256": "d9ad2f893809c68d79ee228df18573233f127463e3876f0ffcb10b5d4fda2638",
+   "name": "small036_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 48,
+   "optimum": 83.38273160437205
+  },
+  {
+   "sha256": "6ff8e937f2b11f19d2c00234a5caadadf0d1e02d128b1a90f7eee9b655787696",
+   "name": "small037_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 90,
+   "optimum": 89.48400205507536
+  },
+  {
+   "sha256": "a97fc4690f3643465b6a4c525be2b670a5a0890db7bd7895f1bd8b1ab194c61b",
+   "name": "small038_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 384,
+   "optimum": 89.17322085275882
+  },
+  {
+   "sha256": "3e05da745199600d4228fc72c17c620086d6af366eb01723623252834b243f7f",
+   "name": "small039_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 84,
+   "optimum": 85.88390505910965
+  },
+  {
+   "sha256": "86de9b2c56cd59de84be16fb6651f78da5a234215c51f845b6cea77b0e5680c3",
+   "name": "small040_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 33.86131748469802
+  },
+  {
+   "sha256": "062fba471bb1c6d13cc3ce006922109afd24314a4f968641b465e42437bf83ee",
+   "name": "small041_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 4,
+   "optimum": 34.18852588840411
+  },
+  {
+   "sha256": "cb14521f238f1cce103880453ffe625670e70982867b55c4c26197cc67b30b8c",
+   "name": "small042_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 15,
+   "optimum": 38.591692958014306
+  },
+  {
+   "sha256": "1e8865b4da6ca40dcea6b5ddd303a86b84b1fd46c3fed82bbbab2d5f33ebe695",
+   "name": "small043_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 43,
+   "optimum": 33.86045782871057
+  },
+  {
+   "sha256": "f24e3dabda00460639ae7a021fde63707ad5c5b35206069715305f273e899c6a",
+   "name": "small044_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 234,
+   "optimum": 33.85669935534944
+  },
+  {
+   "sha256": "c36cd55cafd82b9ed131481b8035f7346be9ebb49153d169b02b7d14e4c183b6",
+   "name": "small045_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 4593,
+   "optimum": 39.538208767330566
+  },
+  {
+   "sha256": "763d3477b75023dcf4ae781e79e020a4b50d6b447be804e3c5bd392f58cf57f4",
+   "name": "small046_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 18331,
+   "optimum": 36.317588143801565
+  },
+  {
+   "sha256": "fd39175658bceac65731b283fb5e5ede500a5948efa139451e9baae6a04644ee",
+   "name": "small047_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 78168,
+   "optimum": 34.819646600141844
+  },
+  {
+   "sha256": "bafbd6fdc5ca67fde265028c59d4a3c23e0a29b16dd7384ea3ca26cca16cf1fa",
+   "name": "small048_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 20.260682982700235
+  },
+  {
+   "sha256": "64280c8d0e26adcef933231e2d59f4ab2dbb3b2ebe909dd18f21586bc9788237",
+   "name": "small049_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 27.42349220129603
+  },
+  {
+   "sha256": "8f21c15d9b2e39d1e2bfa4876419352949fea9ec4df1808a909a8b8e4103db1a",
+   "name": "small050_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 1,
+   "optimum": 31.460665551794698
+  },
+  {
+   "sha256": "928ecdf612f5e38c09bffa121fdade54eee868603bc5162f5b10be13fa2c4330",
+   "name": "small051_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 1,
+   "optimum": 26.800737990620956
+  },
+  {
+   "sha256": "e167b29f899d3ee5691b67a48b9044f70166ca4d10e7a10140301dc763b3093c",
+   "name": "small052_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 1,
+   "optimum": 21.397614796489076
+  },
+  {
+   "sha256": "d7333590ee106ea8eb5689812200e7f16d4dc991d4898268a28955d38572ad11",
+   "name": "small053_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 1,
+   "optimum": 27.48728505448774
+  },
+  {
+   "sha256": "37d6d901b911de15060626777f47974a1d882c65d8e19e25328cc41b215c7e5e",
+   "name": "small054_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 2,
+   "optimum": 25.347062736712026
+  },
+  {
+   "sha256": "919dc6e8b5358958502e7b31a4b52ef92e8045d38d63a0b668c0f969bc31e424",
+   "name": "small055_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 1,
+   "optimum": 23.146304223547638
+  },
+  {
+   "sha256": "1a82af6c7c7e5ff82b73019022399fe8455175e03570dde7da3dbfe2a232ccfd",
+   "name": "small056_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 36.7144417557721
+  },
+  {
+   "sha256": "00aabdb6dfa0231695b506d5b4c9e1f87a3be29e43384a521a7bcb3b4795b89c",
+   "name": "small057_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 36.64108625221595
+  },
+  {
+   "sha256": "85f2f7d5b95808dab630a79c7b3a485ae9a01dc058db66296e7f0ccb6db12c9f",
+   "name": "small058_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 1,
+   "optimum": 36.56787731305366
+  },
+  {
+   "sha256": "73bffee6c2b7985e2a27a8b6dd98d391e0fba647c99eb8f15511b4a738ea6eb1",
+   "name": "small059_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 2,
+   "optimum": 36.494814645449374
+  },
+  {
+   "sha256": "a093599c8441ddaad60b604813ff49ab9d78db2ec0f76edf126f488e64e524d6",
+   "name": "small060_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 16,
+   "optimum": 36.42189795715233
+  },
+  {
+   "sha256": "e2c238050d480b8e0cfa91302d81231e80c8f038329c1367807b070c164c5080",
+   "name": "small061_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 63,
+   "optimum": 36.34912695649568
+  },
+  {
+   "sha256": "bc5148816c4a4591a9db2e3cb2e442dc293dd0541b089710d44908b7a742ec0e",
+   "name": "small062_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 204,
+   "optimum": 36.27650135239532
+  },
+  {
+   "sha256": "6d0b4d4e519427f85c4dee9ae15de7353c5434963ecb82c160381d44c24bdd86",
+   "name": "small063_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 88,
+   "optimum": 36.20402085434875
+  },
+  {
+   "sha256": "2799053cc929072e2bf118bfaea9c2c5fd19d8c56aee1fbbcb6beeffd743bcd4",
+   "name": "small064_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 96.38735693378874
+  },
+  {
+   "sha256": "d8f22aa31579eca78b7e2a22e56073e770c6d6397fced5d334ca38470775492f",
+   "name": "small065_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 74.57904861693135
+  },
+  {
+   "sha256": "c2a0fd5629070a189b276a7e91f11fae5b383dba17cab66219f898b705ace6e6",
+   "name": "small066_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 4,
+   "optimum": 85.10061490851999
+  },
+  {
+   "sha256": "a0eb594c0b070a7202018200800b301dfbb244abf3b07cf7f3477962d2f60fd9",
+   "name": "small067_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 3,
+   "optimum": 85.35438015775541
+  },
+  {
+   "sha256": "dc4a49ffac8190deecea998c8d83af627a40cbede1b111d0c889b04ff81acc52",
+   "name": "small068_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 2,
+   "optimum": 72.8164738501821
+  },
+  {
+   "sha256": "f1a67395c2c00dec592fc6fc012847a53dfbcfeaff70b9e895d481bbf9e22cf2",
+   "name": "small069_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 86,
+   "optimum": 91.58194457016432
+  },
+  {
+   "sha256": "d41feea4eb0659c6f5c6ad9a2531b50e1e9b2ed815c79e26a507508a29d0ef40",
+   "name": "small070_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 81,
+   "optimum": 76.96128423472142
+  },
+  {
+   "sha256": "a2636845523aaa3ef3c27272249dc185555156ddc4dcc8287ebbf0c3ace6afc0",
+   "name": "small071_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 1078,
+   "optimum": 89.40277629994881
+  },
+  {
+   "sha256": "7c568d82cf23ae576853a3fb2d9272f3add8c0096999639baccd692fd918213e",
+   "name": "small072_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 2,
+   "optimum": 26.35394224817439
+  },
+  {
+   "sha256": "ed8651c0299c67d18c5de981e39670ad56ba0d1103960cbadc59c0b9e6b3f676",
+   "name": "small073_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 6,
+   "optimum": 23.46494076608097
+  },
+  {
+   "sha256": "42bfe40f38536cef71f323c7c28992ec0820675c3be93b410a7b3c132d127ee4",
+   "name": "small074_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 24,
+   "optimum": 24.699595504396758
+  },
+  {
+   "sha256": "09bd4a00448a416eb30d02327471d2a4ff6f51c134e510ed76125aa55211aa5e",
+   "name": "small075_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 120,
+   "optimum": 21.897065942719898
+  },
+  {
+   "sha256": "648a78173d5a19845b4c3fb2f0bff1548c5e3d9ecabcb3eab8091a0dfd387582",
+   "name": "small076_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 720,
+   "optimum": 29.43145946779712
+  },
+  {
+   "sha256": "c1d188ab8bb30d41d6fe073fc02e81d7b047d1885788637e885b92231484f786",
+   "name": "small077_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 5040,
+   "optimum": 31.06886604529329
+  },
+  {
+   "sha256": "278bdfd083c34b069a83cf052f8f4bec72c2b3fd68c882d2fefa4861f1f16f9d",
+   "name": "small078_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 40320,
+   "optimum": 30.881522601607145
+  },
+  {
+   "sha256": "0f4f8782d5a4f390166c3217934e8844f8673ba436f0861558d0afb5645631bb",
+   "name": "small079_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 362880,
+   "optimum": 33.5928118889359
+  },
+  {
+   "sha256": "a58723d6657ebba5da1a4d488937f175f272dfe4e238aa4e312f84ce010191a7",
+   "name": "small080_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 21.674828207251323
+  },
+  {
+   "sha256": "a1347f797134a82d9930d6f93e7b538237be99a3c2739fe8ca185a03b7a43615",
+   "name": "small081_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 28.263276328534165
+  },
+  {
+   "sha256": "ede6244b1942f16c3509120520c857b9235120f4e66f60267c8e747e9cef3865",
+   "name": "small082_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 1,
+   "optimum": 26.01901496382706
+  },
+  {
+   "sha256": "b5fad974e056d6acadfb591aea43efb6e2c22f00ef10739713e3225603d73fce",
+   "name": "small083_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 8,
+   "optimum": 30.13398718978005
+  },
+  {
+   "sha256": "3d66ec413293d781f34aed9c5c2ce0aca8b564dcf832d69840d0f2b1ed3e7258",
+   "name": "small084_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 13,
+   "optimum": 29.458073532210523
+  },
+  {
+   "sha256": "67af278815f222d4f24bf12f35590d57baec5503ebd7bfa09919a6ec28c9a65b",
+   "name": "small085_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 6,
+   "optimum": 30.52510246882346
+  },
+  {
+   "sha256": "4b41786e0349dee213c878dee4da448dafc8712f6141db25cc1b31b2ca54250c",
+   "name": "small086_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 175,
+   "optimum": 34.72660396680566
+  },
+  {
+   "sha256": "293ad34f2bc2534f81af3c64da97fb0a51b8734cc7b69ccda5064236ce6d3ab3",
+   "name": "small087_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 10,
+   "optimum": 29.711988518132472
+  },
+  {
+   "sha256": "57bbb8e0fdcea67f123c0e532c43e34d8651459600b7faf6e04d72936d6a3726",
+   "name": "small088_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 36.787944117144235
+  },
+  {
+   "sha256": "6b6cb59ad1e93e09405b53e85f5a93280f04430996469a38b973b2e49f0dcbce",
+   "name": "small089_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 18.62847259939452
+  },
+  {
+   "sha256": "df16639937d48612682d1da1b202b0c541e6865caf762dddb1f70e0edf2af1c7",
+   "name": "small090_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 4,
+   "optimum": 36.71436832696202
+  },
+  {
+   "sha256": "74208db9bf5af7d4c3d73acd278bc8076feef8c0781d3b04b0c1ff7bb8866bbf",
+   "name": "small091_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 8,
+   "optimum": 41.69290396838448
+  },
+  {
+   "sha256": "445d6733646efded82d882a4f3ed8c3932fb23c5620954df1236f5c1236fda0f",
+   "name": "small092_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 6,
+   "optimum": 32.45528357668833
+  },
+  {
+   "sha256": "aa1dec8c53fef8ac5ac9b8259af4c0ef9d1cab450be3a7b7e2a07dc4d210cb81",
+   "name": "small093_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 12,
+   "optimum": 25.73099997759541
+  },
+  {
+   "sha256": "c516a4c2500cb8d414f0245666183f57f2be19dd80d4e62b0452b7e70806c32c",
+   "name": "small094_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 4,
+   "optimum": 31.465688077930494
+  },
+  {
+   "sha256": "47a3f93e939ec1e111ff8772016284f78e1282b61847f01b9c71f4d6d0fb1b03",
+   "name": "small095_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 43,
+   "optimum": 23.009257265139134
+  },
+  {
+   "sha256": "d7cbe5bf3accbdee9d557cde9bbaacf9a72640323a3e83165629e07c2340818a",
+   "name": "small096_n2",
+   "n": 2,
+   "permutations": 2,
+   "legal": 1,
+   "optimum": 34.16574832092218
+  },
+  {
+   "sha256": "c5595e9bf23fafa27513510dde6dbada971cd4a4d827410c9b92fa81ecaa3dec",
+   "name": "small097_n3",
+   "n": 3,
+   "permutations": 6,
+   "legal": 1,
+   "optimum": 28.103960938539096
+  },
+  {
+   "sha256": "2194aaf295363af370d6e531f5f9dbb08335052fdd45562cb60337eee07b1e1b",
+   "name": "small098_n4",
+   "n": 4,
+   "permutations": 24,
+   "legal": 16,
+   "optimum": 31.30956883544998
+  },
+  {
+   "sha256": "19b809950341f1e192d449f7f3c0689bab30b5f800c0eb600b9960c866a86fbb",
+   "name": "small099_n5",
+   "n": 5,
+   "permutations": 120,
+   "legal": 8,
+   "optimum": 31.32753348476375
+  },
+  {
+   "sha256": "21e8ac3b918444abeba2af8806942ca39f3ea86791e41faf480b9ea6f2c4c9f1",
+   "name": "small100_n6",
+   "n": 6,
+   "permutations": 720,
+   "legal": 193,
+   "optimum": 30.95956786796318
+  },
+  {
+   "sha256": "047b7693dc61ba03aefe3e0e0b53006a018d6a3d6a99c076759a10fc8925e8d8",
+   "name": "small101_n7",
+   "n": 7,
+   "permutations": 5040,
+   "legal": 3339,
+   "optimum": 34.16219234020207
+  },
+  {
+   "sha256": "84cd4402cb768311f1b2838bf792135cd9559bb7ba4cc70a3b0f03dcb25262e2",
+   "name": "small102_n8",
+   "n": 8,
+   "permutations": 40320,
+   "legal": 9944,
+   "optimum": 35.211387263613744
+  },
+  {
+   "sha256": "372bdfd56ec921dd38d60b4739d6696da630ada43791aa66ad61634424b495e1",
+   "name": "small103_n9",
+   "n": 9,
+   "permutations": 362880,
+   "legal": 196801,
+   "optimum": 44.80316317332361
+  },
+  {
+   "sha256": "37efa125c7fdca5293cad3e569d706821173c3073a739d9aac4de5a0a1f2bc1e",
+   "name": "small104_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 107,
+   "optimum": 32.50513707620766
+  },
+  {
+   "sha256": "7e63a7f0bc5ee53f4a4f067a2756d72c08016a27ef2ccd5fde40f65c6beaf800",
+   "name": "small105_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 97,
+   "optimum": 30.343746349350717
+  },
+  {
+   "sha256": "1ca0981871ab1c7eb307541af21a49b92adbb313864254244850d1383796f928",
+   "name": "small106_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 26,
+   "optimum": 28.217672194452355
+  },
+  {
+   "sha256": "a1964d52f2f69fa9c30bb399a201b6f8ec10ea0f0062914bc690357364c3686b",
+   "name": "small107_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 119,
+   "optimum": 31.09916469841117
+  },
+  {
+   "sha256": "222c71b54ed330a54875ea8858fc04e2b3d9e028fb88b46de000e6f13e0f3a4f",
+   "name": "small108_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 2425,
+   "optimum": 32.998341039959485
+  },
+  {
+   "sha256": "df360df04b2e017a1757960acba6460a03fc5b9d778914741c7ee796f9d08a18",
+   "name": "small109_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 558,
+   "optimum": 33.50353429867398
+  },
+  {
+   "sha256": "a831cb4602c78182bc48fa8ab55d7c7eacf5560b1c895583906791ef534ffbb6",
+   "name": "small110_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 161,
+   "optimum": 31.741532384742808
+  },
+  {
+   "sha256": "c4ca56319891f0b2ae04de5715b7b3dc23f0ffd182eee6a9afc49bfb7040c727",
+   "name": "small111_n10",
+   "n": 10,
+   "permutations": 3628800,
+   "legal": 3253026,
+   "optimum": 42.36410139677686
+  }
+ ],
+ "total_permutations": 34348857,
+ "feasible_permutations": 4390306
+}

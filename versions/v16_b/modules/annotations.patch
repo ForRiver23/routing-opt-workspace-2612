@@ -1,0 +1,30 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -1,5 +1,5 @@
+-// CF 2291A | Multi-Agent Collaboration Routing | v15
++// CF 2291A | Multi-Agent Collaboration Routing | v16 Track B
+ // Search heuristic for directed, precedence-constrained paths.
+ // The global incumbent always uses the exact token cost and log objective.
+ // Prices, annealing penalties and cached repair values are proposal
+ // heuristics. All final windows, original DAG arcs and the budget are mandatory.
+@@ -427,8 +427,10 @@
+ 
+     NOINL void read_input() {
+         FastScanner sc;
+         N = static_cast<int>(sc.read_i64());
++        // Keep the sentinel column. Use an odd number of 64-byte lines
++        // per row to spread column accesses across cache sets (N <= 500).
+         edge_pitch = ((N + 8) & ~15) + 8;
+         L0 = sc.read_i64();
+         B = sc.read_i64();
+ 
+@@ -4258,8 +4260,9 @@
+                             int lo = std::max(pv, pv + cu - r[st.pi[pv]]);
+                             int hi = std::min(cu - 1, pv + cu - 1 - l[st.pi[cu]]);
+                             hi = st.tight_R.next_one(pv, hi) - 1;
+                             if (lo > hi || st.tight_L.next_one(hi + 1, cu) <= cu) continue;
++                            // Each suffix minimum is between 0 and N.
+                             int16_t slack[MAXN];
+                             slack[cu + 1] = N;
+                             for (int p = cu; p > lo; --p) {
+                                 slack[p] = static_cast<int16_t>(std::min<int>(slack[p + 1], p - l[st.pi[p]]));

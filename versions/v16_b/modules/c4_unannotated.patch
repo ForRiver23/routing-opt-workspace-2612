@@ -1,0 +1,313 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -269,16 +269,20 @@
+     // five links. Its absolute differences fit in 5,000, 500,000 and 120.
+     // Accumulate a path in separate fields. Only risk and gain affect the
+     // true objective. The two high fields guide proposals.
+     alignas(64) uint64_t edge_data[MAXN * MAXN]{};
++    int edge_pitch = 0;
+ 
+     Bit512 desc[MAXN], anc[MAXN], can_adj[MAXN];
+     int adj_deg_out[MAXN]{}, adj_deg_in[MAXN]{};
+     double avg_adj_deg = 0.0;
+ 
+     // Flat CSR transitive reduction graph
+     int16_t red_in_csr[MAXN * MAXN]{}, red_out_csr[MAXN * MAXN]{};
+     int32_t red_in_beg[MAXN + 1]{}, red_out_beg[MAXN + 1]{};
++    // The compact lists for move checks follow the complete lists in
++    // the same CSR buffers. Keep the original neighbor order for seeding.
++    int32_t scan_in_beg[MAXN + 1]{}, scan_out_beg[MAXN + 1]{};
+ 
+     int topo_order[MAXN]{}, topo_sz = 0, topo_rank[MAXN]{};
+     double sidney_rank[MAXN]{}, wspt_ratio[MAXN]{};
+     int wspt_ord[MAXN]{};
+@@ -378,12 +382,12 @@
+     static inline int change_heat(uint64_t word) {
+         return static_cast<int8_t>((word + (1ULL << 35) + 32768) >> 36);
+     }
+     inline void set_heat(int u, int v, int z) {
+-        auto& word = edge_data[(u << 9) | v];
++        auto& word = edge_data[u * edge_pitch + v];
+         word = (word & ~(255ULL << 36)) | (uint64_t(z) << 36);
+     }
+-    inline uint64_t edge(int u, int v) const { return edge_data[(u << 9) | v]; }
++    inline uint64_t edge(int u, int v) const { return edge_data[u * edge_pitch + v]; }
+     inline int32_t getS(int u, int v) const { return static_cast<int32_t>((edge(u, v) >> 16) & 131071); }
+     inline int32_t getR(int u, int v) const { return static_cast<int32_t>(edge(u, v) & 65535); }
+     inline double e_val(double al, int u, int v) const { return al * getS(u, v) - 0.000002 * getR(u, v); }
+ 
+@@ -423,8 +427,9 @@
+ 
+     NOINL void read_input() {
+         FastScanner sc;
+         N = static_cast<int>(sc.read_i64());
++        edge_pitch = ((N + 8) & ~15) + 8;
+         L0 = sc.read_i64();
+         B = sc.read_i64();
+ 
+         C0 = 0;
+@@ -445,14 +450,14 @@
+         U_real = Q_real + 100.0 * (N - 1);
+         inv_B = 1.0 / static_cast<double>(B);
+ 
+         for (int i = 1; i <= N; ++i) {
+-            int base = i << 9;
+-            for (int j = 1; j <= N; ++j) edge_data[base | j] = static_cast<uint64_t>(sc.read_milli()) << 16;
++            int base = i * edge_pitch;
++            for (int j = 1; j <= N; ++j) edge_data[base + j] = static_cast<uint64_t>(sc.read_milli()) << 16;
+         }
+         for (int i = 1; i <= N; ++i) {
+-            int base = i << 9;
+-            for (int j = 1; j <= N; ++j) edge_data[base | j] |= sc.read_milli();
++            int base = i * edge_pitch;
++            for (int j = 1; j <= N; ++j) edge_data[base + j] |= sc.read_milli();
+         }
+ 
+         M_orig = static_cast<int>(sc.read_i64());
+         for (int e = 0; e < M_orig; ++e) {
+@@ -739,8 +744,27 @@
+                 red_in_csr[cur_in_ptr[v]++] = static_cast<int16_t>(u);
+             }
+         }
+ 
++        // An acyclic graph has at most N*(N-1)/2 arcs. Both copies fit.
++        // Windows imply u before v if r[u] <= l[v], including equality
++        // since distinct agents cannot occupy the same position.
++        int ni = red_in_beg[N + 1], no = red_out_beg[N + 1];
++        for (int u = 1; u <= N; ++u) {
++            scan_in_beg[u] = ni;
++            scan_out_beg[u] = no;
++            for (int i = red_in_beg[u]; i < red_in_beg[u + 1]; ++i) {
++                int v = red_in_csr[i];
++                if (r[v] > l[u]) red_in_csr[ni++] = static_cast<int16_t>(v);
++            }
++            for (int i = red_out_beg[u]; i < red_out_beg[u + 1]; ++i) {
++                int v = red_out_csr[i];
++                if (r[u] > l[v]) red_out_csr[no++] = static_cast<int16_t>(v);
++            }
++        }
++        scan_in_beg[N + 1] = ni;
++        scan_out_beg[N + 1] = no;
++
+         locked_cnt = 0;
+         int64_t comp_pairs = 0;
+         int64_t total_adj = 0;
+         for (int i = 1; i <= N; ++i) {
+@@ -1448,9 +1472,9 @@
+     // immediately after learning from a continuation. The fixed-point price affects ranking only.
+     inline void quote_edge(int u, int v, double inv_QG) {
+         double quote = e_val(inv_QG, u, v) - 0.115 * (row_top_e[u] + in_peak[v]) -
+                        0.75 * (price_out[u] + price_in[v]) - 0.65 * link_credit[(u << 9) | v];
+-        uint64_t& word = edge_data[(u << 9) | v];
++        uint64_t& word = edge_data[u * edge_pitch + v];
+         int64_t value = static_cast<int64_t>(std::clamp(quote, -.249, .249) * 2097152.);
+         word = (word & ((1ULL << 44) - 1)) | (static_cast<uint64_t>(value) << 44);
+     }
+ 
+@@ -1749,17 +1773,17 @@
+     // Fast One-Sided Short-Circuit Precedence Checks & AVX2 Array Updates
+     // =========================================================================
+     FAST_TARGET inline bool can_move_right_to(const State& st, int u, int b) const {
+         if (b < l[u] || b > r[u]) return false;
+-        for (int e = red_out_beg[u], lim = red_out_beg[u + 1]; e < lim; ++e) {
++        for (int e = scan_out_beg[u], lim = scan_out_beg[u + 1]; e < lim; ++e) {
+             if (st.pos[red_out_csr[e]] <= b) return false;
+         }
+         return true;
+     }
+ 
+     FAST_TARGET inline bool can_move_left_to(const State& st, int u, int b) const {
+         if (b < l[u] || b > r[u]) return false;
+-        for (int e = red_in_beg[u], lim = red_in_beg[u + 1]; e < lim; ++e) {
++        for (int e = scan_in_beg[u], lim = scan_in_beg[u + 1]; e < lim; ++e) {
+             if (st.pos[red_in_csr[e]] >= b) return false;
+         }
+         return true;
+     }
+@@ -1986,13 +2010,13 @@
+         for (int t = 0; t < L; ++t) {
+             int x = st.pi[a + t];
+             int y = st.pi[b + t];
+             if (b + t > r[x] || a + t < l[y]) return false;
+-            for (int e = red_out_beg[x], lim = red_out_beg[x + 1]; e < lim; ++e) {
++            for (int e = scan_out_beg[x], lim = scan_out_beg[x + 1]; e < lim; ++e) {
+                 int pv = st.pos[red_out_csr[e]];
+                 if (pv >= a + L && pv <= endB) return false;
+             }
+-            for (int e = red_in_beg[y], lim = red_in_beg[y + 1]; e < lim; ++e) {
++            for (int e = scan_in_beg[y], lim = scan_in_beg[y + 1]; e < lim; ++e) {
+                 int pw = st.pos[red_in_csr[e]];
+                 if (pw >= a && pw <= b - 1) return false;
+             }
+         }
+@@ -2059,12 +2083,12 @@
+             for (int i = 0; i < k; ++i) {
+                 int x = st.pi[a + i], q = dest + i;
+                 if (q < l[x] || q > r[x]) return false;
+                 if (a > dest) {
+-                    for (int j = red_in_beg[x]; j < red_in_beg[x + 1]; ++j)
++                    for (int j = scan_in_beg[x]; j < scan_in_beg[x + 1]; ++j)
+                         if (mapped(st.pos[red_in_csr[j]]) >= q) return false;
+                 } else {
+-                    for (int j = red_out_beg[x]; j < red_out_beg[x + 1]; ++j)
++                    for (int j = scan_out_beg[x]; j < scan_out_beg[x + 1]; ++j)
+                         if (mapped(st.pos[red_out_csr[j]]) <= q) return false;
+                 }
+             }
+         }
+@@ -3443,12 +3467,12 @@
+             low = std::max(low, i + dir * ((dir > 0 ? l[v] : r[v]) - a));
+             high = std::min(high, i + dir * ((dir > 0 ? r[v] : l[v]) - a));
+             if (low > high || i > high) break;
+             if (dir > 0) {
+-                for (int e = red_in_beg[v]; e < red_in_beg[v + 1]; ++e)
++                for (int e = scan_in_beg[v]; e < scan_in_beg[v + 1]; ++e)
+                     if (st.pos[red_in_csr[e]] >= a) return;
+             } else {
+-                for (int e = red_out_beg[v]; e < red_out_beg[v + 1]; ++e)
++                for (int e = scan_out_beg[v]; e < scan_out_beg[v + 1]; ++e)
+                     if (st.pos[red_out_csr[e]] <= a) return;
+             }
+             dc += dir * (O[v] * sp - pin[v] * so);
+             so += O[v];
+@@ -4113,16 +4137,22 @@
+                             }
+                         }
+                         uint64_t bit = 1ull << (idx + 32 * int(use_out));
+                         if (tried & bit) {
+-                            continue;
++                            if (!depth || best_key > -.00020) continue;
++                            // A repeated draw can instead inspect the first
++                            // as-yet untested rank on this side of the seam.
++                            uint32_t mask = uint32_t(~(tried >> (32 * int(use_out)))) & ((1U << csz2) - 1);
++                            if (!mask) continue;
++                            idx = __builtin_ctz(mask);
++                            bit = 1ULL << (idx + 32 * int(use_out));
+                         }
+                         tried |= bit;
+                         int cu = use_out ? c : st.pos[cand_in[w_right][idx]];
+                         int pv = use_out ? st.pos[cand_out[u_left][idx]] : (c + 1);
+                         if (pv == cu + 1) continue;
+-                        __builtin_prefetch(&edge_data[(st.pi[cu] << 9) | st.pi[pv]], 0, 1);
+-                        __builtin_prefetch(&edge_data[(st.pi[pv - 1] << 9) | st.pi[cu + 1]], 0, 1);
++                        __builtin_prefetch(&edge_data[st.pi[cu] * edge_pitch + st.pi[pv]], 0, 1);
++                        __builtin_prefetch(&edge_data[st.pi[pv - 1] * edge_pitch + st.pi[cu + 1]], 0, 1);
+                         // A forward join requires either v immediately after u
+                         // or u immediately before v. Both are impossible here.
+                         if (pv > cu && l[st.pi[pv]] > cu + 1 && r[st.pi[cu]] < pv - 1) continue;
+                         {
+@@ -4137,16 +4167,16 @@
+                                     int a = lo + k - 1, b = hi + k - 1;
+                                     if (b > N || b > r[st.pi[a]] || a < l[st.pi[b]]) right = lim + 1;
+                                     else {
+                                         int y = st.pi[b], x = st.pi[a];
+-                                        for (int e = red_in_beg[y]; e < red_in_beg[y + 1]; ++e) {
++                                        for (int e = scan_in_beg[y]; e < scan_in_beg[y + 1]; ++e) {
+                                             int z = st.pos[red_in_csr[e]];
+-                                            if (z >= lo && z < hi) {
++                                            if (unsigned(z - lo) < unsigned(hi - lo)) {
+                                                 right = lim + 1;
+                                                 break;
+                                             }
+                                         }
+-                                        for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
++                                        for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
+                                             int z = st.pos[red_out_csr[e]];
+                                             if (z < hi) right = std::max(right, z - lo + 1);
+                                         }
+                                         if (k >= right) consider(lo, -k, hi);
+@@ -4156,16 +4186,16 @@
+                                     int a = lo - k, b = hi - k;
+                                     if (a < 1 || b > r[st.pi[a]] || a < l[st.pi[b]]) left = lim + 1;
+                                     else {
+                                         int y = st.pi[b], x = st.pi[a];
+-                                        for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
++                                        for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
+                                             int z = st.pos[red_out_csr[e]];
+-                                            if (z >= lo && z < hi) {
++                                            if (unsigned(z - lo) < unsigned(hi - lo)) {
+                                                 left = lim + 1;
+                                                 break;
+                                             }
+                                         }
+-                                        for (int e = red_in_beg[y]; e < red_in_beg[y + 1]; ++e) {
++                                        for (int e = scan_in_beg[y]; e < scan_in_beg[y + 1]; ++e) {
+                                             int z = st.pos[red_in_csr[e]];
+                                             if (z >= lo) left = std::max(left, hi - z);
+                                         }
+                                         if (k >= left) consider(a, -k, b);
+@@ -4196,11 +4226,11 @@
+                             for (int b = pv; b < pv + right; ++b) {
+                                 int x = st.pi[b];
+                                 if (l[x] > b - gap) break;
+                                 bool blocked = false;
+-                                for (int e = red_in_beg[x]; e < red_in_beg[x + 1]; ++e) {
++                                for (int e = scan_in_beg[x]; e < scan_in_beg[x + 1]; ++e) {
+                                     int p = st.pos[red_in_csr[e]];
+-                                    if (p > cu && p < pv) {
++                                    if (unsigned(p - cu - 1) < unsigned(gap)) {
+                                         blocked = true;
+                                         break;
+                                     }
+                                 }
+@@ -4210,11 +4240,11 @@
+                             for (int a = cu; a > cu - left; --a) {
+                                 int x = st.pi[a];
+                                 if (r[x] < a + gap) break;
+                                 bool blocked = false;
+-                                for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
++                                for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
+                                     int p = st.pos[red_out_csr[e]];
+-                                    if (p > cu && p < pv) {
++                                    if (unsigned(p - cu - 1) < unsigned(gap)) {
+                                         blocked = true;
+                                         break;
+                                     }
+                                 }
+@@ -4228,21 +4258,21 @@
+                             int lo = std::max(pv, pv + cu - r[st.pi[pv]]);
+                             int hi = std::min(cu - 1, pv + cu - 1 - l[st.pi[cu]]);
+                             hi = st.tight_R.next_one(pv, hi) - 1;
+                             if (lo > hi || st.tight_L.next_one(hi + 1, cu) <= cu) continue;
+-                            int slack[MAXN];
++                            int16_t slack[MAXN];
+                             slack[cu + 1] = N;
+                             for (int p = cu; p > lo; --p) {
+-                                slack[p] = std::min(slack[p + 1], p - l[st.pi[p]]);
++                                slack[p] = static_cast<int16_t>(std::min<int>(slack[p + 1], p - l[st.pi[p]]));
+                                 if (slack[p] <= lo - pv) {
+                                     lo = p;
+                                     break;
+                                 }
+                             }
+                             for (int b = pv; b <= hi && lo <= hi; ++b) {
+                                 int x = st.pi[b];
+                                 lo = std::max(lo, b + cu - r[x]);
+-                                for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
++                                for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
+                                     int p = st.pos[red_out_csr[e]];
+                                     if (p <= cu) lo = std::max(lo, p);
+                                 }
+                                 int len = b - pv + 1;
+@@ -4255,9 +4285,9 @@
+                         int lo = std::max(c + 1 - cap, 1);
+                         for (int b = c + 1; b <= std::min(N, c + cap) && lo <= c; ++b) {
+                             int v = st.pi[b];
+                             lo = std::max(lo, c + 1 + l[v] - b);
+-                            for (int j = red_in_beg[v]; j < red_in_beg[v + 1]; ++j) {
++                            for (int j = scan_in_beg[v]; j < scan_in_beg[v + 1]; ++j) {
+                                 int p = st.pos[red_in_csr[j]];
+                                 if (p <= c) lo = std::max(lo, p + 1);
+                             }
+                             for (int a = c; a >= lo; --a) {
+@@ -4407,9 +4437,9 @@
+                 double best_dF = -1e30;
+                 for (int b = c + 1; b <= std::min(N, c + cap) && lo <= c; ++b) {
+                     int v = st.pi[b];
+                     lo = std::max(lo, c + 1 + l[v] - b);
+-                    for (int j = red_in_beg[v]; j < red_in_beg[v + 1]; ++j) {
++                    for (int j = scan_in_beg[v]; j < scan_in_beg[v + 1]; ++j) {
+                         int p = st.pos[red_in_csr[j]];
+                         if (p <= c) lo = std::max(lo, p + 1);
+                     }
+                     for (int a = c; a >= lo; --a) {

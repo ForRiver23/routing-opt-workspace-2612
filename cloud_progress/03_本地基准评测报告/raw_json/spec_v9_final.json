@@ -1,0 +1,73 @@
+{
+  "total_points": 263.6586254752,
+  "valid": 6,
+  "count": 6,
+  "results": [
+    {
+      "valid": true,
+      "points": 69.4747856968,
+      "reason": "",
+      "cost": 2539299015568,
+      "budget": 9403599403908,
+      "G": 46503.507,
+      "E": 23.866,
+      "name": "spec01_n500_loose_atsp",
+      "time_s": 4.860854800092056
+    },
+    {
+      "valid": true,
+      "points": 50.1308510706,
+      "reason": "",
+      "cost": 5162339736117,
+      "budget": 8610054346151,
+      "G": 45923.733,
+      "E": 20.724,
+      "name": "spec02_n500_golden_corridor",
+      "time_s": 4.891569499974139
+    },
+    {
+      "valid": true,
+      "points": 33.9079029444,
+      "reason": "",
+      "cost": 7552032158032,
+      "budget": 8691979721625,
+      "G": 41602.62,
+      "E": 32.016,
+      "name": "spec03_n500_pinned_barrier_chains",
+      "time_s": 4.731497299973853
+    },
+    {
+      "valid": true,
+      "points": 35.0581587764,
+      "reason": "",
+      "cost": 305284674768,
+      "budget": 313172634559,
+      "G": 47191.58,
+      "E": 15.45,
+      "name": "spec04_n500_tight_skew_atsp",
+      "time_s": 4.790702099911869
+    },
+    {
+      "valid": true,
+      "points": 21.7618596797,
+      "reason": "",
+      "cost": 1716082935686,
+      "budget": 2574344837817,
+      "G": 25776.831,
+      "E": 234.844,
+      "name": "spec05_n500_hall_pinned_bomb",
+      "time_s": 4.701106199994683
+    },
+    {
+      "valid": true,
+      "points": 53.3250673073,
+      "reason": "",
+      "cost": 155000,
+      "budget": 1000000000,
+      "G": 190.0,
+      "E": 0.0,
+      "name": "spec06_n5_vnd_counterexample",
+      "time_s": 1.8361531998962164
+    }
+  ]
+}

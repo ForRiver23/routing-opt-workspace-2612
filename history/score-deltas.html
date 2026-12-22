@@ -1,0 +1,69 @@
+<section id="cf-pretest-a">
+  <h3>CF 2291A · 25 个初测点的分差</h3>
+  <div class="viz-controls">
+    <label class="form-label">对照版本
+      <select class="form-select" id="cf-versions">
+        <option value="10/8">v10 − v8</option>
+        <option value="10/9">v10 − v9</option>
+        <option value="9/8">v9 − v8</option>
+        <option value="8/7">v8 − v7</option>
+        <option value="7/6">v7 − v6</option>
+        <option value="6/5">v6 − v5</option>
+        <option value="5/4">v5 − v4</option>
+      </select>
+    </label>
+  </div>
+  <div id="cf-stat" class="viz-row tabular-nums" aria-live="polite"></div>
+  <div id="cf-differences" data-visualize-await-ready></div>
+</section>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+const root = document.getElementById("cf-pretest-a")
+const choice = root.querySelector("#cf-versions")
+const summary = root.querySelector("#cf-stat")
+const host = root.querySelector("#cf-differences")
+const raw = [[46.9484366002,42.4372546839,33.4551384133,31.9872471639,29.2337200996,36.8791173569,32.0729262673,39.4124851058,28.7844855032,32.7776158,45.8266992492,27.2678524261,25.2394925588,45.2713421285,42.210826482,35.625690427,32.2259936783,29.2806954597,39.3644494122,29.2808911263,40.644522252,29.1347350066,31.6809356998,47.4090764122,27.3371211376],[47.4496521476,43.2070880775,34.2092882748,32.6630472472,29.7050914868,38.1201086507,32.1149524413,39.6485985543,29.0505677193,35.9125835184,46.4118960584,27.3732599165,25.2692932037,45.8559933937,43.5500631317,36.0165881272,32.7705940747,29.8067640249,40.1475438619,29.2808911263,41.0766328598,29.5465960852,34.8922714234,47.7101430646,27.6108080295],[47.2250694057,42.9046828214,34.3570034371,32.4252721518,29.7463318643,37.7772597431,32.0924080949,39.6825810359,29.1517765668,36.0984541735,46.2838792934,27.5122445363,25.2534561135,45.8695508239,43.4972130167,35.9592061636,32.8742795962,29.888570569,40.1703365654,29.2808911263,41.0978076025,29.5538426562,34.9646565539,47.5406980696,27.751599484],[47.3693859825,43.2420412056,34.4247671325,32.6187862501,29.8585740671,38.159579235,32.1149524413,39.6971728775,29.0884828319,36.1615849502,46.6490856182,27.4792213123,25.2899439251,46.1156069826,43.694195394,35.8484921348,32.9469968004,29.9400197299,39.9795717308,29.2808911263,41.0330363733,29.6081474926,34.8871147816,47.6641576399,27.7528376633],[47.404263331,43.1714990718,34.5430015109,32.635797057,29.8586218927,38.1821895281,32.0924080949,39.6700874311,29.2173003475,36.473209815,46.5498765568,27.4742893622,25.3465803973,46.4106493607,44.0002608832,36.0712770357,33.0126304626,29.9387523418,40.1609471605,29.2808911263,41.0304672952,29.5644093932,35.624857407,47.7367906224,27.7282996896],[47.4710952267,43.1525668532,34.6006036425,32.6408635657,29.7473562194,38.4507876128,32.0924080949,39.6613063147,29.2603272644,36.1096496274,46.7770899575,27.391096674,25.3507723567,46.2375786335,43.7929624158,36.0629594765,33.0267643953,29.9245800283,40.0228231963,29.2808911263,41.1088481749,29.5284710819,35.377748131,47.7959432489,27.7611159389],[47.5726365924,43.1760250425,34.4897604378,32.8309495621,29.9902009535,37.9937244411,32.0924080949,39.5663384871,29.0658120332,36.3819527271,46.7711245133,27.5062621146,25.3775191661,46.130118421,43.7098289487,36.0622002161,32.7596156832,29.9807677235,40.0698573132,29.2808911263,41.0269542785,29.6542581817,35.5950647529,47.7525837424,27.7389978517]]
+const sign = (d, n) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d).toFixed(n)
+let view
+function draw(state) {
+  const pair = state?.modelContent?.pair
+  choice.value = Array.from(choice.options).some(o => o.value === pair) ? pair : "10/8"
+  const [u, v] = choice.value.split("/").map(Number)
+  const rows = raw[u-4].map((a, i) => {
+    const b = raw[v-4][i]
+    const delta = +(a-b).toFixed(10)
+    return {point:"#"+String(i+1).padStart(2,"0"), a, b, delta, direction:delta>0?"得分上升":"得分下降"}
+  }).sort((a,b) => a.delta-b.delta)
+  const up = rows.filter(d=>d.delta>0)
+  const down = rows.filter(d=>d.delta<0)
+  const flat = rows.filter(d=>!d.delta)
+  const net = rows.reduce((sum,d)=>sum+d.delta,0)
+  summary.textContent = "逐点合计 " + sign(net, 6) + " 分　" + up.length + " 升　" + down.length + " 降　" + flat.length + " 平"
+  const options = {
+    height:510,marginLeft:75,marginRight:53,marginTop:9,
+    x:{label:null,zero:true,grid:true},
+    y:{label:null,domain:rows.map(d=>d.point),padding:0.27},
+    color:{domain:["得分上升","得分下降"],range:["var(--green)","var(--red)"]},
+    marks:[
+      Plot.barX(rows,{x:"delta",y:"point",fill:"direction",channels:{["v"+u]:"a",["v"+v]:"b"},tip:true}),
+      Plot.ruleX([0],{stroke:"currentColor",strokeOpacity:0.48}),
+      Plot.dot(flat,{x:"delta",y:"point",fill:"currentColor",r:2}),
+      ...[down,up.concat(flat)].map((subset,i) => Plot.text(subset,{
+        y:"point",x:"delta",text:d=>sign(d.delta,3),dx:i?6:-6,textAnchor:i?"start":"end"
+      }))
+    ]
+  }
+  if (view) view.update(options)
+  else view = Plot.mount(host, options)
+}
+choice.addEventListener("change", () => {
+  const state = {modelContent:{pair:choice.value},privateContent:null}
+  draw(state)
+  window.openai?.setWidgetState?.(state).catch(()=>{})
+})
+window.addEventListener("openai:set_globals", event => {
+  const data = event.detail?.globals
+  if (data && "widgetState" in data) draw(data.widgetState)
+})
+draw(window.openai?.widgetState)
+</script>

@@ -1,0 +1,456 @@
+{
+  "version": "v12",
+  "status": "verified_locally",
+  "submitted": false,
+  "released_at_utc": "2026-12-20T07:30:46.136938+00:00",
+  "frozen_at_utc": "2026-12-20T07:04:55.666709+00:00",
+  "variant": "trim+bridge.19.10.3.6.3.1+price.75.all+speed.packed.span.one.prefix.fast+mass.23.112+guard+long+flow.dual20.bonus250.rank450.dist14",
+  "files": {
+    "solver.cpp": {
+      "sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "bytes_lf": 208925,
+      "bytes_crlf": 213680,
+      "sha256_crlf": "17de7f1b08b243529845a175ef25345dd8a1af5c218298a588a79a0b1351e4e7",
+      "ascii": true
+    },
+    "solver_submit.cpp": {
+      "sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "bytes_lf": 57820,
+      "bytes_crlf": 58011,
+      "sha256_crlf": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "ascii": true
+    }
+  },
+  "path": "D:\\XM\\nari\\比赛\\solver_submit.cpp",
+  "source_size_limit_exclusive": 65535,
+  "backups": {
+    "solver_v12_backup.cpp": {
+      "sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "bytes_lf": 208925,
+      "bytes_crlf": 213680,
+      "sha256_crlf": "17de7f1b08b243529845a175ef25345dd8a1af5c218298a588a79a0b1351e4e7",
+      "ascii": true
+    },
+    "solver_submit_v12_backup.cpp": {
+      "sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "bytes_lf": 57820,
+      "bytes_crlf": 58011,
+      "sha256_crlf": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "ascii": true
+    }
+  },
+  "v11_backups": {
+    "solver_v11_backup.cpp": {
+      "sha256": "666ecfedffadfc6f858e06ce60d97b8a71b882f866efd85a194fe4ac2f145941",
+      "bytes_lf": 242249,
+      "bytes_crlf": 247707,
+      "sha256_crlf": "4ebfa49b1acbc3fec5502be23c5351e1b3677c1505057d2aa51373599b116a10",
+      "ascii": true
+    },
+    "solver_submit_v11_backup.cpp": {
+      "sha256": "c0ab2955d8bf6bf5f8dd808f1e6b8add64be7a9b68275bdd35f33a4dddb36f87",
+      "bytes_lf": 63740,
+      "bytes_crlf": 64015,
+      "sha256_crlf": "91c6c4cf09bc86a39946651512993ab71e02fb8b19e3e68e9d1633232987ebd2",
+      "ascii": true
+    }
+  },
+  "v11_online": {
+    "id": 402868896,
+    "displayed": 906.032,
+    "exact": 906.030602469,
+    "protocol_sha256": "67f6db322532b53e8b370e9451cc43015fcaadf9f0a2bc68441f415891701526"
+  },
+  "target": "GNU C++23, GCC 14-64 MSYS2",
+  "tested_compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "score_test_flags": [
+    "-std=c++23",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-static"
+  ],
+  "build_checks": [
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc14",
+      "file": "readable",
+      "source_sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "exe_bytes": 437248,
+      "exe_sha256": "81a8395d9c2fe3e8d567be3274a5304d998c614f6c3a3ef24662c2e4e477e135",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc14",
+      "file": "submission",
+      "source_sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "exe_bytes": 437248,
+      "exe_sha256": "77910d13e6bad15cbefb2fa78044c4345daa61d57ad8d2952fc02a0eb74c21a7",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc14",
+      "file": "crlf",
+      "source_sha256": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "exe_bytes": 437248,
+      "exe_sha256": "77910d13e6bad15cbefb2fa78044c4345daa61d57ad8d2952fc02a0eb74c21a7",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc15",
+      "file": "readable",
+      "source_sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "exe_bytes": 446464,
+      "exe_sha256": "bc593aaf79104da4489d56d2ae0cbbfebcf84da46ec5103010f5ac2c9f8d2a25",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc15",
+      "file": "submission",
+      "source_sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "exe_bytes": 445952,
+      "exe_sha256": "d55bf5ca70016a8bd2673586b7ed6ee0aab803a173a79a2680adeb8231aded3d",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+      "target": "x86_64-w64-mingw32",
+      "mode": "gcc15",
+      "file": "crlf",
+      "source_sha256": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "exe_bytes": 445952,
+      "exe_sha256": "d55bf5ca70016a8bd2673586b7ed6ee0aab803a173a79a2680adeb8231aded3d",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-pipe",
+        "-s",
+        "-static"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+      "target": "x86_64-w64-windows-gnu",
+      "mode": "clang",
+      "file": "readable",
+      "source_sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-fsyntax-only"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+      "target": "x86_64-w64-windows-gnu",
+      "mode": "clang",
+      "file": "submission",
+      "source_sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-fsyntax-only"
+      ],
+      "diagnostics": 0
+    },
+    {
+      "compiler": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+      "target": "x86_64-w64-windows-gnu",
+      "mode": "clang",
+      "file": "crlf",
+      "source_sha256": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wpedantic",
+        "-O2",
+        "-fsyntax-only"
+      ],
+      "diagnostics": 0
+    }
+  ],
+  "paired_scores": {
+    "original": {
+      "n": 56,
+      "cases": "all",
+      "repeats": 5,
+      "v11": 2082.0019243347,
+      "v12": 2092.16897012272,
+      "delta": 10.167045788020005,
+      "wlt": [
+        40,
+        4,
+        12
+      ],
+      "raw_wlt": [
+        176,
+        25,
+        79
+      ],
+      "first": {
+        "solver_submit_v11_backup.cpp": 140,
+        "v12/solver_submit.cpp": 140
+      },
+      "clustered_ci": {
+        "units": 56,
+        "resamples": 20000,
+        "p025": 6.393048550700009,
+        "p975": 14.89052260678
+      }
+    },
+    "fresh": {
+      "n": 100,
+      "cases": "fresh91-94",
+      "repeats": 1,
+      "v11": 4068.6256259646,
+      "v12": 4093.5226116513,
+      "delta": 24.896985686699956,
+      "wlt": [
+        84,
+        14,
+        2
+      ],
+      "raw_wlt": [
+        84,
+        14,
+        2
+      ],
+      "first": {
+        "solver_submit_v11_backup.cpp": 50,
+        "v12/solver_submit.cpp": 50
+      },
+      "clustered_ci": {
+        "units": 25,
+        "resamples": 20000,
+        "p025": 14.873515920699909,
+        "p975": 39.45082236429998
+      }
+    },
+    "alternate": {
+      "n": 48,
+      "cases": "alt9-10",
+      "repeats": 1,
+      "v11": 1825.4497930228,
+      "v12": 1836.2605091673,
+      "delta": 10.810716144499988,
+      "wlt": [
+        44,
+        4,
+        0
+      ],
+      "raw_wlt": [
+        44,
+        4,
+        0
+      ],
+      "first": {
+        "solver_submit_v11_backup.cpp": 24,
+        "v12/solver_submit.cpp": 24
+      },
+      "clustered_ci": {
+        "units": 24,
+        "resamples": 20000,
+        "p025": 6.292807428399989,
+        "p975": 16.093999737799997
+      }
+    }
+  },
+  "timing": {
+    "n": 38,
+    "wall": 4.682903,
+    "cpu": 4.65625,
+    "peak": 31264768,
+    "slowest": "spec01_n500_loose_atsp",
+    "most_cpu": "limit10_rails_n500",
+    "largest": "limit01_ties_n500",
+    "over_wall": 0,
+    "over_cpu": 0,
+    "answers": 38
+  },
+  "max_production_peak_bytes": 31264768,
+  "verification": {
+    "distinct_holdout_inputs": 148,
+    "holdout_digest_overlap": 0,
+    "answers": 1362,
+    "official_scorer_sha256": "b667d71cbbe894311f16f688139922a632a0dd3aace1f9dc83758a8df46cd22e",
+    "independent_recomputation": "passed",
+    "secondary_official_rescore": "identical",
+    "state_recomputations": 37053019,
+    "parity_tests": 106,
+    "distinct_parity_inputs": 88,
+    "asan_ubsan_runs": 100,
+    "move_oracle": {
+      "oracle": {
+        "source": "v12/solver.cpp",
+        "sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+        "driver_sha256": "1e1d766064fe39e5df90643007b3a88b374a7361ed41fdfd5f52cdfcba0f769b",
+        "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2"
+        ],
+        "instances": 1700,
+        "endpoint_pairs": 153740,
+        "rotations": 3254416,
+        "legal_rotations": 290736,
+        "exchanges": 743188,
+        "legal_exchanges": 114699,
+        "seams": 7032749,
+        "legal_seams": 1631157,
+        "forward_inverse": 1804803
+      },
+      "oracle_sanitized": {
+        "source": "v12/solver.cpp",
+        "sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+        "driver_sha256": "2f120c93f86d5bb1e541b9e9b772b76371ec45d8a55b63f89dacd1abe403ad97",
+        "compiler": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2",
+          "-O1",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-lwinpthread"
+        ],
+        "instances": 500,
+        "endpoint_pairs": 45199,
+        "rotations": 952689,
+        "legal_rotations": 80734,
+        "exchanges": 218266,
+        "legal_exchanges": 33305,
+        "seams": 2081012,
+        "legal_seams": 472516,
+        "forward_inverse": 519386
+      }
+    }
+  },
+  "artifacts": {
+    "freeze.json": "25a019323594d19918ca42816153328fc3a0fbf997c020f991ddef2dcb6106a4",
+    "README.md": "448a517e1e46406d53c6bbe965a219f5a6e5351db9065a6cdc60f7411b17339a",
+    "验证明细.md": "3482ca13c4aa956a731d1e2192ae295600996806fa6a72086730c7ab461245dc",
+    "候选实验.md": "857e4bd7c6969e463bff49f39769f40e2f4a44a653d91fa260575d2200b40802",
+    "results.json": "ac172f501383ef2121d259c759bcb3ec52237f4061e01fae03dd4814283075d0",
+    "build.json": "1d7cdb367295b1b66320c6ad4b33216b8d0fbe3148ae736fc98f7ee52a79deeb",
+    "preflight.json": "c9777323373f4dc9ae7df27f959c1023af44d54039606cc036a3013f33b054ee",
+    "oracle.json": "18acb2ee1f55ee919669badcc6e1df5287ea771c0292ebb993a272867f3d75b9",
+    "oracle_sanitized.json": "19c21ee5800fd99476ac78c09d66e0e4f7a26c845d3b68a88e30ba8d006da507",
+    "rejudge.json": "e275358d3d461898d52e4dc64b1bd486ebe5f593cd9e5efae8e4cb06042d853a",
+    "toolchain14.json": "c33e9d0d0352cbae7947388b4bcbef764c59aaf85325558b8a51706bf727c0b1",
+    "archive_checks.json": "975589652995ce5dc1aff2235ada1d52f4c6b1d6cae555a718a6690f3f28f9b7",
+    "components.json": "a7bd6c7fcf30943af63a14b8465c768147a044fedadc88d5743dbd4753730b44",
+    "ablate/index.json": "5a2c91a27cfcd4beb7460c26bbd36ee3d3a3dd1f5caeacb5019c1fedd852d923",
+    "ablation.py": "25618705e07ea8e54f20415bcbb675d4fd379c95c4477c785d684113f4962600",
+    "lab.py": "4bd48c809cd70c7ffb8717b08787777b9bc8e6d3782c89a7fbbbfd251b2de684",
+    "audit.py": "a7a97b4d9c5a24ac65a2decf49ab6aa2254bff47a199bac72a1c7ca4214d8241",
+    "metric.py": "868eae3b5588c9517d2febb8a3869ef742b6d02414fc9b481b2a2dfc2647802d",
+    "report.py": "22fc5d4ec3913beee18bad58319113d3e3061b758cfd4b02635ed3a0458b477a",
+    "rejudge.py": "3eeed998d0050afc6e14ecbb497538cdc918310c80de8d3177b39ab2e0e53a1c",
+    "check_moves.py": "8fa47c8193637e54353ada37c76debd9bf0874ed532d5d7437a7efa073f5ddaa",
+    "oracle.inc": "92ecefab94fd194c937656d4d44540de2f3a3b6585e726fdac13ee53bdaf6c6f",
+    "extreme.py": "89a8bb3e68befdea608bab5b9259292ad04d8d8162f233ade0a48c1460774915",
+    "edge_cases.py": "91eea46d55df41cdfa09aee0b3dde22fb41f8a247ec825ba1b4c78fca408e252",
+    "varied.py": "56f16e3f1c756ab61d151c4613b5ec7b930589b52134bda68f7e2f59007ebbe5",
+    "preflight.py": "5e5926db2020bd15abfe56158fd81a6ff2fc092f897556e53c1b305f5a44d8e0",
+    "build.py": "344926097dc7a5b21fb13b2bdd6cef66ce985a3c9f668c752a79d0bbe10fcd95",
+    "prepare.py": "f40ba7e1f6b02126ce2626821bc12c285fac0282a3aa41cc7fffb37175dcc95d",
+    "develop.py": "64d8cba7263fc1a06671745288f49c57d5c9b04892997b0294d89452ded93c1a",
+    "publish.py": "df48a88a401781539442acecb2d71e482e989f6d805ec536a15fa5c4795af7e0",
+    "original.json": "61eed83a8a45834bbca917c6be93096fc47f5a05066b1e22383a85169457606e",
+    "fresh.json": "e5dda5c6327ceecb35e322adcc168bbe58e7e447801c0a10e31aaa5e54126bf4",
+    "alternate.json": "83bb00484f2847ce526c17fc560266d0afa242e60ffb9204b15729943460c797",
+    "parity_all.json": "d95d791531ed7d885aff465a3757aea8bd3924d78051222845c6d07d6b86b75e",
+    "parity_safety.json": "c438f5e17d08515150177ebc6711dedb45896c841e721db8ecfee01120c8cced",
+    "sanitized.json": "35d1fbddb500843b2c4e817878e210f798f82ada332c33f6b618aeba17f76bc0",
+    "timing.json": "3a5227ed9718c1f0202c2d5224c31f22151e6e2e4b18e1165809bb47fc4ca323"
+  },
+  "progress_before_sha256": "079050b50f2498ed13faa0b33bbeb5cf9ef0334d7cabdd84b27edfa2ec6b830f",
+  "progress_after_sha256": "45ea0598807b04071b569f2bd897bbb97bf54887009195e7bffe8fc49f6ca156"
+}

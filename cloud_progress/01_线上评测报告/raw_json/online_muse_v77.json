@@ -1,0 +1,207 @@
+{
+  "version": "muse_v77",
+  "ok_count": 20,
+  "total_points": 755.2013351234,
+  "tests": [
+    {
+      "test": 1,
+      "verdict": "OK",
+      "time_ms": 4640,
+      "mem_mb": 21,
+      "points": 47.4202210953,
+      "detail": "points 47.4202210953 score 47.4202210953"
+    },
+    {
+      "test": 2,
+      "verdict": "OK",
+      "time_ms": 4734,
+      "mem_mb": 21,
+      "points": 43.0232048798,
+      "detail": "points 43.0232048798 score 43.0232048798"
+    },
+    {
+      "test": 3,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 21,
+      "points": 34.5761952563,
+      "detail": "points 34.5761952563 score 34.5761952563"
+    },
+    {
+      "test": 4,
+      "verdict": "OK",
+      "time_ms": 4593,
+      "mem_mb": 21,
+      "points": 32.5770256548,
+      "detail": "points 32.5770256548 score 32.5770256548"
+    },
+    {
+      "test": 5,
+      "verdict": "OK",
+      "time_ms": 4578,
+      "mem_mb": 21,
+      "points": 29.8585361938,
+      "detail": "points 29.8585361938 score 29.8585361938"
+    },
+    {
+      "test": 6,
+      "verdict": "OK",
+      "time_ms": 4546,
+      "mem_mb": 21,
+      "points": 38.1498768351,
+      "detail": "points 38.1498768351 score 38.1498768351"
+    },
+    {
+      "test": 7,
+      "verdict": "RUNTIME_ERROR",
+      "time_ms": 3265,
+      "mem_mb": 21,
+      "points": 0.0,
+      "detail": "Exit code is -1073741676"
+    },
+    {
+      "test": 8,
+      "verdict": "OK",
+      "time_ms": 4593,
+      "mem_mb": 21,
+      "points": 39.6631532075,
+      "detail": "points 39.6631532075 score 39.6631532075"
+    },
+    {
+      "test": 9,
+      "verdict": "OK",
+      "time_ms": 4656,
+      "mem_mb": 21,
+      "points": 29.1489022256,
+      "detail": "points 29.1489022256 score 29.1489022256"
+    },
+    {
+      "test": 10,
+      "verdict": "OK",
+      "time_ms": 4578,
+      "mem_mb": 21,
+      "points": 36.2858379721,
+      "detail": "points 36.2858379721 score 36.2858379721"
+    },
+    {
+      "test": 11,
+      "verdict": "OK",
+      "time_ms": 4640,
+      "mem_mb": 21,
+      "points": 46.4000840181,
+      "detail": "points 46.4000840181 score 46.4000840181"
+    },
+    {
+      "test": 12,
+      "verdict": "RUNTIME_ERROR",
+      "time_ms": 3593,
+      "mem_mb": 21,
+      "points": 0.0,
+      "detail": "Exit code is -1073741676"
+    },
+    {
+      "test": 13,
+      "verdict": "OK",
+      "time_ms": 4578,
+      "mem_mb": 21,
+      "points": 25.2898696045,
+      "detail": "points 25.2898696045 score 25.2898696045"
+    },
+    {
+      "test": 14,
+      "verdict": "OK",
+      "time_ms": 4421,
+      "mem_mb": 21,
+      "points": 46.0825945062,
+      "detail": "points 46.0825945062 score 46.0825945062"
+    },
+    {
+      "test": 15,
+      "verdict": "OK",
+      "time_ms": 4546,
+      "mem_mb": 21,
+      "points": 43.6293016037,
+      "detail": "points 43.6293016037 score 43.6293016037"
+    },
+    {
+      "test": 16,
+      "verdict": "OK",
+      "time_ms": 4484,
+      "mem_mb": 21,
+      "points": 35.9460468103,
+      "detail": "points 35.9460468103 score 35.9460468103"
+    },
+    {
+      "test": 17,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 21,
+      "points": 32.9279194454,
+      "detail": "points 32.9279194454 score 32.9279194454"
+    },
+    {
+      "test": 18,
+      "verdict": "RUNTIME_ERROR",
+      "time_ms": 3562,
+      "mem_mb": 21,
+      "points": 0.0,
+      "detail": "Exit code is -1073741676"
+    },
+    {
+      "test": 19,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 21,
+      "points": 40.2621775849,
+      "detail": "points 40.2621775849 score 40.2621775849"
+    },
+    {
+      "test": 20,
+      "verdict": "RUNTIME_ERROR",
+      "time_ms": 3281,
+      "mem_mb": 21,
+      "points": 0.0,
+      "detail": "Exit code is -1073741676"
+    },
+    {
+      "test": 21,
+      "verdict": "OK",
+      "time_ms": 4578,
+      "mem_mb": 21,
+      "points": 41.0206316932,
+      "detail": "points 41.0206316932 score 41.0206316932"
+    },
+    {
+      "test": 22,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 21,
+      "points": 29.6505812179,
+      "detail": "points 29.6505812179 score 29.6505812179"
+    },
+    {
+      "test": 23,
+      "verdict": "OK",
+      "time_ms": 4640,
+      "mem_mb": 21,
+      "points": 35.4909129272,
+      "detail": "points 35.4909129272 score 35.4909129272"
+    },
+    {
+      "test": 24,
+      "verdict": "OK",
+      "time_ms": 4609,
+      "mem_mb": 21,
+      "points": 47.7982623917,
+      "detail": "points 47.7982623917 score 47.7982623917"
+    },
+    {
+      "test": 25,
+      "verdict": "RUNTIME_ERROR",
+      "time_ms": 3609,
+      "mem_mb": 21,
+      "points": 0.0,
+      "detail": "Exit code is -1073741676"
+    }
+  ]
+}

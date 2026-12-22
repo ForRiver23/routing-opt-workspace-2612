@@ -1,0 +1,8 @@
+{
+ "total_permutations": 34348857,
+ "feasible_permutations": 4390306,
+ "n": 113,
+ "error": {
+  "sanFrontier": 4.997957603336545e-11
+ }
+}

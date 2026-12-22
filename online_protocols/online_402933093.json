@@ -1,0 +1,183 @@
+{
+  "submission_id": "402933093",
+  "version": "v13",
+  "displayed_points": 911.734,
+  "total_points": 911.7343935973,
+  "tests": [
+    {
+      "test": 1,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 48.0951479815
+    },
+    {
+      "test": 2,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 43.8731231622
+    },
+    {
+      "test": 3,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 35.0143247704
+    },
+    {
+      "test": 4,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 33.0440045401
+    },
+    {
+      "test": 5,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 29.9981475827
+    },
+    {
+      "test": 6,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 24,
+      "points": 38.6214946354
+    },
+    {
+      "test": 7,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 32.1149524413
+    },
+    {
+      "test": 8,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 39.8331865722
+    },
+    {
+      "test": 9,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 24,
+      "points": 29.3667843011
+    },
+    {
+      "test": 10,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 24,
+      "points": 37.5290250954
+    },
+    {
+      "test": 11,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 24,
+      "points": 46.9800787586
+    },
+    {
+      "test": 12,
+      "verdict": "OK",
+      "time_ms": 4687,
+      "mem_mb": 23,
+      "points": 27.5437909514
+    },
+    {
+      "test": 13,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 25.4574433604
+    },
+    {
+      "test": 14,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 46.8992256686
+    },
+    {
+      "test": 15,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 44.5885374251
+    },
+    {
+      "test": 16,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 36.1044172983
+    },
+    {
+      "test": 17,
+      "verdict": "OK",
+      "time_ms": 4718,
+      "mem_mb": 24,
+      "points": 33.35113795
+    },
+    {
+      "test": 18,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 30.1746110658
+    },
+    {
+      "test": 19,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 40.4548018191
+    },
+    {
+      "test": 20,
+      "verdict": "OK",
+      "time_ms": 3343,
+      "mem_mb": 24,
+      "points": 29.2808911263
+    },
+    {
+      "test": 21,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 41.224601149
+    },
+    {
+      "test": 22,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 29.8807868616
+    },
+    {
+      "test": 23,
+      "verdict": "OK",
+      "time_ms": 4703,
+      "mem_mb": 24,
+      "points": 36.7017462792
+    },
+    {
+      "test": 24,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 47.8106359055
+    },
+    {
+      "test": 25,
+      "verdict": "OK",
+      "time_ms": 4671,
+      "mem_mb": 24,
+      "points": 27.7914968961
+    }
+  ]
+}

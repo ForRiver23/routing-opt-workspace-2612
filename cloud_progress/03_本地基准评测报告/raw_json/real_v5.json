@@ -1,0 +1,282 @@
+{
+  "total_points": 1012.6467677792,
+  "valid": 25,
+  "count": 25,
+  "results": [
+    {
+      "valid": true,
+      "points": 60.4733731735,
+      "reason": "",
+      "cost": 486635915079,
+      "budget": 1243425734660,
+      "G": 10497.426,
+      "E": 6.692,
+      "name": "real01_n120_loose_workflow",
+      "time_s": 4.646440399927087
+    },
+    {
+      "valid": true,
+      "points": 55.6531454454,
+      "reason": "",
+      "cost": 877550699008,
+      "budget": 1886239962880,
+      "G": 13923.586,
+      "E": 16.908,
+      "name": "real02_n160_cluster_loose",
+      "time_s": 4.6459909999975935
+    },
+    {
+      "valid": true,
+      "points": 38.744894903,
+      "reason": "",
+      "cost": 1402334762754,
+      "budget": 1950810596954,
+      "G": 15398.881,
+      "E": 34.111,
+      "name": "real03_n200_balanced_pipe",
+      "time_s": 4.646867000032216
+    },
+    {
+      "valid": true,
+      "points": 39.7434533849,
+      "reason": "",
+      "cost": 2199398852173,
+      "budget": 3398786161826,
+      "G": 16089.494,
+      "E": 35.31,
+      "name": "real04_n240_risk_corridor",
+      "time_s": 4.6456222999840975
+    },
+    {
+      "valid": true,
+      "points": 28.1816120872,
+      "reason": "",
+      "cost": 1392440897718,
+      "budget": 1421143996104,
+      "G": 20626.882,
+      "E": 47.779,
+      "name": "real05_n280_tight_cost_skew",
+      "time_s": 4.534428799990565
+    },
+    {
+      "valid": true,
+      "points": 42.0992802026,
+      "reason": "",
+      "cost": 2994314034626,
+      "budget": 4450813603386,
+      "G": 25964.914,
+      "E": 50.345,
+      "name": "real06_n300_anti_SR_mid",
+      "time_s": 4.529592300066724
+    },
+    {
+      "valid": true,
+      "points": 33.9192093384,
+      "reason": "",
+      "cost": 3291308226236,
+      "budget": 4056888559273,
+      "G": 24229.267,
+      "E": 48.385,
+      "name": "real07_n320_pinned_stages",
+      "time_s": 4.532331200083718
+    },
+    {
+      "valid": true,
+      "points": 48.7589686755,
+      "reason": "",
+      "cost": 4336024549925,
+      "budget": 7759278847574,
+      "G": 30022.627,
+      "E": 20.573,
+      "name": "real08_n350_G_sparse_chains",
+      "time_s": 4.533398100058548
+    },
+    {
+      "valid": true,
+      "points": 26.9253526267,
+      "reason": "",
+      "cost": 2029176412020,
+      "budget": 2029541606182,
+      "G": 27636.724,
+      "E": 57.763,
+      "name": "real09_n380_razor_budget",
+      "time_s": 4.532055399962701
+    },
+    {
+      "valid": true,
+      "points": 32.3556907045,
+      "reason": "",
+      "cost": 5739464242341,
+      "budget": 8009222777388,
+      "G": 25213.331,
+      "E": 88.947,
+      "name": "real10_n400_E_mine_windows",
+      "time_s": 4.531157599994913
+    },
+    {
+      "valid": true,
+      "points": 58.1259199751,
+      "reason": "",
+      "cost": 5618588837532,
+      "budget": 13752932383595,
+      "G": 37416.026,
+      "E": 21.843,
+      "name": "real11_n420_wide_atsp",
+      "time_s": 4.531333900056779
+    },
+    {
+      "valid": true,
+      "points": 28.5716246542,
+      "reason": "",
+      "cost": 6868906561801,
+      "budget": 7283435374717,
+      "G": 32809.236,
+      "E": 62.087,
+      "name": "real12_n440_tight_pinned",
+      "time_s": 4.532195599982515
+    },
+    {
+      "valid": true,
+      "points": 25.8445824547,
+      "reason": "",
+      "cost": 3130559401512,
+      "budget": 3131363929097,
+      "G": 31801.86,
+      "E": 68.172,
+      "name": "real13_n450_razor_anti_wspt",
+      "time_s": 4.537071500089951
+    },
+    {
+      "valid": true,
+      "points": 60.2568990136,
+      "reason": "",
+      "cost": 6760655476420,
+      "budget": 16529342574348,
+      "G": 42528.732,
+      "E": 23.708,
+      "name": "real14_n460_cluster_rich",
+      "time_s": 4.532404099940322
+    },
+    {
+      "valid": true,
+      "points": 47.8843115784,
+      "reason": "",
+      "cost": 7714639864184,
+      "budget": 14400333083240,
+      "G": 39984.499,
+      "E": 30.045,
+      "name": "real15_n480_corridor_midB",
+      "time_s": 4.532616300042719
+    },
+    {
+      "valid": true,
+      "points": 39.229005336,
+      "reason": "",
+      "cost": 8772470863288,
+      "budget": 12606981398197,
+      "G": 37505.523,
+      "E": 42.205,
+      "name": "real16_n480_anti_SR_branch",
+      "time_s": 4.531467900029384
+    },
+    {
+      "valid": true,
+      "points": 37.010240506,
+      "reason": "",
+      "cost": 9035780008427,
+      "budget": 12073651631454,
+      "G": 40134.78,
+      "E": 53.818,
+      "name": "real17_n500_balanced_1",
+      "time_s": 4.534637999953702
+    },
+    {
+      "valid": true,
+      "points": 26.3475916258,
+      "reason": "",
+      "cost": 9726080345774,
+      "budget": 10425749150379,
+      "G": 32112.048,
+      "E": 87.363,
+      "name": "real18_n500_E_mine_tightB",
+      "time_s": 4.533328799996525
+    },
+    {
+      "valid": true,
+      "points": 51.6996963897,
+      "reason": "",
+      "cost": 8168902032235,
+      "budget": 14817651440655,
+      "G": 45970.918,
+      "E": 27.266,
+      "name": "real19_n500_cluster_atsp",
+      "time_s": 4.533010899904184
+    },
+    {
+      "valid": true,
+      "points": 27.1331680923,
+      "reason": "",
+      "cost": 4582197088842,
+      "budget": 4670294383345,
+      "G": 36981.436,
+      "E": 67.149,
+      "name": "real20_n500_heavy_pin_cost",
+      "time_s": 4.533584999968298
+    },
+    {
+      "valid": true,
+      "points": 49.1970318394,
+      "reason": "",
+      "cost": 8820417679095,
+      "budget": 15807354860784,
+      "G": 43887.148,
+      "E": 24.925,
+      "name": "real21_n500_open_corridor",
+      "time_s": 4.53357860003598
+    },
+    {
+      "valid": true,
+      "points": 26.2426040877,
+      "reason": "",
+      "cost": 9223788602640,
+      "budget": 10481573948527,
+      "G": 30687.091,
+      "E": 106.038,
+      "name": "real22_n500_minefield_stages",
+      "time_s": 4.533243899932131
+    },
+    {
+      "valid": true,
+      "points": 35.5552955215,
+      "reason": "",
+      "cost": 9484237326537,
+      "budget": 12229260949859,
+      "G": 39001.326,
+      "E": 49.988,
+      "name": "real23_n500_anti_SR_pins",
+      "time_s": 4.533696800004691
+    },
+    {
+      "valid": true,
+      "points": 66.7682434097,
+      "reason": "",
+      "cost": 6139660391862,
+      "budget": 19916377618093,
+      "G": 46308.937,
+      "E": 17.999,
+      "name": "real24_n500_ultra_open_atsp",
+      "time_s": 4.536239100038074
+    },
+    {
+      "valid": true,
+      "points": 25.9255727534,
+      "reason": "",
+      "cost": 4185871514207,
+      "budget": 4186514382204,
+      "G": 35826.248,
+      "E": 70.042,
+      "name": "real25_n500_razor_workflow",
+      "time_s": 4.533928200020455
+    }
+  ]
+}

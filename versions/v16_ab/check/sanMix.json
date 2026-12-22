@@ -1,0 +1,2217 @@
+{
+ "exe": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "263a8d7e5291e44ed6d5818a0162e73e2df2c0e582b0ab31d1501ab323300fed",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-O1",
+   "-gline-tables-only",
+   "-fsanitize=address,undefined",
+   "-fno-sanitize-recover=all",
+   "-fno-omit-frame-pointer",
+   "-lwinpthread"
+  ],
+  "exe": "abd427981acda1556a301d380d469d66f0711a5739e61c23e61cff1df58f474c",
+  "time": "2026-12-22T05:41:31.882141+00:00",
+  "build_seconds": 1.6410000000614673,
+  "diagnostics": 0
+ },
+ "cases": 112,
+ "permutations": 280641,
+ "beats_all": 44,
+ "passed": true,
+ "results": [
+  {
+   "index": 0,
+   "n": 3,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 67928429778489893500000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "671508d9a8a776b7363994d8fb5031b7eddd1fdb8cd17b2589e61ba948bca145",
+   "orders": "3cf279c546f145e98b922f92824c9dd0c5b22944c4662fddb8b698b365a266e9",
+   "answer": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 1,
+   "n": 4,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 126063537471794262500000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "855ba0be0f9ce23657a81abbe9b5514fb2b58193eb9c12dff3d39918cb47173e",
+   "orders": "b5273b919f58611e35d8a52f34cee4124e878be2415107d5d97fee2f4d9f11be",
+   "answer": [
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 2,
+   "n": 5,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 106214411303999628000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "6b876284f23936e3b38fa80300298917c9813b5cc48bcbfd4358a3463b1972b1",
+   "orders": "772cf7804636674a18fde2c64094aad4e8a1562a553545867311dbcd8380aed2",
+   "answer": [
+    4,
+    2,
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "index": 3,
+   "n": 6,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 158714694142502880000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "a868c5da3830dac45ab29170a58570a312c2f27fc8f2312f0f9ef910481b5742",
+   "orders": "5adb7d3a7b6ffde4fc797e25df5a7ac873526fcc2515d9c0bf32ba1eab2e92c5",
+   "answer": [
+    4,
+    3,
+    5,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 4,
+   "n": 7,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 166413314756581024000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "1c3745158adbc24fee8a65fc36025f3d6a98c0b011b0c6812ab9cc12b3de79ec",
+   "orders": "9231e375c558a02e52526c874f2a8d580f2292c872a5fdaeb4ff686578680d89",
+   "answer": [
+    3,
+    6,
+    1,
+    2,
+    5,
+    4,
+    7
+   ]
+  },
+  {
+   "index": 5,
+   "n": 8,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 157029811517575751000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "09360f286d0fe69c0f705690f934c7865710fdf83f7600e76205c22ca86a671f",
+   "orders": "129a937333c7198499dfb16757f44f68d390c124b8d67125cdb16b5d4206b3d7",
+   "answer": [
+    1,
+    5,
+    3,
+    7,
+    2,
+    8,
+    4,
+    6
+   ]
+  },
+  {
+   "index": 6,
+   "n": 9,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 235075866575298490000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "39044d4ad679adf6f348239420fbc3d921b3b19c8673f2118395c3203972a410",
+   "orders": "51ade32d0ead75e55183c01e8fb2d5e3bbdf01a0b4793f412b5e48063d738d78",
+   "answer": [
+    1,
+    6,
+    2,
+    3,
+    5,
+    8,
+    7,
+    4,
+    9
+   ]
+  },
+  {
+   "index": 7,
+   "n": 10,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 244566609775212470000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "34ea26e2e857d232a7a2b7a1db6d5cc257935045255ad229758ed4b8f5d1dbe1",
+   "orders": "138e87cce769a53f1567c1e8546b98f54be1f45371d1cd6a3de651e9e191e9cf",
+   "answer": [
+    10,
+    2,
+    4,
+    3,
+    5,
+    7,
+    6,
+    1,
+    9,
+    8
+   ]
+  },
+  {
+   "index": 8,
+   "n": 3,
+   "parents": 5,
+   "permutations": 4,
+   "linear_best": 68302237586178080000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "1f5e366ecc38038b5bd7a0981ea57c8f25e2b6973f5f6762f60e57bf355e519b",
+   "orders": "604b891e9c3ebb5a83ba819840f330d37b254770e4dc25957e63c5ff01825577",
+   "answer": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "index": 9,
+   "n": 4,
+   "parents": 5,
+   "permutations": 6,
+   "linear_best": 90668023018991785000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "d103cb895f92f04c0118cd4194b3298bc77c418ab6071512af297d8bf86c5e7f",
+   "orders": "5e6d682de8fc418ec5493e0623f36711c9063ac68aed19a16b29fdedd146bd25",
+   "answer": [
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 10,
+   "n": 5,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 152988348731024478000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "ebcfb2a55b6c2f2c118d33b9df2d4debf731c13a9c61e02f9f2dbed5f871d482",
+   "orders": "6c37d14e85464ff4d1551cbb863c784b5b9351f6741ccaa5d3f0d214507c88bc",
+   "answer": [
+    3,
+    4,
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "index": 11,
+   "n": 6,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 189205988779194107000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "f9f4a3d89c810d1e01f40377b7938591f668373360797e6049553da68728cc29",
+   "orders": "fc968a41b7b03bd1d096daac9ee7a16683bb8b6cbccb1258818c5f346999d27f",
+   "answer": [
+    1,
+    6,
+    4,
+    3,
+    5,
+    2
+   ]
+  },
+  {
+   "index": 12,
+   "n": 7,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 205291182592672120000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "610151a8ba5d4b9004b54b69b0ed0f140421b50ddad0a206e4fa7301c376c363",
+   "orders": "ea65d1a97eca6c30ef0bdd501103f43ff3422e83aef8b4cb7aab6afc9ebf010a",
+   "answer": [
+    7,
+    4,
+    1,
+    3,
+    6,
+    2,
+    5
+   ]
+  },
+  {
+   "index": 13,
+   "n": 8,
+   "parents": 5,
+   "permutations": 7,
+   "linear_best": 213674061432831880000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "34089900323f45019e9fad6d335b811b1d70a6332dddcfe1ca15f507e4b4047f",
+   "orders": "2ce9e682d3e053d85cee8e491032859a9ac83cd2aa7f193a9cc31f7f28cbdb91",
+   "answer": [
+    6,
+    5,
+    1,
+    7,
+    4,
+    2,
+    8,
+    3
+   ]
+  },
+  {
+   "index": 14,
+   "n": 9,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 236879580613943500000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "622316898a5ab25d265e3513b994817fe748ffbcc7fe890d5b2fc7b86ddefe8b",
+   "orders": "85d8528e0407ca2d543379b11f757664ed7f5d7e42d69ba518ba8e899e3f0d27",
+   "answer": [
+    1,
+    4,
+    3,
+    6,
+    7,
+    8,
+    2,
+    5,
+    9
+   ]
+  },
+  {
+   "index": 15,
+   "n": 10,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 312893744882903425000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "bd0f71827126070741b9f83ec67d3f381a8aae6dcc389826e4342bcd31007a54",
+   "orders": "707bf68d95bb12b7438b387aa347b4c4f3ee407ba6e0c6c08eaa3384fb117151",
+   "answer": [
+    8,
+    2,
+    7,
+    9,
+    3,
+    4,
+    6,
+    10,
+    1,
+    5
+   ]
+  },
+  {
+   "index": 16,
+   "n": 3,
+   "parents": 13,
+   "permutations": 4,
+   "linear_best": 80966268575943114500000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "19ecb9269ae3af63296f220f34fdcbde40c9cf203c289c8fce2666ab07ba6914",
+   "orders": "877ddf398786613200b62a221c5a027bf1c2e995be8596fcbca143d9769e0670",
+   "answer": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 17,
+   "n": 4,
+   "parents": 13,
+   "permutations": 13,
+   "linear_best": 82773792182343596000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "0e5e761e6f8692f4280409b18f4b2d1f8eb5043577f3c4cbf1f0549f78928809",
+   "orders": "d4671dfbc066b7c68bf1acdaeb5abcd65489e6902b152f0d6d89516d6fb68a65",
+   "answer": [
+    1,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 18,
+   "n": 5,
+   "parents": 13,
+   "permutations": 23,
+   "linear_best": 121794739944916352000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "00aa81b864d27ccbb8d845fd4e0b3c8be661a538e6127f613b3c8262ae72bd5b",
+   "orders": "45c75cbb20d4310ced09b67eaeacc04891a84a1486a8e6ce3734fb7650c1d751",
+   "answer": [
+    1,
+    3,
+    5,
+    2,
+    4
+   ]
+  },
+  {
+   "index": 19,
+   "n": 6,
+   "parents": 13,
+   "permutations": 20,
+   "linear_best": 161676741679377509000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "0d3046cd29ba7bc8f4d48f202ffb0e2c8b1e69da39e4799352be4b602448fa34",
+   "orders": "21d93f7c91a15ac478b78775fd994a09465aefae1f5cdcb662223d0b825cc94c",
+   "answer": [
+    5,
+    6,
+    4,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "index": 20,
+   "n": 7,
+   "parents": 13,
+   "permutations": 27,
+   "linear_best": 195762841716515570000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "1f55a8f957bd2d1293ca82e514611cdea27ec4f33d6126a6693fd4c33dac7a07",
+   "orders": "fba80cf7cb8b8b1381ca0a1c8651121fb1cf11adbdd5fcc9bf6e1755929bf587",
+   "answer": [
+    7,
+    4,
+    2,
+    3,
+    5,
+    6,
+    1
+   ]
+  },
+  {
+   "index": 21,
+   "n": 8,
+   "parents": 13,
+   "permutations": 27,
+   "linear_best": 229125335338297408000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "8bf19dc91abfa3179bb04b9a23a6e37dd0bf0b58c143c6f9f0ec53998abed2d7",
+   "orders": "c08b2f986028cee02c4ab28ad972e88a4c343412237a3478b1fe66541fcffc6b",
+   "answer": [
+    6,
+    5,
+    8,
+    1,
+    4,
+    7,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 22,
+   "n": 9,
+   "parents": 13,
+   "permutations": 21,
+   "linear_best": 302840738883244433000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "6078286845dcbe727239fdb12b18b14abe688c387fc9889eb5a34fa77cd3dd48",
+   "orders": "99b72639c2dbbcbb0d56496948ce7ad1849e2b71f309710d6da3b2d18e8501a2",
+   "answer": [
+    9,
+    5,
+    7,
+    3,
+    1,
+    6,
+    8,
+    2,
+    4
+   ]
+  },
+  {
+   "index": 23,
+   "n": 10,
+   "parents": 13,
+   "permutations": 15,
+   "linear_best": 256222184966079833000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "6f5118ebcc30f1a5f339deefe70316c36044e83b205ab761deab903058367927",
+   "orders": "fc1a84fb393ccbfd74c56ff6f0d9360593938709a981c5e6d62fe636b96a97fd",
+   "answer": [
+    3,
+    4,
+    9,
+    6,
+    2,
+    7,
+    10,
+    8,
+    5,
+    1
+   ]
+  },
+  {
+   "index": 24,
+   "n": 3,
+   "parents": 35,
+   "permutations": 6,
+   "linear_best": 68834549388458889500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "e4e70f11c2fb9bc5d9f5e765c2d75e3862d237277dd2cf8b7bf20ada5c1ab882",
+   "orders": "cd2f8db19ba47be11576060d68fd01b3b1d7e1cad5fd0cbfb8240fc237482f68",
+   "answer": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "index": 25,
+   "n": 4,
+   "parents": 35,
+   "permutations": 20,
+   "linear_best": 74158640633693118500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "0158406e6884699bc20e1581808f01d6bebe6d863e42966299c601ed50c6aed0",
+   "orders": "a2ffb5babed7cf06d1e5f1a6905e87ce3e3d14baa9fb325523c8b9717c2ca7c2",
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "index": 26,
+   "n": 5,
+   "parents": 35,
+   "permutations": 63,
+   "linear_best": 147099169805474880000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "820863e14969a326d0d1c20de546655dae11c4395d98955e208d1def29639623",
+   "orders": "dc48c27f62b6ae9392738b885f342135c973fee02dbaa6123b137e179b54713e",
+   "answer": [
+    2,
+    5,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "index": 27,
+   "n": 6,
+   "parents": 35,
+   "permutations": 118,
+   "linear_best": 215347524161913572500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "e33dea070171bebac5b6638e3128061fdec2918bfb9d00c77b1d6b06055b1ad1",
+   "orders": "5dc6afd63846ebcc1eb675bc1b103c1037a9d6f78f486d929b13dde7f5dfefb4",
+   "answer": [
+    2,
+    6,
+    4,
+    1,
+    5,
+    3
+   ]
+  },
+  {
+   "index": 28,
+   "n": 7,
+   "parents": 35,
+   "permutations": 131,
+   "linear_best": 202074162995395178500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "d10ff326b6a9d81eff9fea82fb0da612f38aad8c254cbd8fda19e225387ff386",
+   "orders": "6eec9bdc2962dd0d7263e01e0117e3bd2cab3f8a77d29ec125324a675402bf97",
+   "answer": [
+    4,
+    5,
+    2,
+    6,
+    1,
+    7,
+    3
+   ]
+  },
+  {
+   "index": 29,
+   "n": 8,
+   "parents": 35,
+   "permutations": 135,
+   "linear_best": 261977624192990720000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "f271a9bedcd9590c1250ab020e9c6451da605c4106f587a40a3d00d9e20da90a",
+   "orders": "f1e271825d42a378ae14f513c70d0d748a4833a23b7e3ed5085c96b43235e5b3",
+   "answer": [
+    4,
+    1,
+    2,
+    7,
+    5,
+    6,
+    3,
+    8
+   ]
+  },
+  {
+   "index": 30,
+   "n": 9,
+   "parents": 35,
+   "permutations": 157,
+   "linear_best": 263534529722865096000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "bc09613d99da390bca70a541c0faefb779eb8253d4841c4a79d9a8a84d35fbfc",
+   "orders": "934e521abce5c9ea323e417557c30593b2dc67f795602b64f65887ce168b98a7",
+   "answer": [
+    2,
+    8,
+    9,
+    5,
+    4,
+    6,
+    1,
+    7,
+    3
+   ]
+  },
+  {
+   "index": 31,
+   "n": 10,
+   "parents": 35,
+   "permutations": 123,
+   "linear_best": 324412337050120757500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "f05a9d82a9fc6cc6ca6f1a7a564bb548aaad1b5722a7fa7dd4cd4353b0290615",
+   "orders": "d3875fe30f3a6ea24cc7cb18b668db0e5a84b7bd78434d73b396478b97a30e9e",
+   "answer": [
+    3,
+    10,
+    5,
+    4,
+    6,
+    7,
+    8,
+    9,
+    1,
+    2
+   ]
+  },
+  {
+   "index": 32,
+   "n": 3,
+   "parents": 63,
+   "permutations": 6,
+   "linear_best": 90686825817394840000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "d8c39aec671b850e75015c9b4a5959d1ed50e2fc58f821a0db5879356cdcbf1e",
+   "orders": "3964ce8d05355717bd1a400490e3c05ad6f2d3c64b60e46c070944ade4bd5933",
+   "answer": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "index": 33,
+   "n": 4,
+   "parents": 63,
+   "permutations": 24,
+   "linear_best": 110861985530812028500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "81564035526f03cbc03459cbd75974ebf0d3051a5f9f903b1438b8ad72dff88a",
+   "orders": "a5e89533226888e9dba9a788acb7d84ac979adf7711b6c6fce86221a7821a48a",
+   "answer": [
+    2,
+    4,
+    1,
+    3
+   ]
+  },
+  {
+   "index": 34,
+   "n": 5,
+   "parents": 63,
+   "permutations": 92,
+   "linear_best": 154830570134498656000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "e1ecc8965dad7ca7b11f7e2058ca07a7925f256b922b0209f057d668e781d71e",
+   "orders": "c7f08f1ac4864708f33bebc976a68cc8e60afe415b19fd8bedd473fb9f405843",
+   "answer": [
+    2,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "index": 35,
+   "n": 6,
+   "parents": 63,
+   "permutations": 288,
+   "linear_best": 205690427169466338000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "da06d1078e08f04fca69c097e31e38230f72377a59b7574a488caa0a96f3c96d",
+   "orders": "7de2752a2df0dfe8f04ee2a130e6051fe547a8c1ac0cff8ef6ff3de4155b972b",
+   "answer": [
+    6,
+    3,
+    4,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "index": 36,
+   "n": 7,
+   "parents": 63,
+   "permutations": 510,
+   "linear_best": 193533497840264160000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "cbff9b3f99e078a3162bbe3e9c45ebb872a430ee070972712cf570d9705daa3f",
+   "orders": "570b5d373b7971d5bcff261c1716dcc8614f453ab1733efa46f776a9846fd97d",
+   "answer": [
+    7,
+    4,
+    6,
+    2,
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "index": 37,
+   "n": 8,
+   "parents": 63,
+   "permutations": 612,
+   "linear_best": 243874938956578510000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "5b34b45442d3386a79d721a83971e521a685860e9417012b55a67c2a2316b9a8",
+   "orders": "80ebd9ecc5643399e441d77c207a7fb78ede157134233b51ef186ff94e96f266",
+   "answer": [
+    8,
+    2,
+    4,
+    3,
+    5,
+    7,
+    1,
+    6
+   ]
+  },
+  {
+   "index": 38,
+   "n": 9,
+   "parents": 63,
+   "permutations": 651,
+   "linear_best": 347466631582851816000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "1fdb6195b047bf9a990328712cb28d016c1808a5d12009afa70316c8eb174026",
+   "orders": "39e5b1a0c82da5d09562d101be937cf9dd588942babe2aaf27f7e632a5b3959d",
+   "answer": [
+    1,
+    4,
+    6,
+    8,
+    7,
+    3,
+    9,
+    5,
+    2
+   ]
+  },
+  {
+   "index": 39,
+   "n": 10,
+   "parents": 63,
+   "permutations": 441,
+   "linear_best": 347400038707966840000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "cdbb659268365dc91b6a751d54c28c6c8faa965710caa934443007a3980d0420",
+   "orders": "4e6377bce7e8832a1101d1b06d3fe09c8659abd571709485b06460817eed3704",
+   "answer": [
+    4,
+    1,
+    9,
+    6,
+    2,
+    3,
+    10,
+    5,
+    8,
+    7
+   ]
+  },
+  {
+   "index": 40,
+   "n": 3,
+   "parents": 193,
+   "permutations": 6,
+   "linear_best": 77281786015497270000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "8ad81e5ffdf535b44d126b0e3b294a795098c7f0a0e3794353eb8a74ce2882a5",
+   "orders": "69a17630dd3410688a2c46b2a852d4cd93e2d6d9d2e9f9585be66e6e84807d20",
+   "answer": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 41,
+   "n": 4,
+   "parents": 193,
+   "permutations": 24,
+   "linear_best": 107269961731738628000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "07a56d5a9b4fe5335c9a4edc0f935244271bc431cd28bd2dd08b2d4f51bbaa84",
+   "orders": "345cf7cae0d5ebffcb1aae6cfb8fe9c1561274dd5acd6638d1ef166500e44ba5",
+   "answer": [
+    3,
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "index": 42,
+   "n": 5,
+   "parents": 193,
+   "permutations": 120,
+   "linear_best": 166619063595120227000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "d87464de5e3a0457e78e7077108b8b78b1e587d38c0280e8e0fc3fd5c75ad241",
+   "orders": "7ea14d4cc12d45c7ca9dca3fa80dfe9d1ce61cb7054b2e73878be386670fcba1",
+   "answer": [
+    2,
+    5,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "index": 43,
+   "n": 6,
+   "parents": 193,
+   "permutations": 696,
+   "linear_best": 199907795588884202500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "96d77d4e3a9049019c53b8658d4d3cf372effb67f12932feeb0558b360702806",
+   "orders": "b893c1a50044ccd553216d7886af197dfb482fc1be7d303918f92144cce0b4b6",
+   "answer": [
+    3,
+    6,
+    5,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 44,
+   "n": 7,
+   "parents": 193,
+   "permutations": 2680,
+   "linear_best": 215291680033488890000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "1506cc1ba1a4f50f69d41859e80da27c7deb73e87699ce62250f27d78c722166",
+   "orders": "9b9fa11ab1c61b259fbcc6f0c36bfbed658fa2a134eb654b8bbf635598cadc5d",
+   "answer": [
+    3,
+    5,
+    7,
+    1,
+    4,
+    2,
+    6
+   ]
+  },
+  {
+   "index": 45,
+   "n": 8,
+   "parents": 193,
+   "permutations": 6539,
+   "linear_best": 288665512616025934000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "a24a6f0379b709cb6dabf4bdcdaf83f640ef57a7c1a3e4dc3ee1063cc690dce4",
+   "orders": "06d89a8a1d9602b2a3f923929d0081061b9bc42423d84939cfa8a043ff7d53c5",
+   "answer": [
+    8,
+    2,
+    5,
+    6,
+    7,
+    4,
+    1,
+    3
+   ]
+  },
+  {
+   "index": 46,
+   "n": 9,
+   "parents": 193,
+   "permutations": 9737,
+   "linear_best": 294976492000600044000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "54ed963000101ee5e88e4368b79f2e365f94703559b92008bc145a8dd60162f5",
+   "orders": "d988866044e251602a2bb3bf7d754832ba0ef005ffff80d5bb19754221366fa9",
+   "answer": [
+    4,
+    3,
+    6,
+    2,
+    9,
+    7,
+    1,
+    8,
+    5
+   ]
+  },
+  {
+   "index": 47,
+   "n": 10,
+   "parents": 193,
+   "permutations": 7644,
+   "linear_best": 355159309819481213000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "be4b3063992a959c7fe4b5214a6345280d658fa87e55405aec1681e7b0a86a7d",
+   "orders": "f4facede2eb8b44d0a6a83d4e153e1407e3091c34ec9ba87a103c10c95480093",
+   "answer": [
+    1,
+    7,
+    5,
+    3,
+    9,
+    8,
+    10,
+    6,
+    2,
+    4
+   ]
+  },
+  {
+   "index": 48,
+   "n": 3,
+   "parents": 481,
+   "permutations": 6,
+   "linear_best": 84768496096883317000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "cbee374892046a0fdc136c94261f79e6e5087d02dd594538affe3e2d0b8182e6",
+   "orders": "996dcf3f3ba117cd58b58a26c283510ac2cdc69ced60449b02ff06b69ebc302f",
+   "answer": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "index": 49,
+   "n": 4,
+   "parents": 481,
+   "permutations": 24,
+   "linear_best": 112583008158226339500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "d43ff5463b5f4e3907b8a0b2aa59b2ce58b1f27577789f175347d197c660eefa",
+   "orders": "6d9d72d0fc03abac81b15117d943940010651b787f26f55b5c25321832c59e35",
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "index": 50,
+   "n": 5,
+   "parents": 481,
+   "permutations": 120,
+   "linear_best": 147904293674304116000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "a57f3a505df7e662f3091810bac977fcad49bb9d2453813f797050920664aed0",
+   "orders": "b91830920f942e4a1214a42c4d583a5e70e788fac8a29b811d0f762ab240ff24",
+   "answer": [
+    4,
+    2,
+    5,
+    1,
+    3
+   ]
+  },
+  {
+   "index": 51,
+   "n": 6,
+   "parents": 481,
+   "permutations": 720,
+   "linear_best": 221999215466901500000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "966ab6564e8d8f038fd677981f4fdb4b8bf458c4c12d696dc8cbd2e3c0282b2d",
+   "orders": "1c63d517f4ea60694b7a5aec987c030d960a7ee77fac5860b97a3cf363e755ff",
+   "answer": [
+    6,
+    5,
+    4,
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "index": 52,
+   "n": 7,
+   "parents": 481,
+   "permutations": 4764,
+   "linear_best": 259322813604895885000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "4cfc63fa2d722d74376301f185be12dc9d65c213e925685c204e75795f3c3aba",
+   "orders": "fd37ac63c5a8c5f36f9a4d005506ed58a342de76bfe3a86fdb3e629c52399299",
+   "answer": [
+    3,
+    7,
+    1,
+    5,
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "index": 53,
+   "n": 8,
+   "parents": 481,
+   "permutations": 25900,
+   "linear_best": 290709376851451212000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "ae7c2f934a21e3bd0685a28326532d410ddd8c2834ca8a2f4200226d5d4e31fa",
+   "orders": "319424526a17415aed132e118a2bec59bebb380bc9add0c33298812b902785b2",
+   "answer": [
+    4,
+    7,
+    3,
+    5,
+    6,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 54,
+   "n": 9,
+   "parents": 481,
+   "permutations": 71860,
+   "linear_best": 325360981376746485500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "cb387768f29bd512d1c7a1812ea16f3f64429b985299a746e0343c3e96933e63",
+   "orders": "f26b980961e900ec2f7d9b77c25238d8dcb5b0fbfcab5cd0cfe38d9fb0a88f09",
+   "answer": [
+    9,
+    1,
+    3,
+    8,
+    5,
+    2,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "index": 55,
+   "n": 10,
+   "parents": 481,
+   "permutations": 110580,
+   "linear_best": 378415348363907668000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "7e50eaefecd73c19bce54b78b678409c4b5207eec422e952a8319b55259eb431",
+   "orders": "91a0e85424af65167446f82645b8d405e29ff186fa8477619314e2c257c9edfc",
+   "answer": [
+    9,
+    1,
+    3,
+    4,
+    5,
+    2,
+    10,
+    6,
+    8,
+    7
+   ]
+  },
+  {
+   "index": 56,
+   "n": 3,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 64113783326511789000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "ff8708eb888946c418d76eb0fefafab7024940d574deee6ccba96c74eb91d366",
+   "orders": "4f23163334ea0ec0a8edd168444c147870dc99da6b271af93278d3acd1ee1ae2",
+   "answer": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "index": 57,
+   "n": 4,
+   "parents": 2,
+   "permutations": 4,
+   "linear_best": 78407335419710626000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "79f696e9772b5786e8b4b5dee96a265a42fc2a91d68efcc3aadb8f91b5a32bd7",
+   "orders": "5056015a2b5fed108cc5668871c5c7726061ec5c002283cfb4aa145592e6a15e",
+   "answer": [
+    3,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "index": 58,
+   "n": 5,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 80623586851770154000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "ed913c1fc4cafef5745eb926bd086533dff6a6cd312c2bed9d662f73a9bd9655",
+   "orders": "054348b52f12a98293eef734ac3c1914e34b305e68d1ed49316f74a2f83f5cb0",
+   "answer": [
+    2,
+    3,
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "index": 59,
+   "n": 6,
+   "parents": 2,
+   "permutations": 1,
+   "linear_best": 154481650126331367000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "6cbde56cb5c3cd93a7539cbfff899178c4f7f0e6578de06737c57fd9524b7a7f",
+   "orders": "cafca1ff8ebfa4027b68b589e55a6801c643e0712ccc2e434a44e2ddf2e088ee",
+   "answer": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "index": 60,
+   "n": 7,
+   "parents": 2,
+   "permutations": 1,
+   "linear_best": 168247213574716256500000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "9f232210dd3cd5facae84b28da3bb56c6312ead2a1673ace46dced2892308521",
+   "orders": "2552fb8c7e57bef95ceeac136a106f03b5a0aa8ae534e3514862a2d894b82b46",
+   "answer": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "index": 61,
+   "n": 8,
+   "parents": 2,
+   "permutations": 4,
+   "linear_best": 228349770122956152500000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "158262c49e0fd230f3c782173e6c6fbb29807126ff6b0cd5684a5311295197a3",
+   "orders": "4d7624d6136c707286b854aff7240a485470d2a2c14a7ca66f32542d2e5bd5d2",
+   "answer": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    7
+   ]
+  },
+  {
+   "index": 62,
+   "n": 9,
+   "parents": 2,
+   "permutations": 2,
+   "linear_best": 177093458165833064000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "001342cb71772d4010cf31df36cf38edf6d980dab1bf94734185bc75d9225985",
+   "orders": "588efbb0dade3a8b895be07f535666628af1d2e38211c4099c653c01327b7377",
+   "answer": [
+    1,
+    2,
+    5,
+    6,
+    3,
+    4,
+    8,
+    7,
+    9
+   ]
+  },
+  {
+   "index": 63,
+   "n": 10,
+   "parents": 2,
+   "permutations": 16,
+   "linear_best": 294339356697376900000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "84520a8bb3d8022362b65e7739e313f67253e96d5e7c097a99aaf34792d39838",
+   "orders": "48376ec1cd3bb1bb0f1ed59f80d4e6ae5748db491ffb759d4a77dd312c88b7f1",
+   "answer": [
+    2,
+    1,
+    4,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    9
+   ]
+  },
+  {
+   "index": 64,
+   "n": 3,
+   "parents": 5,
+   "permutations": 4,
+   "linear_best": 76772552108848272000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "b2de6a89d2e892d9185af2701b20a12c968f5da30af9612d10cc51f3b574d38e",
+   "orders": "114a8300082cbba51cf0cb92242f116809454e2101c6b5c71204c3e0617aa217",
+   "answer": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 65,
+   "n": 4,
+   "parents": 5,
+   "permutations": 5,
+   "linear_best": 114382801818631140000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "6a367450b054c3f93e4a2c78fab8f51f937d103df384bfab8353dc6453c6f172",
+   "orders": "834858a975a2231ec4ff873798db375de5b11bc2e751bc667f0471ad9e984514",
+   "answer": [
+    2,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "index": 66,
+   "n": 5,
+   "parents": 5,
+   "permutations": 8,
+   "linear_best": 133056232528825030000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "2dd3d2c609e1095ecf1b6e178800f5469b442394c0f7af292fbfc44fd2f1ef19",
+   "orders": "9abbfa4aee48a9c5318bc1b010d8323e76e8d2a30c02ecb6c98b7de6574ab726",
+   "answer": [
+    3,
+    4,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "index": 67,
+   "n": 6,
+   "parents": 5,
+   "permutations": 17,
+   "linear_best": 174884650096327140000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "1c44fdbab3e8f098fbeeb6dc8754591ff18943192cd4753432b609032d524c05",
+   "orders": "a8d3c394ad88957b212b12e37ea7a3eae980e6a62a31c5064b11c9dec1ac4fa7",
+   "answer": [
+    2,
+    1,
+    4,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "index": 68,
+   "n": 7,
+   "parents": 5,
+   "permutations": 14,
+   "linear_best": 190545933383320242000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "3ab79073c5af8e681598a1594de8390d1a221b12add8212661f0027b0921dee2",
+   "orders": "a6a798843aff4b7c8e3f59d78a70a9a1a54dac1554839ad61352cbfa7c6dfcf9",
+   "answer": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    7,
+    6
+   ]
+  },
+  {
+   "index": 69,
+   "n": 8,
+   "parents": 5,
+   "permutations": 18,
+   "linear_best": 288451433999939256000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "e108d9883306cdef763227bb5e8bc4681a01feca3a71b14b01b3795a2982558b",
+   "orders": "0f71aca437719106b86fa4d4e79383d51191564f90b0c5afb71d8082e31b7191",
+   "answer": [
+    1,
+    2,
+    6,
+    3,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "index": 70,
+   "n": 9,
+   "parents": 5,
+   "permutations": 14,
+   "linear_best": 278720152541773017500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "4d7326df57056b63903b3fbb43f4a43f714df06f81885fe2298fd7a05b4629f6",
+   "orders": "fd81cbcadd60e120a198c980becf693f33d2d2129ac5395b86d54e11012dc624",
+   "answer": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    5,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "index": 71,
+   "n": 10,
+   "parents": 5,
+   "permutations": 84,
+   "linear_best": 331688576143912925000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "cb66e578a874f5aeb0b9da22cfb85a7f7193f138ae17980c9ef30d58c3123514",
+   "orders": "18b98b0ddeadc03ae1b876639a84e0a85d0d59e4d1a19ebdbb07f4779347b3f4",
+   "answer": [
+    1,
+    2,
+    4,
+    3,
+    6,
+    7,
+    5,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "index": 72,
+   "n": 3,
+   "parents": 13,
+   "permutations": 5,
+   "linear_best": 89049605283183557000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "82b6db85dda81e82fd22f663e24672281a1ba672cc341ae5960ec39680936236",
+   "orders": "bc4e7f60649be9703b99d98856466f9037450893f44cf27e124387308646291f",
+   "answer": [
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "index": 73,
+   "n": 4,
+   "parents": 13,
+   "permutations": 10,
+   "linear_best": 119158660725422460500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "48272d3d71ac5852738f29a22da40b45e1adcd56d06bbd5e629ecb393e611d59",
+   "orders": "1c83fb3016d18d2bb7335a6b3dca8b4676d63104154ca3b23c0dbd920aae1ce1",
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "index": 74,
+   "n": 5,
+   "parents": 13,
+   "permutations": 23,
+   "linear_best": 114277890634522580000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "d5e351a2ff1328ac215125450aac0ec1eea6eca861fbeaec2a938814e2c0585d",
+   "orders": "5b7c8bf391f388c57f2ef60d3ce37103654f9c06dc0f7a190fcbc141e1593566",
+   "answer": [
+    1,
+    2,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "index": 75,
+   "n": 6,
+   "parents": 13,
+   "permutations": 38,
+   "linear_best": 154530470061276048000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "7ffb139aa9e756b42d8c9e3644a0c1789e8cb7eed69d794a4b62fd45e5c8a602",
+   "orders": "059cb49ce798c6fc101329f229f76b72667a74189b9b21a6adc25dbeadda3466",
+   "answer": [
+    2,
+    1,
+    4,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "index": 76,
+   "n": 7,
+   "parents": 13,
+   "permutations": 51,
+   "linear_best": 211393568156141740500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "3ad9ab1db735da80dcf066360b013cc105b6ee82c2fd9a7a88b72cd539aaeeaf",
+   "orders": "3869fa9275857b27d7e2cc9a91a68eceb328f8e53f23bc302639e2f1058d12b3",
+   "answer": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "index": 77,
+   "n": 8,
+   "parents": 13,
+   "permutations": 95,
+   "linear_best": 248726476279707876500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "019afde0b1455bbbe631557515ffe6224cb6345f6e5dfeb69d945b1ad02cb97e",
+   "orders": "10c270867beee21f10de1ca41d74f52d098209e6f1703fc26805cb18a9234075",
+   "answer": [
+    1,
+    3,
+    4,
+    5,
+    2,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "index": 78,
+   "n": 9,
+   "parents": 13,
+   "permutations": 156,
+   "linear_best": 273579518384089100000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "c21dc92997c77f3512375125b14530c93c6960633ad39d1e3d2f0647fce89dbe",
+   "orders": "550bda1d59af361c955e8d676d7f6a84e121eaaedd97e5149cb9b56cbe2be5dc",
+   "answer": [
+    2,
+    1,
+    4,
+    3,
+    8,
+    7,
+    5,
+    9,
+    6
+   ]
+  },
+  {
+   "index": 79,
+   "n": 10,
+   "parents": 13,
+   "permutations": 368,
+   "linear_best": 303195357774140108000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "b10546d22c3af21b6883ec4e8862df467701fd65fdadc65f1ccbfe0ecec37ea5",
+   "orders": "f40b92863ea040a772a3619e71a4920fb2726c9d9f10fb0940dede3e219931d1",
+   "answer": [
+    1,
+    2,
+    4,
+    3,
+    7,
+    6,
+    9,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "index": 80,
+   "n": 3,
+   "parents": 35,
+   "permutations": 6,
+   "linear_best": 65396879590897308000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "9ecbf2902a6808189ba49cca414eac15c1ca049f1e3e55e1ba1c8d5c00edceaa",
+   "orders": "b2bbeb0a4da70c6d4ff7700e625c9f4c7b1d8a6226c299a883ed0d1b0ff8e11e",
+   "answer": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 81,
+   "n": 4,
+   "parents": 35,
+   "permutations": 10,
+   "linear_best": 120295392302995886000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "2f00b52fc236c2fe9193903f6e7175419bc1024c74a3c7f0aaabc1484c3f3eb9",
+   "orders": "945a074004690a976eab3bde738ffdf7a144b66bd9a4cbc5ee1daa604bd68fbe",
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "index": 82,
+   "n": 5,
+   "parents": 35,
+   "permutations": 36,
+   "linear_best": 158142363738425933500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "2d3fa64dc92a8e5cf733042687e28f3d2db7dc71690019a1eb234ce2088ebdcf",
+   "orders": "f3b8704674ac3d573c5c45ed869062a7dd2e157fc7337ccd0bc018efc3b10021",
+   "answer": [
+    1,
+    3,
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "index": 83,
+   "n": 6,
+   "parents": 35,
+   "permutations": 58,
+   "linear_best": 205272799748686676000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "7f17c0cf1f7c1e2f5c9983e633a5d100124131494c12e4f74bc31622a89e98ce",
+   "orders": "98e58394415dc3b41bc6ff6eeadadf0267a41d1f81546bd722a1d2e39a434bf7",
+   "answer": [
+    3,
+    2,
+    1,
+    5,
+    4,
+    6
+   ]
+  },
+  {
+   "index": 84,
+   "n": 7,
+   "parents": 35,
+   "permutations": 94,
+   "linear_best": 237207864555123945500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "889e8d2d53827c4e8072fc890df88c73f7ad9a0c7ce09d85fc534cf48def00d1",
+   "orders": "d1801617e94f07f1a9b2f82eb90679fa8c8129762fd8b0028dda701952327ef3",
+   "answer": [
+    1,
+    3,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "index": 85,
+   "n": 8,
+   "parents": 35,
+   "permutations": 265,
+   "linear_best": 253559090991510537000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "50ff8839e23e2cc13932194a11886ca07c497f77190fef024a452aff99a8315d",
+   "orders": "be7c313046aa13c67c4593568ca6105746e672d2313ec124cbad35c963425119",
+   "answer": [
+    1,
+    6,
+    3,
+    2,
+    5,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "index": 86,
+   "n": 9,
+   "parents": 35,
+   "permutations": 440,
+   "linear_best": 289178873648761683000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "d6fadbfe4381084095745bb512dca8932f8d58515ea18a3dc5882e6b64ee414e",
+   "orders": "2074724a635086c81db8a2615cff357935faf9545bce54796d905a7ca8618edf",
+   "answer": [
+    3,
+    1,
+    2,
+    5,
+    7,
+    8,
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "index": 87,
+   "n": 10,
+   "parents": 35,
+   "permutations": 1238,
+   "linear_best": 319695945183662031000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "e9306ed718ac9d06313e35e6b301c88d7e4b1d2a0940b5d52921bd41f4e0bd7e",
+   "orders": "e9bddbe84df1ad7d16db0355bda417117c9a340847390258d362630d28e857f9",
+   "answer": [
+    1,
+    3,
+    2,
+    4,
+    6,
+    5,
+    8,
+    7,
+    10,
+    9
+   ]
+  },
+  {
+   "index": 88,
+   "n": 3,
+   "parents": 63,
+   "permutations": 6,
+   "linear_best": 79257477981170125000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "eca2f1cb162141a8864fe4e42a6818772799a1977ed98ecaf6570d93eb875c1b",
+   "orders": "021f217bbc4be7c24101f6ffb2937457008ff799c2dbf47c97b636ad55ce2669",
+   "answer": [
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 89,
+   "n": 4,
+   "parents": 63,
+   "permutations": 16,
+   "linear_best": 137534934301025930000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "9e491fcf8f5bb452cc81084e10b0dc0a2e992588c2ed185ba48c7fea3288a653",
+   "orders": "9f197280aac6562d52b5fd59a71d5941dc933a03605a4ca46b1ba2b01e6baaee",
+   "answer": [
+    4,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "index": 90,
+   "n": 5,
+   "parents": 63,
+   "permutations": 34,
+   "linear_best": 141873602013451117000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "ab9807fdd3683534dd83d2d4e01c2a9f4d576a220f602a5f2592394e3877954b",
+   "orders": "5b862113c74d1ca7ff0fc29767b8274977ea86e07ae6bb32f6f58123a8f672db",
+   "answer": [
+    2,
+    1,
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "index": 91,
+   "n": 6,
+   "parents": 63,
+   "permutations": 71,
+   "linear_best": 142902986910625400000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "784054e51ca7cd49d9c2342a9f867ffcf437bde7e5215aa2a2bf9fedf62e815f",
+   "orders": "a28c1bc5839c35c8f0e5c1eed8f4b6e49283e97e4b9c8c9206dfec812fe03f88",
+   "answer": [
+    1,
+    2,
+    5,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "index": 92,
+   "n": 7,
+   "parents": 63,
+   "permutations": 204,
+   "linear_best": 247975377508022996000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "803138edc3efb6e7ae76a867b9199e78f9dc91240328fc566973fce3cdedc6d1",
+   "orders": "cd40dd1d2883795665ce2300b3dec32d912d74c2c789d5daaa6be36795942355",
+   "answer": [
+    2,
+    4,
+    1,
+    5,
+    3,
+    7,
+    6
+   ]
+  },
+  {
+   "index": 93,
+   "n": 8,
+   "parents": 63,
+   "permutations": 272,
+   "linear_best": 260791698376540140000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "2c8df4f195a3ef1bf9a5aa0470f923014cf39d09277f3bd72189f62ff49af22f",
+   "orders": "d8b292cc6a62bab8476cfd02acbb1040a34e5c5dc5148b97e2eec2636fb013c4",
+   "answer": [
+    1,
+    3,
+    4,
+    2,
+    6,
+    7,
+    5,
+    8
+   ]
+  },
+  {
+   "index": 94,
+   "n": 9,
+   "parents": 63,
+   "permutations": 1044,
+   "linear_best": 299508888693524758000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "2f3959105a91345761cc92692d25dff1bc4947674a5f20e1f1a56b9af6b18d9f",
+   "orders": "0bfddb61bb6686f905440846ea6b29cb6ed113fbfb5193e061a016675f727d0c",
+   "answer": [
+    1,
+    2,
+    3,
+    5,
+    4,
+    8,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "index": 95,
+   "n": 10,
+   "parents": 63,
+   "permutations": 2118,
+   "linear_best": 373662201219914305500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "54a54e9ac9ea1c26d58a5b467905ae5879adff0f85d47154333fb9c0da00d763",
+   "orders": "7a213c443dfd777ec4be4ad840b6ae90b6ebb70c8547fff6dbe611006ba53844",
+   "answer": [
+    1,
+    2,
+    3,
+    6,
+    4,
+    5,
+    8,
+    7,
+    10,
+    9
+   ]
+  },
+  {
+   "index": 96,
+   "n": 3,
+   "parents": 193,
+   "permutations": 6,
+   "linear_best": 56364557262602322000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "476d674a2b17fa69f552c000ec3fed99eae4d26ba0e514d1f688117e3685766d",
+   "orders": "a81639df38178c8430dcb074cf2ac64bde3d224859469e93e53367c06366d5ac",
+   "answer": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "index": 97,
+   "n": 4,
+   "parents": 193,
+   "permutations": 19,
+   "linear_best": 121812555214162256000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "212cb8e7e79e328159d2e90b2f8fe3a298be2b658ae060d736fa981d8ddf7839",
+   "orders": "47c1d7820af7591828c2fa806637273c7c5de37294565f0425cae9c29cf28c30",
+   "answer": [
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "index": 98,
+   "n": 5,
+   "parents": 193,
+   "permutations": 44,
+   "linear_best": 174903130650210723500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "7d951ab50e4103699d10e6ce1d807891d849868b38ece831cc5fa30832b3b3fe",
+   "orders": "6e503ebff5e6f32a31af2bd4f85e9a6759c7d1a584dd468dc9fee972741827af",
+   "answer": [
+    2,
+    5,
+    1,
+    4,
+    3
+   ]
+  },
+  {
+   "index": 99,
+   "n": 6,
+   "parents": 193,
+   "permutations": 157,
+   "linear_best": 203852612148185040000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "503f293603f4f31e0d2d5c2a4efdcac79f22116a14bc92b0d1cf8dd70885d437",
+   "orders": "fd76b2b4509d415e9ddf7cea308854548efea8e68bb5432e272dedd828b76769",
+   "answer": [
+    2,
+    4,
+    3,
+    5,
+    1,
+    6
+   ]
+  },
+  {
+   "index": 100,
+   "n": 7,
+   "parents": 193,
+   "permutations": 413,
+   "linear_best": 203589452454351946000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "bb45235d8e34ee47bec783ce4ff86ccb1ba893f0ab5f7db638d5c126eaf860ee",
+   "orders": "51fe83b1d382f873c6fbe4aed5716239813c263a710c62b4de586e671a9a69df",
+   "answer": [
+    3,
+    2,
+    4,
+    1,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "index": 101,
+   "n": 8,
+   "parents": 193,
+   "permutations": 933,
+   "linear_best": 223086719329275700000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "4044237ac085ba76ac5159d3fb62110f83ed753e0c16636d5e193c9fafc75002",
+   "orders": "d57809fc63903fa6469384f3fe501ae62158ede0e57c977030ed378cce5dddc2",
+   "answer": [
+    1,
+    4,
+    3,
+    2,
+    8,
+    5,
+    7,
+    6
+   ]
+  },
+  {
+   "index": 102,
+   "n": 9,
+   "parents": 193,
+   "permutations": 2328,
+   "linear_best": 307041181653811438000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "2ddcb2123feae1e2bcb75916c9ac0700fcd2d68128cea601ab3e9ec9c3330601",
+   "orders": "d54f1e7fded31fb4feaa7ac4a05b8c43ff129c8ce6a2f21644d138764970448e",
+   "answer": [
+    3,
+    1,
+    2,
+    4,
+    7,
+    5,
+    6,
+    9,
+    8
+   ]
+  },
+  {
+   "index": 103,
+   "n": 10,
+   "parents": 193,
+   "permutations": 5546,
+   "linear_best": 346236810426487913000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "b840a05e73e2ebbad147cda82aa2830c649a3d759fb3cb261ca7c2693c09162c",
+   "orders": "46506a6a08740c033eccb7de268aa4487876a326fed90f45ea37777436c3ed29",
+   "answer": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    7,
+    9,
+    8
+   ]
+  },
+  {
+   "index": 104,
+   "n": 3,
+   "parents": 481,
+   "permutations": 6,
+   "linear_best": 76414841627179716000000,
+   "beats_all": false,
+   "accepted": 0,
+   "input": "4cac4a83df5e0965bd57937e65313eb406c8cbea94867564e0b39044e33f4d38",
+   "orders": "1bb02e2378b5b75acc72e021361a42ba4c9f522dec0ee7eb2a4de064113e22ed",
+   "answer": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "index": 105,
+   "n": 4,
+   "parents": 481,
+   "permutations": 21,
+   "linear_best": 95081582849660995500000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "374f3423b307121e706c2d5d4d4981cdf90ab86bade6556d59d874b9d6ab4650",
+   "orders": "60e87afa4141ea8d51bc381a2374d225ed2b152832d854d72059b0a42670a723",
+   "answer": [
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "index": 106,
+   "n": 5,
+   "parents": 481,
+   "permutations": 62,
+   "linear_best": 152431361251123662000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "7b698ebd3335aad14c43f23b5dc9492091672b9ddb381e22c2e37895b1e9afc1",
+   "orders": "50ca460a8521e7a4ba9a0bcfc125dcb3443eac13f8fc13d1f696081c670c01b6",
+   "answer": [
+    3,
+    2,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "index": 107,
+   "n": 6,
+   "parents": 481,
+   "permutations": 178,
+   "linear_best": 208391796715522975000000,
+   "beats_all": false,
+   "accepted": 1,
+   "input": "da5c4648a15fd51ce8b0118ea2b34e19a9664faf32cd5f764c4f540206b6c712",
+   "orders": "c0a8d50df57e9ec196923b44142478e20fa2c829b5882e62b86b088238febf2c",
+   "answer": [
+    1,
+    2,
+    4,
+    5,
+    3,
+    6
+   ]
+  },
+  {
+   "index": 108,
+   "n": 7,
+   "parents": 481,
+   "permutations": 478,
+   "linear_best": 258598187469299040000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "2f98115cfe965dde11595830c4da86a1af31783f1d480de1ce6321dfd030382e",
+   "orders": "f35ac7b9fceaeab9d2b389bd1aa35774b657158b461ab2d0988ab6def1a98b5b",
+   "answer": [
+    1,
+    5,
+    2,
+    6,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "index": 109,
+   "n": 8,
+   "parents": 481,
+   "permutations": 1220,
+   "linear_best": 243941313006755942000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "386207df9a65f98f08e46f2a921885fc5de339113ecdf86fbe7ec241c9594bfb",
+   "orders": "848d49966ae21b8ffffa5baf6eb5b26587bf21654d64e56c0e6934a495f768b3",
+   "answer": [
+    1,
+    4,
+    3,
+    2,
+    7,
+    6,
+    5,
+    8
+   ]
+  },
+  {
+   "index": 110,
+   "n": 9,
+   "parents": 481,
+   "permutations": 3634,
+   "linear_best": 343362249818081872000000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "a20c4e7d7af18daa6aff62a7aefb81da5f3dca9f4dd24d4ee6a46c2e4b4e99a6",
+   "orders": "aec150e6b09e101bb77f7a0638857fa40901e5277529e1ee56a080446f3f07e0",
+   "answer": [
+    1,
+    3,
+    6,
+    2,
+    4,
+    7,
+    9,
+    5,
+    8
+   ]
+  },
+  {
+   "index": 111,
+   "n": 10,
+   "parents": 481,
+   "permutations": 13737,
+   "linear_best": 332410587998661221500000,
+   "beats_all": true,
+   "accepted": 1,
+   "input": "5b98847b3534efb8aeaef5634e11360aeeacf8b01591f8ae3373b8b339abffac",
+   "orders": "b7603af1bd5676b7509a83ace283fc8ded988384ca7a962cf1a388185f0aeb6e",
+   "answer": [
+    3,
+    2,
+    4,
+    5,
+    1,
+    8,
+    6,
+    10,
+    7,
+    9
+   ]
+  }
+ ]
+}

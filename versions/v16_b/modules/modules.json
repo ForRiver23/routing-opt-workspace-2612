@@ -1,0 +1,46 @@
+{
+ "ordered": [
+  {
+   "part": "odd",
+   "file": "01-odd.patch",
+   "original_sha256": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+   "applied_sha256": "96bcf80533cdc1bcf6be2d832c9c455ada25c41cb7bb07d1fc91d33a6a2019f2",
+   "bytes": 4041,
+   "sha256": "5d6db6383307c3c237930ec474ef6bd2d6c0bf1b3198152381e00f5f8ee5aca8",
+   "hunks": 6
+  },
+  {
+   "part": "csr",
+   "file": "02-csr.patch",
+   "original_sha256": "96bcf80533cdc1bcf6be2d832c9c455ada25c41cb7bb07d1fc91d33a6a2019f2",
+   "applied_sha256": "1161060e60581074e18f6b7e9ab625cb43e2eb1bf310c7a6cf471691ae2095c6",
+   "bytes": 3573,
+   "sha256": "1a1b04e56a26d79bb3bc31cdb47e67705c45e405b040c0d3d4051eb97211bfad",
+   "hunks": 5
+  },
+  {
+   "part": "tailcsr",
+   "file": "03-tailcsr.patch",
+   "original_sha256": "1161060e60581074e18f6b7e9ab625cb43e2eb1bf310c7a6cf471691ae2095c6",
+   "applied_sha256": "443ec472fec68180e4a2c13e27d672c440020ffd9301ac2846d69608e4f5e3ab",
+   "bytes": 11131,
+   "sha256": "813dc2dfc3fa5591a74fae8b8589535de924f61de11f048877504e6760db7ec5",
+   "hunks": 13
+  },
+  {
+   "part": "tailrank",
+   "file": "04-tailrank.patch",
+   "original_sha256": "443ec472fec68180e4a2c13e27d672c440020ffd9301ac2846d69608e4f5e3ab",
+   "applied_sha256": "dfb54fdb91f300d758c89c695e19cdad4de25485db077182cadda291d95e97f0",
+   "bytes": 1018,
+   "sha256": "223fd1546e8ddafed42cb0983bfbe1daef8a1ad05cfabb6fbb00df202f111334",
+   "hunks": 1
+  }
+ ],
+ "annotations": {
+  "file": "annotations.patch",
+  "sha256": "45ebfcbb85b53fd7dc8b37f89ade42a5a6ea252d7e9a64104fc4e9b4e26eae59"
+ },
+ "release_sha256": "3ba21c721bc3b4b25caf5e2dd8bb8a36382992ccd038ec080b1a969b97000329",
+ "combined_sha256": "9095cf60000a40e1f5302d5e7dd9e9757493b6d324157c3c6ca2466d0478759c"
+}

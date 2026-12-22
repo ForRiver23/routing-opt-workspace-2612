@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CF 2291A · v15 本地配对分差</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,CanvasText);font:13px/1.4 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{--strong:var(--chart-2,#078677);--weak:var(--muted-foreground,#858b95);--line:var(--border,#cdd4dd);
+ --negative:var(--destructive,#c24136);--figure:var(--font-mono,monospace);--tail:196px;--front:103px}
+nav,.buttons,.group,.key,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,.group{justify-content:space-between}
+nav{row-gap:6px;padding-bottom:12px}
+.buttons{gap:2px;border-radius:7px;background:var(--secondary,#e5ebef);padding:3px}
+button{font:inherit;font-size:12px;background:none;border:0;color:var(--secondary-foreground,#363f4e);padding:4px 8px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{color:var(--foreground,#172531);background:var(--background,#fff);box-shadow:0 1px 3px #0002;font-weight:650}
+button:focus-visible,.row:focus-visible{outline:2px solid var(--ring,#178d80)}
+.key{font-size:13px;gap:6px}
+.legend{font-size:11px;color:var(--weak);gap:15px;align-items:center}
+.legend span:before{content:"";display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:5px;background:currentColor}
+.legend .good:before{background:var(--strong)}
+#chart{margin-top:8px}
+.group{border-top:1px solid var(--line);padding:10px 0 6px;font-size:13px;font-weight:650}
+.group span{font-size:11px;color:var(--weak);font-weight:400}
+.grid{display:grid;grid-template-columns:var(--front) minmax(50px,1fr) var(--tail);align-items:center;column-gap:9px}
+.row{height:27px;font-size:12px;position:relative}
+.row.all{font-weight:650}
+.name small{font-size:10px;color:var(--weak);padding-left:6px;font-weight:400}
+.value{font:11.5px var(--figure);white-space:nowrap;text-align:right;letter-spacing:-.15px}
+.value b{font-weight:600;color:var(--tint)}
+.value span{color:var(--weak)}
+.strip{position:relative;height:27px}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.55}
+.tick.origin{opacity:1;background:var(--weak)}
+.range{position:absolute;top:13px;background:var(--tint);height:2px}
+.range:after,.range:before{content:"";position:absolute;background:var(--tint);height:8px;width:1.5px;top:-3px}
+.range:after{right:0}
+.mark{position:absolute;transform:translateX(-50%);top:10px;width:8px;height:8px;border-radius:50%;background:var(--tint);outline:1.5px solid var(--background,Canvas)}
+.row.all .mark{width:9px;height:9px;top:9px}
+.axis{font-size:11px;color:var(--weak);height:24px}
+.axis .strip{height:20px}
+.axis .strip span{position:absolute;transform:translateX(-50%);font:10px var(--figure);top:3px;white-space:nowrap}
+.endnote{font-size:11px;line-height:1.6;color:var(--weak);margin-top:10px}
+.tail{text-align:right}
+.row:hover{background:color-mix(in srgb,var(--weak) 9%,transparent)}
+@media(max-width:545px){
+ main{--tail:111px;--front:77px}
+ nav{justify-content:flex-start}
+ .grid{column-gap:7px}
+ .row,.row .strip{height:36px}
+ .range{top:17px}.row .mark,.row.all .mark{top:14px}
+ .value{font-size:11px;letter-spacing:-.25px}
+ .value span{display:block;font-size:10px;letter-spacing:-.45px}
+ .name small{display:none}
+ .legend{gap:12px}
+ button{padding:4px 6px}
+ .group{font-size:12px}
+ .axis{font-size:10px}
+ .axis .strip span{font-size:9px}
+ .axis .strip span:nth-child(even):not(.zero){display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <div class="key"><b>v15</b> 减去 <div class="buttons" role="group" aria-label="基线版本" data-option="base">
+  <button data-pick="v14">v14</button><button data-pick="v13">v13</button></div></div>
+  <div class="buttons" role="group" aria-label="统计口径" data-option="unit">
+  <button data-pick="mean">例均分差</button><button data-pick="sum">合计分差</button></div>
+  <div class="buttons" role="group" aria-label="新样本轮次" data-option="round">
+  <button data-pick="">首轮主比较</button><button data-pick="5">五轮均分</button></div>
+</nav>
+<div class="legend"><span class="good">区间全正</span><span>区间含零</span><div>横线为 95% 聚类置信区间</div></div>
+<div id="chart" aria-live="polite"></div>
+<div class="endnote">分层按同次 v14 均分划分。低分可动组排除已证最优的输入。新样本按生成模板聚类，原始组按输入聚类。重复运行先在输入内取平均。所有分差均来自本地配对测试。</div>
+</main>
+<script>
+const source={"fresh":{"v14":{"overall":{"n":100,"clusters":25,"left":4112.1235850115,"right":4119.3069356498,"sum":7.183350638300016,"lo":3.684590684555052,"hi":11.346879015190028,"mean":0.07183350638300016,"mean_lo":0.036845906845550516,"mean_hi":0.11346879015190028,"wins":74,"losses":23,"ties":3},"low":{"n":32,"clusters":8,"left":878.3780784825,"right":879.1682448614,"sum":0.7901663789000004,"lo":0.10826052763501207,"hi":1.4471347237199985,"mean":0.024692699340625013,"mean_lo":0.003383141488594127,"mean_hi":0.045222960116249954,"wins":22,"losses":10,"ties":0},"low_free":{"n":32,"clusters":8,"left":878.3780784825,"right":879.1682448614,"sum":0.7901663789000004,"lo":0.10826052763501207,"hi":1.4471347237199985,"mean":0.024692699340625013,"mean_lo":0.003383141488594127,"mean_hi":0.045222960116249954,"wins":22,"losses":10,"ties":0},"mid":{"n":32,"clusters":8,"left":1208.4910281183,"right":1210.0770802492,"sum":1.5860521309000006,"lo":0.7343231010799874,"hi":2.3103467581000032,"mean":0.04956412909062502,"mean_lo":0.022947596908749607,"mean_hi":0.0721983361906251,"wins":24,"losses":8,"ties":0},"high":{"n":36,"clusters":9,"left":2025.2544784107,"right":2030.0616105392,"sum":4.807132128500015,"lo":1.7006190114550512,"hi":8.260087541699988,"mean":0.1335314480138893,"mean_lo":0.04723941698486253,"mean_hi":0.229446876158333,"wins":28,"losses":5,"ties":3}},"v13":{"overall":{"n":100,"clusters":25,"left":4103.525219576,"right":4119.3069356498,"sum":15.781716073800016,"lo":10.369402934765015,"hi":21.864704528120004,"mean":0.15781716073800017,"mean_lo":0.10369402934765015,"mean_hi":0.21864704528120005,"wins":83,"losses":15,"ties":2},"low":{"n":32,"clusters":8,"left":876.6733640939,"right":879.1682448614,"sum":2.4948807675000033,"lo":0.9194348748874884,"hi":3.951291234490008,"mean":0.0779650239843751,"mean_lo":0.028732339840234013,"mean_hi":0.12347785107781276,"wins":24,"losses":8,"ties":0},"low_free":{"n":32,"clusters":8,"left":876.6733640939,"right":879.1682448614,"sum":2.4948807675000033,"lo":0.9194348748874884,"hi":3.951291234490008,"mean":0.0779650239843751,"mean_lo":0.028732339840234013,"mean_hi":0.12347785107781276,"wins":24,"losses":8,"ties":0},"mid":{"n":32,"clusters":8,"left":1206.2958755362,"right":1210.0770802492,"sum":3.781204713000008,"lo":2.0799131776000124,"hi":5.264728577099987,"mean":0.11816264728125025,"mean_lo":0.06499728680000039,"mean_hi":0.1645227680343746,"wins":27,"losses":5,"ties":0},"high":{"n":36,"clusters":9,"left":2020.5559799459,"right":2030.0616105392,"sum":9.505630593300005,"lo":5.3490563630000025,"hi":13.950508208517483,"mean":0.26404529425833345,"mean_lo":0.1485848989722223,"mean_hi":0.38751411690326343,"wins":32,"losses":2,"ties":2}}},"alternate":{"v14":{"overall":{"n":96,"clusters":24,"left":3680.2300085082998,"right":3686.2323414808,"sum":6.002332972500028,"lo":4.157921549662529,"hi":8.156435401902543,"mean":0.06252430179687529,"mean_lo":0.043311682808984675,"mean_hi":0.08496286876981816,"wins":80,"losses":14,"ties":2},"low":{"n":16,"clusters":4,"left":426.9774293102,"right":427.7111250565,"sum":0.7336957463000076,"lo":0.46182543719999813,"hi":1.005566055400017,"mean":0.04585598414375047,"mean_lo":0.028864089824999883,"mean_hi":0.06284787846250106,"wins":12,"losses":4,"ties":0},"low_free":{"n":16,"clusters":4,"left":426.9774293102,"right":427.7111250565,"sum":0.7336957463000076,"lo":0.46182543719999813,"hi":1.005566055400017,"mean":0.04585598414375047,"mean_lo":0.028864089824999883,"mean_hi":0.06284787846250106,"wins":12,"losses":4,"ties":0},"mid":{"n":68,"clusters":17,"left":2591.0354260014,"right":2594.2701857448,"sum":3.2347597434000264,"lo":2.1834122574300237,"hi":4.433912256772495,"mean":0.04756999622647098,"mean_lo":0.03210900378573564,"mean_hi":0.06520459201136022,"wins":56,"losses":10,"ties":2},"high":{"n":12,"clusters":3,"left":662.2171531967,"right":664.2510306795,"sum":2.033877482799994,"lo":1.3255182533999914,"hi":2.4902644965000036,"mean":0.16948979023333285,"mean_lo":0.11045985444999928,"mean_hi":0.2075220413750003,"wins":12,"losses":0,"ties":0}},"v13":{"overall":{"n":96,"clusters":24,"left":3676.0065757830002,"right":3686.2323414808,"sum":10.225765697799986,"lo":7.457666356767537,"hi":13.319551558872506,"mean":0.10651839268541652,"mean_lo":0.07768402454966185,"mean_hi":0.13874532873825526,"wins":82,"losses":11,"ties":3},"low":{"n":16,"clusters":4,"left":426.0441309328,"right":427.7111250565,"sum":1.6669941237000003,"lo":0.8700933119000034,"hi":2.404305864000005,"mean":0.10418713273125002,"mean_lo":0.05438083199375021,"mean_hi":0.1502691165000003,"wins":15,"losses":1,"ties":0},"low_free":{"n":16,"clusters":4,"left":426.0441309328,"right":427.7111250565,"sum":1.6669941237000003,"lo":0.8700933119000034,"hi":2.404305864000005,"mean":0.10418713273125002,"mean_lo":0.05438083199375021,"mean_hi":0.1502691165000003,"wins":15,"losses":1,"ties":0},"mid":{"n":68,"clusters":17,"left":2588.7756663803,"right":2594.2701857448,"sum":5.4945193645,"lo":3.7554831726825015,"hi":7.350754963175002,"mean":0.08080175536029412,"mean_lo":0.05522769371591914,"mean_hi":0.10809933769375003,"wins":55,"losses":10,"ties":3},"high":{"n":12,"clusters":3,"left":661.1867784699,"right":664.2510306795,"sum":3.064252209599985,"lo":2.4013911491999664,"hi":3.3999932018999743,"mean":0.25535435079999874,"mean_lo":0.2001159290999972,"mean_hi":0.28333276682499786,"wins":12,"losses":0,"ties":0}}},"original":{"v14":{"overall":{"n":56,"clusters":56,"left":2095.90285726088,"right":2097.89545239242,"sum":1.9925951315400157,"lo":1.0158882138175178,"hi":3.1402238719695346,"mean":0.035582055920357424,"mean_lo":0.018140860961027103,"mean_hi":0.05607542628517026,"wins":27,"losses":16,"ties":13},"low":{"n":22,"clusters":22,"left":543.06205693482,"right":543.19676448882,"sum":0.134707554000002,"lo":-0.02185129891150032,"hi":0.35944264457050523,"mean":0.006123070636363728,"mean_lo":-0.000993240859613651,"mean_hi":0.016338302025932058,"wins":6,"losses":7,"ties":9},"low_free":{"n":8,"clusters":8,"left":219.1842445252,"right":219.32504035488,"sum":0.14079582968000112,"lo":-0.01171892858500021,"hi":0.33499500458000286,"mean":0.01759947871000014,"mean_lo":-0.0014648660731250262,"mean_hi":0.04187437557250036,"wins":4,"losses":4,"ties":0},"mid":{"n":19,"clusters":19,"left":685.78126902512,"right":686.3882106437,"sum":0.6069416185800037,"lo":0.22338309680350935,"hi":1.0741386935924995,"mean":0.03194429571473704,"mean_lo":0.011757005094921544,"mean_hi":0.05653361545223681,"wins":12,"losses":5,"ties":2},"high":{"n":15,"clusters":15,"left":867.05953130094,"right":868.3104772599,"sum":1.2509459589600098,"lo":0.46907254943801896,"hi":2.1197810760955043,"mean":0.08339639726400065,"mean_lo":0.03127150329586793,"mean_hi":0.14131873840636694,"wins":9,"losses":4,"ties":2}},"v13":{"overall":{"n":56,"clusters":56,"left":2093.47848499694,"right":2097.89545239242,"sum":4.416967395480001,"lo":2.6978947544224963,"hi":6.452918701385999,"mean":0.07887441777642859,"mean_lo":0.04817669204325886,"mean_hi":0.11523069109617856,"wins":39,"losses":4,"ties":13},"low":{"n":22,"clusters":22,"left":542.48898487196,"right":543.19676448882,"sum":0.7077796168599981,"lo":0.2697238902274997,"hi":1.2127863775894965,"mean":0.03217180076636355,"mean_lo":0.012260176828522713,"mean_hi":0.05512665352679529,"wins":10,"losses":3,"ties":9},"low_free":{"n":8,"clusters":8,"left":218.60778015486,"right":219.32504035488,"sum":0.7172602000199972,"lo":0.4771310971999967,"hi":0.9760592529199996,"mean":0.08965752500249966,"mean_lo":0.059641387149999586,"mean_hi":0.12200740661499995,"wins":8,"losses":0,"ties":0},"mid":{"n":19,"clusters":19,"left":684.98529317448,"right":686.3882106437,"sum":1.4029174692199973,"lo":0.5187672489379944,"hi":2.509678635271997,"mean":0.07383776153789459,"mean_lo":0.02730353941778918,"mean_hi":0.13208834922484194,"wins":16,"losses":1,"ties":2},"high":{"n":15,"clusters":15,"left":866.0042069505,"right":868.3104772599,"sum":2.3062703094000057,"lo":1.0895010462030066,"hi":3.73291495789551,"mean":0.1537513539600004,"mean_lo":0.07263340308020044,"mean_hi":0.248860997193034,"wins":13,"losses":0,"ties":2}}},"fresh5":{"v14":{"overall":{"n":100,"clusters":25,"left":4112.95040455374,"right":4119.2329313566,"sum":6.282526802860008,"lo":3.349369374777007,"hi":9.74136676376701,"mean":0.06282526802860008,"mean_lo":0.03349369374777007,"mean_hi":0.09741366763767009,"wins":81,"losses":19,"ties":0},"low":{"n":32,"clusters":8,"left":878.29029467564,"right":879.35896705736,"sum":1.0686723817200032,"lo":0.7527084122905113,"hi":1.3420751400200075,"mean":0.0333960119287501,"mean_lo":0.02352213788407848,"mean_hi":0.041939848125625234,"wins":28,"losses":4,"ties":0},"low_free":{"n":32,"clusters":8,"left":878.29029467564,"right":879.35896705736,"sum":1.0686723817200032,"lo":0.7527084122905113,"hi":1.3420751400200075,"mean":0.0333960119287501,"mean_lo":0.02352213788407848,"mean_hi":0.041939848125625234,"wins":28,"losses":4,"ties":0},"mid":{"n":32,"clusters":8,"left":1208.78071880474,"right":1209.7868177706,"sum":1.0060989658599966,"lo":0.2818534624784918,"hi":1.798843517819995,"mean":0.03144059268312489,"mean_lo":0.008807920702452869,"mean_hi":0.056213859931874846,"wins":23,"losses":9,"ties":0},"high":{"n":36,"clusters":9,"left":2025.87939107336,"right":2030.08714652864,"sum":4.207755455280008,"lo":1.596595096963504,"hi":6.990365498879509,"mean":0.11688209598000023,"mean_lo":0.044349863804541784,"mean_hi":0.19417681941331968,"wins":30,"losses":6,"ties":0}},"v13":{"overall":{"n":100,"clusters":25,"left":4105.1912992131,"right":4119.2329313566,"sum":14.041632143500008,"lo":9.450273373125011,"hi":19.403670821219976,"mean":0.14041632143500007,"mean_lo":0.09450273373125011,"mean_hi":0.19403670821219976,"wins":91,"losses":9,"ties":0},"low":{"n":32,"clusters":8,"left":876.42960563546,"right":879.35896705736,"sum":2.9293614219,"lo":1.7641282644799974,"hi":4.042331122920006,"mean":0.091542544434375,"mean_lo":0.05512900826499992,"mean_hi":0.12632284759125018,"wins":30,"losses":2,"ties":0},"low_free":{"n":32,"clusters":8,"left":876.42960563546,"right":879.35896705736,"sum":2.9293614219,"lo":1.7641282644799974,"hi":4.042331122920006,"mean":0.091542544434375,"mean_lo":0.05512900826499992,"mean_hi":0.12632284759125018,"wins":30,"losses":2,"ties":0},"mid":{"n":32,"clusters":8,"left":1206.5564193188,"right":1209.7868177706,"sum":3.2303984518000064,"lo":1.8599297112340172,"hi":4.728966581099999,"mean":0.1009499516187502,"mean_lo":0.05812280347606304,"mean_hi":0.14778020565937497,"wins":30,"losses":2,"ties":0},"high":{"n":36,"clusters":9,"left":2022.20527425884,"right":2030.08714652864,"sum":7.881872269800001,"lo":4.01387503548,"hi":12.076624118559502,"mean":0.2189408963833334,"mean_lo":0.11149652876333332,"mean_hi":0.3354617810710973,"wins":31,"losses":5,"ties":0}}},"alternate5":{"v14":{"overall":{"n":96,"clusters":24,"left":3680.52008056446,"right":3685.74596425228,"sum":5.22588368782,"lo":3.5392617323580065,"hi":7.235388969873979,"mean":0.054436288414791666,"mean_lo":0.03686730971206257,"mean_hi":0.07536863510285395,"wins":88,"losses":8,"ties":0},"low":{"n":16,"clusters":4,"left":426.96932895924,"right":427.57230391288,"sum":0.6029749536400019,"lo":0.26998155584000044,"hi":1.0106308400600077,"mean":0.03768593460250012,"mean_lo":0.016873847240000028,"mean_hi":0.06316442750375048,"wins":15,"losses":1,"ties":0},"low_free":{"n":16,"clusters":4,"left":426.96932895924,"right":427.57230391288,"sum":0.6029749536400019,"lo":0.26998155584000044,"hi":1.0106308400600077,"mean":0.03768593460250012,"mean_lo":0.016873847240000028,"mean_hi":0.06316442750375048,"wins":15,"losses":1,"ties":0},"mid":{"n":68,"clusters":17,"left":2591.08088847366,"right":2593.96468141968,"sum":2.883792946020003,"lo":1.929758098896007,"hi":3.967539738707499,"mean":0.04240871979441181,"mean_lo":0.028378795572000102,"mean_hi":0.05834617262805146,"wins":61,"losses":7,"ties":0},"high":{"n":12,"clusters":3,"left":662.46986313156,"right":664.20897891972,"sum":1.7391157881599952,"lo":0.9737074844399815,"hi":2.5702341370799973,"mean":0.1449263156799996,"mean_lo":0.08114229036999845,"mean_hi":0.21418617808999976,"wins":12,"losses":0,"ties":0}},"v13":{"overall":{"n":96,"clusters":24,"left":3676.15370203428,"right":3685.74596425228,"sum":9.592262217999984,"lo":6.7193717049839865,"hi":12.985570039366472,"mean":0.0999193981041665,"mean_lo":0.06999345526024986,"mean_hi":0.13526635457673408,"wins":91,"losses":5,"ties":0},"low":{"n":16,"clusters":4,"left":426.26291997802,"right":427.57230391288,"sum":1.3093839348599985,"lo":0.6248197144000002,"hi":2.0178779848999993,"mean":0.0818364959287499,"mean_lo":0.03905123215000001,"mean_hi":0.12611737405624995,"wins":15,"losses":1,"ties":0},"low_free":{"n":16,"clusters":4,"left":426.26291997802,"right":427.57230391288,"sum":1.3093839348599985,"lo":0.6248197144000002,"hi":2.0178779848999993,"mean":0.0818364959287499,"mean_lo":0.03905123215000001,"mean_hi":0.12611737405624995,"wins":15,"losses":1,"ties":0},"mid":{"n":68,"clusters":17,"left":2588.43734017134,"right":2593.96468141968,"sum":5.52734124833999,"lo":3.5670659774149938,"hi":7.703775944577985,"mean":0.08128443012264691,"mean_lo":0.05245685260904403,"mean_hi":0.11329082271438214,"wins":64,"losses":4,"ties":0},"high":{"n":12,"clusters":3,"left":661.45344188492,"right":664.20897891972,"sum":2.7555370347999952,"lo":1.3978113299999835,"hi":4.204514511419996,"mean":0.22962808623333295,"mean_lo":0.11648427749999862,"mean_hi":0.35037620928499963,"wins":12,"losses":0,"ties":0}}}};
+const opts={base:"v14",unit:"mean",round:""};
+const titles={overall:"全体",low:"低于 30",low_free:"低分可动",mid:"30–48",high:"高于 48"};
+const series=[["fresh","主生成",100],["alternate","独立生成",96],["original","原始输入",56]];
+const sign=(x,d)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):(x>0?"+":"−")+Math.abs(x).toFixed(d);
+function render(){
+ document.querySelectorAll("button").forEach(el=>{el.setAttribute("aria-pressed",String(opts[el.parentNode.dataset.option]===el.dataset.pick))});
+ const a=opts.unit==="mean",k=a?"mean":"sum",l=a?"mean_lo":"lo",h=a?"mean_hi":"hi",digits=a?3:2;
+ const data=series.map(([id,name,n])=>({q:source[id+(id==="original"?"":opts.round)][opts.base],name,n,rounds:id==="original"?5:(opts.round||1)}));
+ const v=data.flatMap(e=>Object.values(e.q));
+ const gmin=Math.min(0,...v.map(e=>e[l])),gmax=Math.max(0,...v.map(e=>e[h]));
+ const step=[.001,.002,.005,.01,.02,.025,.05,.1,.2,.25,.5,1,2,3,5,10,20,50,100].find(x=>x>=(gmax-gmin)/4.5)||100;
+ const left=Math.min(-1,Math.floor(gmin/step)),right=Math.max(1,Math.ceil(gmax/step));
+ const dx=x=>4+92*((x/step-left)/(right-left));
+ let labels="",lines="";
+ for(let i=left;i<=right;i++){
+  const v=i===0?"0":sign(step*i,step<.01?3:step<.1?(step===.025?3:2):step<1?(step===.25?2:1):0);
+  labels+='<span class="'+(!i?'zero':'')+'" style="left:'+dx(step*i)+'%">'+v+'</span>';
+  lines+='<i class="tick '+(!i?'origin':'')+'" style="left:'+dx(step*i)+'%"></i>';
+ }
+ let page='<div class="grid axis"><span>v14 分层</span><div class="strip">'+labels+'</div><span class="tail">分差 [95% 区间]</span></div>';
+ for(const z of data){
+  const w=z.q.overall;
+  page+='<div class="group">'+z.name+' · '+z.n+' 例 × '+z.rounds+' 轮<span>'+w.wins+' 胜　'+w.losses+' 负　'+w.ties+' 平</span></div>';
+  for(const [id,txt] of Object.entries(titles)){
+   const val=z.q[id]; if(!val)continue;
+   const color=val[l]>0?'strong':(val[h]<0?'negative':'weak');
+   const tooltip=val.n+' 例，'+val.clusters+' 簇，'+opts.base+' 合计 '+val.left.toFixed(4)+'，v15 合计 '+val.right.toFixed(4)+'，分差 '+sign(val[k],5)+' ['+sign(val[l],5)+', '+sign(val[h],5)+']';
+   page+='<div class="grid row '+(id==="overall"?"all":"")+'" style="--tint:var(--'+color+')" title="'+tooltip+'" aria-label="'+txt+'，'+tooltip+'"><div class="name">'+txt+'<small>'+val.n+'</small></div><div class="strip">'+lines+
+    '<div class="range" style="left:'+dx(val[l])+'%;width:'+(dx(val[h])-dx(val[l]))+'%"></div><i class="mark" style="left:'+dx(val[k])+'%"></i></div><div class="value"><b>'+sign(val[k],digits)+'</b> <span>['+sign(val[l],digits)+', '+sign(val[h],digits)+']</span></div></div>';
+  }
+ }
+ document.getElementById('chart').innerHTML=page;
+}
+document.querySelectorAll("button").forEach(el=>el.addEventListener("click",()=>{opts[el.parentNode.dataset.option]=el.dataset.pick;render()}));render();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+ "utc": "2026-12-22T05:47:23.600036+00:00",
+ "windows_builds": 18,
+ "linux_builds": 13,
+ "small": {
+  "ab_full": {
+   "total_permutations": 34348857,
+   "feasible_permutations": 4390306,
+   "n": 113,
+   "error": {
+    "ab_full": 4.997957603336545e-11,
+    "ab_full_clangp": 4.997957603336545e-11,
+    "ab_full_gcc15p": 4.997957603336545e-11,
+    "ab_full_san": 4.997957603336545e-11
+   }
+  },
+  "ab_arch": {
+   "total_permutations": 34348857,
+   "feasible_permutations": 4390306,
+   "n": 113,
+   "error": {
+    "ab_arch": 4.997957603336545e-11,
+    "ab_arch_clangp": 4.997957603336545e-11,
+    "ab_arch_gcc15p": 4.997957603336545e-11,
+    "ab_arch_san": 4.997957603336545e-11
+   }
+  },
+  "ab_fast_exact": {
+   "total_permutations": 34348857,
+   "feasible_permutations": 4390306,
+   "n": 113,
+   "error": {
+    "ab_fast_exact": 4.997957603336545e-11,
+    "ab_fast_exact_clangp": 4.997957603336545e-11,
+    "ab_fast_exact_gcc15p": 4.997957603336545e-11,
+    "ab_fast_exact_san": 4.997957603336545e-11
+   }
+  }
+ },
+ "linux": {
+  "answers": 798,
+  "small": 113,
+  "fixed": 20,
+  "max_error": 4.997957603336545e-11
+ },
+ "forced": {
+  "ab_full_cut": {
+   "records": 196,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 196,
+   "peak_bytes": 23445504,
+   "peak_mib": 22.359375,
+   "mean_cpu_s": 0.06704400510204081,
+   "max_cpu_s": 0.171875,
+   "max_wall_s": 1.11595270014368,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 196,
+   "emergency": 196
+  },
+  "ab_arch_cut": {
+   "records": 196,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 196,
+   "peak_bytes": 23445504,
+   "peak_mib": 22.359375,
+   "mean_cpu_s": 0.06863839285714286,
+   "max_cpu_s": 0.171875,
+   "max_wall_s": 1.2625990000087768,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 196,
+   "emergency": 196
+  },
+  "ab_fast_exact_cut": {
+   "records": 196,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 196,
+   "peak_bytes": 23449600,
+   "peak_mib": 22.36328125,
+   "mean_cpu_s": 0.06903698979591837,
+   "max_cpu_s": 0.234375,
+   "max_wall_s": 1.270934599917382,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 196,
+   "emergency": 196
+  }
+ },
+ "certified": {
+  "ab_fast_exact": 18,
+  "ab_arch": 13,
+  "ab_full": 18
+ },
+ "sanitizer": {
+  "ab_full_san": {
+   "records": 49,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 0,
+   "peak_bytes": 148004864,
+   "peak_mib": 141.1484375,
+   "mean_cpu_s": 0.4901147959183674,
+   "max_cpu_s": 1.765625,
+   "max_wall_s": 2.652112399926409,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 49
+  },
+  "ab_arch_san": {
+   "records": 49,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 0,
+   "peak_bytes": 35045376,
+   "peak_mib": 33.421875,
+   "mean_cpu_s": 0.4728954081632653,
+   "max_cpu_s": 1.765625,
+   "max_wall_s": 1.891394800040871,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 49
+  },
+  "ab_fast_exact_san": {
+   "records": 49,
+   "official_ok": true,
+   "independent_ok": true,
+   "stderr": 0,
+   "peak_bytes": 68583424,
+   "peak_mib": 65.40625,
+   "mean_cpu_s": 0.4741709183673469,
+   "max_cpu_s": 1.765625,
+   "max_wall_s": 1.8470616999547929,
+   "cpu_ge5": 0,
+   "wall_ge5": 0,
+   "cpu_lt462": 49
+  }
+ },
+ "forced_frontier": {
+  "total_permutations": 34348857,
+  "feasible_permutations": 4390306,
+  "n": 113,
+  "error": {
+   "sanFrontier": 4.997957603336545e-11
+  },
+  "proofs": 99,
+  "feasible_linear": 107
+ },
+ "archive": {
+  "passed": true,
+  "cases": 112,
+  "permutations": 280641,
+  "beats_all": 44
+ },
+ "end_to_end": {
+  "cert": {
+   "finished": "2026-12-22T05:41:40.760864+00:00",
+   "plan": "1d8374c9cbb83ca23e590f267eed3921fcb9b79e48ec4fa24a7c823ae102efbb",
+   "records": "c318b42ac596b6891ced71a57daad2832f64e1a1e2b16e057ab9da17a115b058",
+   "cases": 18,
+   "answers": 54,
+   "independent": true
+  },
+  "expire": {
+   "finished": "2026-12-22T05:45:35.631693+00:00",
+   "plan": "ca61c8c6e98bc854e75e5f72571e30dd1c0500f5f191f0749151866f306b2bb3",
+   "records": "99d88c649ea30932844f2b268c12b1f75347f004efbfe11c508370d104f5d37d",
+   "cases": 196,
+   "answers": 588,
+   "independent": true
+  },
+  "sanMixed": {
+   "finished": "2026-12-22T05:46:41.484960+00:00",
+   "plan": "ab6ee02702821c62eddbb55866e3d8f5de3951e2f03d23c74be33f4bc5ecec4f",
+   "records": "430ea6c7ef9dd9f532f2e9821c451328cef293eb49e5a4ea36699759f8ab1f65",
+   "cases": 49,
+   "answers": 147,
+   "independent": true
+  },
+  "sanFrontier": {
+   "finished": "2026-12-22T05:46:56.908082+00:00",
+   "plan": "f16c7ae8fa2fb33d86d2d0b7db78b315ac3d12377737ecbc9f6a3c89779b6863",
+   "records": "817d4f5fe51d1c80a28cd052c9effa93df5cc07b9fd6f34e3023df999ba04525",
+   "cases": 113,
+   "answers": 113,
+   "independent": true
+  },
+  "small_ab_full": {
+   "finished": "2026-12-22T05:43:04.791098+00:00",
+   "plan": "839d220e782cb135839ec8e125e870fe926997ff7a411b4662f3726be6dfbeb8",
+   "records": "69db58ee300b8f2149a337438948690ff8bc4c9f3f5cf995e81ceff06602cd10",
+   "cases": 113,
+   "answers": 452,
+   "independent": true
+  },
+  "parity_ab_full": {
+   "finished": "2026-12-22T05:45:56.986429+00:00",
+   "plan": "d6fa133edfbcf4d913d529b798428eeeec94e97944b55b08938ac463a999ae62",
+   "records": "941a621e3c13627355dc2ad51d8cf011190377356772f4b663ca9a1f6e7035d4",
+   "cases": 49,
+   "answers": 147,
+   "independent": true
+  },
+  "small_ab_arch": {
+   "finished": "2026-12-22T05:43:59.272341+00:00",
+   "plan": "d095a0e1ceae1c8aa75708eea7812d7422b3937e830f60c190780d926ebb7fdf",
+   "records": "6e844c457bb40f9eb25700b80416df07336e9c8f11401f2c990a4268d868b7bf",
+   "cases": 113,
+   "answers": 452,
+   "independent": true
+  },
+  "parity_ab_arch": {
+   "finished": "2026-12-22T05:46:09.356543+00:00",
+   "plan": "e0b4b5f11100fccb1dea8b5f58ae6631558b8252a3277883c569916cc1d87e15",
+   "records": "8a076578d988424f82bb4adf5f4bf46a49bc2ab5645f1af490fcfb0126ee95a3",
+   "cases": 49,
+   "answers": 147,
+   "independent": true
+  },
+  "small_ab_fast_exact": {
+   "finished": "2026-12-22T05:44:54.450289+00:00",
+   "plan": "0e7ff5b6a5e3647bb6790fcb83fe3dee7bd8370b9fb2da8cd3362717c4a1c339",
+   "records": "534d8b497c5705c64c7ff1a1a8780c4ae8c0bdcb92f020f24d0eb51d57fd78a0",
+   "cases": 113,
+   "answers": 452,
+   "independent": true
+  },
+  "parity_ab_fast_exact": {
+   "finished": "2026-12-22T05:46:21.464539+00:00",
+   "plan": "e16c3576a912a4907f00f2f85456c8cf0f2c6bcfa0242784533d63696aefacb4",
+   "records": "dd8ec775e7e7fbbc4acb2fa604bc944f8959eabe1b2fb564eeba7ff447a36fd0",
+   "cases": 49,
+   "answers": 147,
+   "independent": true
+  }
+ },
+ "passed": true
+}

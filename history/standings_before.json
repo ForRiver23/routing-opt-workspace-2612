@@ -1,0 +1,35 @@
+{
+  "contest": {
+    "id": 2291,
+    "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
+    "type": "IOI",
+    "phase": "CODING",
+    "frozen": false,
+    "durationSeconds": 1209600,
+    "startTimeSeconds": 1796727600,
+    "relativeTimeSeconds": 979228
+  },
+  "handle": "ForRiver",
+  "checked": "2026-12-20T03:01:13.7471760+08:00",
+  "rank": 1475,
+  "points": 903.178,
+  "participants": 6567,
+  "cuts": [
+    {
+      "rank": 1,
+      "points": 915.246
+    },
+    {
+      "rank": 100,
+      "points": 914.132
+    },
+    {
+      "rank": 500,
+      "points": 911.576
+    },
+    {
+      "rank": 1000,
+      "points": 907.716
+    }
+  ]
+}

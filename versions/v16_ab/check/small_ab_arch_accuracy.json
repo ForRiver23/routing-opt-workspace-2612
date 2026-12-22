@@ -1,0 +1,11 @@
+{
+ "total_permutations": 34348857,
+ "feasible_permutations": 4390306,
+ "n": 113,
+ "error": {
+  "ab_arch": 4.997957603336545e-11,
+  "ab_arch_clangp": 4.997957603336545e-11,
+  "ab_arch_gcc15p": 4.997957603336545e-11,
+  "ab_arch_san": 4.997957603336545e-11
+ }
+}

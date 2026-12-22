@@ -1,0 +1,25 @@
+{
+ "base": "ea7a932326bb0c89c3045f0ebb3c951eceb7b565ab41591e24ad6d97d9ff31c4",
+ "parents": {
+  "v15": "aea5c859b38d089ce9be65668855bbefff67a8a07ce947751732193ce379d267",
+  "v16_a": "895dcad3e61ec6fa29fec87ab315277f202747315fac363fc44b2fbb2deee946",
+  "v16_b": "dbc18f8211a580693b2ff5f7d9c9cdc3c6860fed3994ba7bd4c51e5b4ff62193"
+ },
+ "patches": {
+  "archive": {
+   "sha256": "5348d7a4d8bbe87e7d5d49b07403a924d4ed82d5c7024f4359fdeba883988887",
+   "hunks": 4
+  },
+  "exact": {
+   "sha256": "2d42fb34bc961516b8562ee175dc7155f222f835876fcee185d96f3d576a848f",
+   "hunks": 2
+  },
+  "engine": {
+   "sha256": "9095cf60000a40e1f5302d5e7dd9e9757493b6d324157c3c6ca2466d0478759c",
+   "hunks": 19
+  }
+ },
+ "unmodified_union": "aa22cbb095185684d6aea6026480f9b1c2e5de9de56774d9bb829249e8af8ef9",
+ "packer": "403dab9a098850e0dd1595474da93aa9e4ba558a84f5ef9ac6729634fe88ed4d",
+ "time": "2026-12-22T05:38:44.653251+00:00"
+}

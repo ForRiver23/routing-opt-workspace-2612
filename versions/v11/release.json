@@ -1,0 +1,13 @@
+{
+  "variant": "live+relay+aos+blocks+glide+chain+adapt+regret+sharp+both",
+  "trial": "runoff",
+  "source_bytes": 242249,
+  "lf_bytes": 63740,
+  "crlf_bytes": 64015,
+  "sha256": {
+    "solver.cpp": "666ecfedffadfc6f858e06ce60d97b8a71b882f866efd85a194fe4ac2f145941",
+    "solver_submit.cpp": "c0ab2955d8bf6bf5f8dd808f1e6b8add64be7a9b68275bdd35f33a4dddb36f87",
+    "solver_v11_backup.cpp": "666ecfedffadfc6f858e06ce60d97b8a71b882f866efd85a194fe4ac2f145941",
+    "solver_submit_v11_backup.cpp": "c0ab2955d8bf6bf5f8dd808f1e6b8add64be7a9b68275bdd35f33a4dddb36f87"
+  }
+}

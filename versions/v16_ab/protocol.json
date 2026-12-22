@@ -1,0 +1,53 @@
+{
+ "utc": "2026-12-22T05:47:25.893035+00:00",
+ "dev": {
+  "arms": [
+   "v15",
+   "v16_a",
+   "v16_b",
+   "ab_full",
+   "ab_arch",
+   "ab_fast_exact"
+  ],
+  "seed": 22911631,
+  "inputs": "497327bae2ba81baa9066dd76b9f3dcd4ad5ddb9a99bb374afdddb0ec1785bea",
+  "ordered": "Six-arm Williams rows in mirrored pairs. Rotate the omitted pair across templates.",
+  "selection": "Rank the three merge variants by mean points on 196 distinct Windows development inputs. If the archive-only variant leads but its paired 95% interval against the best exact variant includes zero and it misses certified optima, prefer the leading exact variant with 18/18 certifications. Resolve numerical ties within 1e-10 in favor of the faster capacity probe, then the full exact variant. Correctness, compiler and byte-limit checks are mandatory.",
+  "linux": "Supplementary development-only ablation to isolate archive cadence at fixed preflight. Excluded from selection.",
+  "known": "The 18 certified originals are also diagnostic cases before freeze. No original is described as unseen."
+ },
+ "final": {
+  "arms": [
+   "v15",
+   "v16_a",
+   "v16_b",
+   "v16_ab"
+  ],
+  "main": [
+   650001,
+   650004
+  ],
+  "alternate": [
+   660001,
+   660004
+  ],
+  "windows": "WinLibs GCC 14.2.0 static builds of the original LF submissions. Normal priority, affinity set before resume.",
+  "generation": "Both generated suites are created strictly after binary and source freeze. Check SHA-256 against prior manifests and the development panel. Start-order seeds are taken from the freeze hash.",
+  "ordered": "Balanced Williams square within each four-case template. Originals run twice on the same core with order reversed.",
+  "original": "32474de62cc8442e88597de49f71c18321200fe64334640a530fc6e1075a98ea",
+  "scorer": "5dfd18d4572ddb447f4bac85732295dedef61b5efad8162f1a436342180c1778",
+  "validation": "Official scorer plus independent reconstruction of all windows, direct arcs, cost, integer gain and risk, points.",
+  "unit": "One average per distinct input. The 56 paired original replicates are averaged before comparison. Scores belong to the unmodified submitted packages.",
+  "tiers": "v15 average points <30, 30 through 48 inclusive, >48. Also report comparator-relative tiers as sensitivity.",
+  "primary": "Mean candidate minus comparator for each of v15, v16_a and v16_b across all 252 inputs. Report fresh, alternate, generated, original and tier breakdowns.",
+  "ci": {
+   "type": "Two-sided pointwise percentile cluster bootstrap, whole template resampling with replacement. Recompute the denominator using actual multiplicities.",
+   "seed": 22911633,
+   "draws": 50000,
+   "primary": "80 clusters. Share real01..25 between original and fresh. Alternate uses alt01..24. Other originals each have their own cluster.",
+   "sensitivity": "Separate all originals (105). Group alternates by 6 families with linked originals (62). No multiple comparison adjustment."
+  },
+  "win_tolerance": 1e-10,
+  "exact": "Equality of integer (gain, risk, raw cost) with v15 independent certificates on each of 36 runs."
+ }
+}

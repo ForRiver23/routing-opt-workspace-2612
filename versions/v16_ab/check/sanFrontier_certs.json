@@ -1,0 +1,10 @@
+{
+ "total_permutations": 34348857,
+ "feasible_permutations": 4390306,
+ "n": 113,
+ "error": {
+  "sanFrontier": 4.997957603336545e-11
+ },
+ "proofs": 99,
+ "feasible_linear": 107
+}

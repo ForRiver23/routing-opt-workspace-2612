@@ -1,0 +1,282 @@
+{
+  "total_points": 792.1958228738999,
+  "valid": 25,
+  "count": 25,
+  "results": [
+    {
+      "valid": true,
+      "points": 51.3417117418,
+      "reason": "",
+      "cost": 70650795,
+      "budget": 105976192,
+      "G": 0.0,
+      "E": 0.0,
+      "name": "bench01_tiny_n1_zeroQ",
+      "time_s": 0.1237083999440074
+    },
+    {
+      "valid": true,
+      "points": 23.5310018955,
+      "reason": "",
+      "cost": 3045030597,
+      "budget": 3288633049,
+      "G": 467.366,
+      "E": 5.493,
+      "name": "bench02_small_n12_exact",
+      "time_s": 1.7232909000013024
+    },
+    {
+      "valid": true,
+      "points": 24.1427481623,
+      "reason": "",
+      "cost": 3169148720,
+      "budget": 3200840212,
+      "G": 760.348,
+      "E": 6.753,
+      "name": "bench03_small_n18_tightB",
+      "time_s": 1.723035000031814
+    },
+    {
+      "valid": true,
+      "points": 24.0389940967,
+      "reason": "",
+      "cost": 18884058418,
+      "budget": 21716667185,
+      "G": 1276.198,
+      "E": 15.297,
+      "name": "bench04_med_n35_denseDAG",
+      "time_s": 4.672825399902649
+    },
+    {
+      "valid": true,
+      "points": 23.7274537892,
+      "reason": "",
+      "cost": 12000446458,
+      "budget": 12038131355,
+      "G": 3086.834,
+      "E": 25.913,
+      "name": "bench05_med_n60_sidney_trap",
+      "time_s": 4.672344999969937
+    },
+    {
+      "valid": true,
+      "points": 41.9832873343,
+      "reason": "",
+      "cost": 93598700713,
+      "budget": 297713329579,
+      "G": 4452.17,
+      "E": 4.422,
+      "name": "bench06_med_n80_G_dom",
+      "time_s": 4.558112400001846
+    },
+    {
+      "valid": true,
+      "points": 39.3198934617,
+      "reason": "",
+      "cost": 158143650986,
+      "budget": 471566687498,
+      "G": 2314.208,
+      "E": 38.606,
+      "name": "bench07_med_n100_E_dom",
+      "time_s": 4.559657200006768
+    },
+    {
+      "valid": true,
+      "points": 26.4143698935,
+      "reason": "",
+      "cost": 252335640795,
+      "budget": 303133532777,
+      "G": 6101.3,
+      "E": 51.951,
+      "name": "bench08_med_n120_pinned",
+      "time_s": 4.560090800048783
+    },
+    {
+      "valid": true,
+      "points": 28.1051667193,
+      "reason": "",
+      "cost": 29598370278,
+      "budget": 32445363492,
+      "G": 9554.942,
+      "E": 42.605,
+      "name": "bench09_med_n150_cost_skew",
+      "time_s": 4.561167199979536
+    },
+    {
+      "valid": true,
+      "points": 30.784687706,
+      "reason": "",
+      "cost": 584681953649,
+      "budget": 728902925406,
+      "G": 11662.82,
+      "E": 52.166,
+      "name": "bench10_med_n180_pipeline",
+      "time_s": 4.559882899979129
+    },
+    {
+      "valid": true,
+      "points": 33.2833494069,
+      "reason": "",
+      "cost": 874587565402,
+      "budget": 1170985680640,
+      "G": 15005.702,
+      "E": 59.616,
+      "name": "bench11_lrg_n220_balanced",
+      "time_s": 4.5595826000208035
+    },
+    {
+      "valid": true,
+      "points": 24.0964825219,
+      "reason": "",
+      "cost": 219829207494,
+      "budget": 221434694674,
+      "G": 15543.72,
+      "E": 69.026,
+      "name": "bench12_lrg_n250_razorB",
+      "time_s": 4.562137099914253
+    },
+    {
+      "valid": true,
+      "points": 24.3494277593,
+      "reason": "",
+      "cost": 1386743271626,
+      "budget": 1692166871002,
+      "G": 14437.281,
+      "E": 104.402,
+      "name": "bench13_lrg_n280_hall_blocks",
+      "time_s": 4.5594603000208735
+    },
+    {
+      "valid": true,
+      "points": 62.9755498106,
+      "reason": "",
+      "cost": 1753936009624,
+      "budget": 6586231611509,
+      "G": 26983.14,
+      "E": 17.772,
+      "name": "bench14_lrg_n320_atsp_chain",
+      "time_s": 4.564661299926229
+    },
+    {
+      "valid": true,
+      "points": 35.1782446425,
+      "reason": "",
+      "cost": 1961086248501,
+      "budget": 6152380722846,
+      "G": 7494.801,
+      "E": 92.553,
+      "name": "bench15_lrg_n350_risk_corrid",
+      "time_s": 4.562898200005293
+    },
+    {
+      "valid": true,
+      "points": 20.4467036046,
+      "reason": "",
+      "cost": 2595786234920,
+      "budget": 3062247424651,
+      "G": 16999.825,
+      "E": 146.837,
+      "name": "bench16_lrg_n380_maxM_5000",
+      "time_s": 4.563130300026387
+    },
+    {
+      "valid": true,
+      "points": 34.319186799,
+      "reason": "",
+      "cost": 2728804094337,
+      "budget": 3938806345935,
+      "G": 29948.161,
+      "E": 83.707,
+      "name": "bench17_max_n420_anti_SR",
+      "time_s": 4.5644961999496445
+    },
+    {
+      "valid": true,
+      "points": 32.4606339621,
+      "reason": "",
+      "cost": 269986717432,
+      "budget": 322444426274,
+      "G": 33167.084,
+      "E": 49.389,
+      "name": "bench18_max_n450_anti_WSPT",
+      "time_s": 4.5598858000012115
+    },
+    {
+      "valid": true,
+      "points": 21.870322895,
+      "reason": "",
+      "cost": 3751634400676,
+      "budget": 4349888833802,
+      "G": 24677.524,
+      "E": 134.133,
+      "name": "bench19_max_n480_heavy_pin",
+      "time_s": 4.562624600017443
+    },
+    {
+      "valid": true,
+      "points": 32.8427640038,
+      "reason": "",
+      "cost": 4644683134844,
+      "budget": 6495874192713,
+      "G": 34754.772,
+      "E": 85.852,
+      "name": "bench20_max_n500_balanced",
+      "time_s": 4.564730999991298
+    },
+    {
+      "valid": true,
+      "points": 65.3402455094,
+      "reason": "",
+      "cost": 4132615596655,
+      "budget": 17899409662416,
+      "G": 43101.637,
+      "E": 27.163,
+      "name": "bench21_max_n500_G_cluster",
+      "time_s": 4.56253250001464
+    },
+    {
+      "valid": true,
+      "points": 30.3301661273,
+      "reason": "",
+      "cost": 4153981872496,
+      "budget": 14330989922065,
+      "G": 9997.489,
+      "E": 172.487,
+      "name": "bench22_max_n500_E_minefield",
+      "time_s": 4.561607999959961
+    },
+    {
+      "valid": true,
+      "points": 19.6358658734,
+      "reason": "",
+      "cost": 843988087758,
+      "budget": 845465541752,
+      "G": 27376.885,
+      "E": 135.504,
+      "name": "bench23_max_n500_sidney_hard",
+      "time_s": 4.563869599951431
+    },
+    {
+      "valid": true,
+      "points": 22.487801986,
+      "reason": "",
+      "cost": 4349937550975,
+      "budget": 5436527607563,
+      "G": 26012.458,
+      "E": 151.577,
+      "name": "bench24_max_n500_io_stress",
+      "time_s": 4.561702899984084
+    },
+    {
+      "valid": true,
+      "points": 19.1897631718,
+      "reason": "",
+      "cost": 819957042469,
+      "budget": 841713001122,
+      "G": 26292.474,
+      "E": 150.551,
+      "name": "bench25_max_n500_adversarial",
+      "time_s": 4.561830700025894
+    }
+  ]
+}

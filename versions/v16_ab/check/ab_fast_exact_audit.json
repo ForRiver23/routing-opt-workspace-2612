@@ -1,0 +1,41 @@
+{
+ "edge_mentions": [
+  "alignas(64) uint64_t edge_data[MAXN * MAXN]{};",
+  "inline uint64_t& edge(int u, int v) { return edge_data[u * edge_pitch + v]; }",
+  "inline uint64_t edge(int u, int v) const { return edge_data[u * edge_pitch + v]; }"
+ ],
+ "kept_512_or_trace": [
+  "wspt_fgap[(u << 9) | u] = 0.0;",
+  "wspt_fgap[(u << 9) | v] = val;",
+  "wspt_fgap[(v << 9) | u] = val;",
+  "FAST_TARGET inline double get_fgap_norm(int u, int v) const { return wspt_fgap[(u << 9) | v]; }",
+  "0.75 * (price_out[u] + price_in[v]) - 0.65 * link_credit[(u << 9) | v];",
+  "for (int p = 1; p < N; ++p) ++visits[(pi[p] << 9) | pi[p + 1]];",
+  "auto& count = visits[(u << 9) | v];",
+  "double diff = (achieved - prior - link_credit[(u << 9) | v]) * 0.15;",
+  "link_credit[(u << 9) | v] += static_cast<float>(diff);",
+  "trace.push_back((uint32_t(offset + from) << 9) | uint32_t(u));"
+ ],
+ "builtins": [
+  "__builtin_ctz",
+  "__builtin_ctzll",
+  "__builtin_popcount",
+  "__builtin_popcountll",
+  "__builtin_prefetch"
+ ],
+ "has_exact": true,
+ "preflight": true,
+ "interval": 384,
+ "readable": {
+  "bytes_lf": 236296,
+  "bytes_crlf": 241562,
+  "sha256": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "sha256_crlf": "53d642d1539d1ec07a881922fd8a17577eb3e7fc62719f32f1ec6aed12ee9bc8"
+ },
+ "packed": {
+  "bytes_lf": 60308,
+  "bytes_crlf": 60714,
+  "sha256": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "sha256_crlf": "a6867333e917862837e3819f28ccf90df2ed1034a7ad404057ef63fae924bbac"
+ }
+}

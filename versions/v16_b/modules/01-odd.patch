@@ -1,0 +1,80 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -269,8 +269,9 @@
+     // five links. Its absolute differences fit in 5,000, 500,000 and 120.
+     // Accumulate a path in separate fields. Only risk and gain affect the
+     // true objective. The two high fields guide proposals.
+     alignas(64) uint64_t edge_data[MAXN * MAXN]{};
++    int edge_pitch = 0;
+ 
+     Bit512 desc[MAXN], anc[MAXN], can_adj[MAXN];
+     int adj_deg_out[MAXN]{}, adj_deg_in[MAXN]{};
+     double avg_adj_deg = 0.0;
+@@ -378,12 +379,12 @@
+     static inline int change_heat(uint64_t word) {
+         return static_cast<int8_t>((word + (1ULL << 35) + 32768) >> 36);
+     }
+     inline void set_heat(int u, int v, int z) {
+-        auto& word = edge_data[(u << 9) | v];
++        auto& word = edge_data[u * edge_pitch + v];
+         word = (word & ~(255ULL << 36)) | (uint64_t(z) << 36);
+     }
+-    inline uint64_t edge(int u, int v) const { return edge_data[(u << 9) | v]; }
++    inline uint64_t edge(int u, int v) const { return edge_data[u * edge_pitch + v]; }
+     inline int32_t getS(int u, int v) const { return static_cast<int32_t>((edge(u, v) >> 16) & 131071); }
+     inline int32_t getR(int u, int v) const { return static_cast<int32_t>(edge(u, v) & 65535); }
+     inline double e_val(double al, int u, int v) const { return al * getS(u, v) - 0.000002 * getR(u, v); }
+ 
+@@ -423,8 +424,9 @@
+ 
+     NOINL void read_input() {
+         FastScanner sc;
+         N = static_cast<int>(sc.read_i64());
++        edge_pitch = ((N + 8) & ~15) + 8;
+         L0 = sc.read_i64();
+         B = sc.read_i64();
+ 
+         C0 = 0;
+@@ -445,14 +447,14 @@
+         U_real = Q_real + 100.0 * (N - 1);
+         inv_B = 1.0 / static_cast<double>(B);
+ 
+         for (int i = 1; i <= N; ++i) {
+-            int base = i << 9;
+-            for (int j = 1; j <= N; ++j) edge_data[base | j] = static_cast<uint64_t>(sc.read_milli()) << 16;
++            int base = i * edge_pitch;
++            for (int j = 1; j <= N; ++j) edge_data[base + j] = static_cast<uint64_t>(sc.read_milli()) << 16;
+         }
+         for (int i = 1; i <= N; ++i) {
+-            int base = i << 9;
+-            for (int j = 1; j <= N; ++j) edge_data[base | j] |= sc.read_milli();
++            int base = i * edge_pitch;
++            for (int j = 1; j <= N; ++j) edge_data[base + j] |= sc.read_milli();
+         }
+ 
+         M_orig = static_cast<int>(sc.read_i64());
+         for (int e = 0; e < M_orig; ++e) {
+@@ -1448,9 +1450,9 @@
+     // immediately after learning from a continuation. The fixed-point price affects ranking only.
+     inline void quote_edge(int u, int v, double inv_QG) {
+         double quote = e_val(inv_QG, u, v) - 0.115 * (row_top_e[u] + in_peak[v]) -
+                        0.75 * (price_out[u] + price_in[v]) - 0.65 * link_credit[(u << 9) | v];
+-        uint64_t& word = edge_data[(u << 9) | v];
++        uint64_t& word = edge_data[u * edge_pitch + v];
+         int64_t value = static_cast<int64_t>(std::clamp(quote, -.249, .249) * 2097152.);
+         word = (word & ((1ULL << 44) - 1)) | (static_cast<uint64_t>(value) << 44);
+     }
+ 
+@@ -4119,10 +4121,10 @@
+                         tried |= bit;
+                         int cu = use_out ? c : st.pos[cand_in[w_right][idx]];
+                         int pv = use_out ? st.pos[cand_out[u_left][idx]] : (c + 1);
+                         if (pv == cu + 1) continue;
+-                        __builtin_prefetch(&edge_data[(st.pi[cu] << 9) | st.pi[pv]], 0, 1);
+-                        __builtin_prefetch(&edge_data[(st.pi[pv - 1] << 9) | st.pi[cu + 1]], 0, 1);
++                        __builtin_prefetch(&edge_data[st.pi[cu] * edge_pitch + st.pi[pv]], 0, 1);
++                        __builtin_prefetch(&edge_data[st.pi[pv - 1] * edge_pitch + st.pi[cu + 1]], 0, 1);
+                         // A forward join requires either v immediately after u
+                         // or u immediately before v. Both are impossible here.
+                         if (pv > cu && l[st.pi[pv]] > cu + 1 && r[st.pi[cu]] < pv - 1) continue;
+                         {

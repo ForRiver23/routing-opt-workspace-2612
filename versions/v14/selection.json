@@ -1,0 +1,44 @@
+{
+ "dev": {
+  "name": "jo4",
+  "spec": "dual.90.7.95.75.1600.0.100+width.18.16.10.90.12.650.0.0+speed.2.3+kernel.6.4.36.7.3+shadow.7.12.300.8.50.15+support.8.90.1600.100.0.0.0+dynamics.1100.55.165.95.0.0.13.460.436+reverse.14.45.2.70.0+gaps.4.130.7.9.40.100.100+expand.1.0+pair.240.2.60.40.0.9.0.1",
+  "sha256": "fa66339f0819b8c9e8cd2bed14cc2d8bdc1803b44936dec6264371f92f6d4c09",
+  "bytes": 229905
+ },
+ "package": {
+  "version": "v14",
+  "spec": "dual.90.7.95.75.1600.0.100+width.18.16.10.90.12.650.0.0+speed.2.3+kernel.6.4.36.7.3+shadow.7.12.300.8.50.15+support.8.90.1600.100.0.0.0+dynamics.1100.55.165.95.0.0.13.460.436+reverse.14.45.2.70.0+gaps.4.130.7.9.40.100.100+expand.1.0+pair.240.2.60.40.0.9.0.1+finish",
+  "development_sha256": "867236f4d8d674fce8d6ffeea7a0a96c5a3f03a2cc2dc47c9f9b72a7beae285e",
+  "files": {
+   "solver.cpp": {
+    "sha256": "d199d36d6a9f824cfda9b9998b72dfd7de1b1fb41238db04819ffb241c07284b",
+    "bytes_lf": 234893,
+    "bytes_crlf": 240144,
+    "sha256_crlf": "204f137883d009c53bb2f487314483e9249f98c76980fad7459a2745bd421646",
+    "ascii": true
+   },
+   "solver_submit.cpp": {
+    "sha256": "59dc0d95a519c8fd638634b0dbc8a21d9873d41d20165ea1de6407c916f0bf90",
+    "bytes_lf": 63296,
+    "bytes_crlf": 63545,
+    "sha256_crlf": "216c05a0de70a0ea89dd4d56684f3dffbd132d103575831cf612982c7e4382c1",
+    "ascii": true
+   }
+  },
+  "built_at": "2026-12-20T13:36:06.067409+00:00"
+ },
+ "control": [
+  "v14/dev/release_candidate/solver_submit.cpp",
+  "solver_submit_v13_backup.cpp",
+  "solver_submit_v12_backup.cpp"
+ ],
+ "screen": {
+  "joint_main": "ae0b7de2f67dc0b3cfc013116d185c9fb485548e5b260d860c6a09ceefb52d3f",
+  "joint_alt": "879587908f863df80c93404f8e7dc933bf67c4cad12b721edb790acfcca0d844",
+  "weak1": "4af68b99745de5580f4f6c6907700545413303b3516aca6fd71562a5ba449c4d",
+  "param1": "f27f7f74650028be51086f884b5065225dcfa376794509c6a4ffe635a7717175",
+  "pair1": "31567829dcf7dc72aafd3465fbd703a4b25f1abca0fd2ed87841abc365cf6fc5",
+  "expand1": "6cbb692145b5457e9e7cabff58e5e684b5ac34a5b0c41358f48e18c1e0720a3f"
+ },
+ "at": "2026-12-20T13:36:19.021296+00:00"
+}

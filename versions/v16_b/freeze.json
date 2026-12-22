@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-22T05:11:20.833272+00:00",
+ "arm": "c4",
+ "recipe": "odd+csr+tailcsr+tailrank",
+ "dev_sha256": "dfb54fdb91f300d758c89c695e19cdad4de25485db077182cadda291d95e97f0",
+ "readable": {
+  "bytes_lf": 222521,
+  "bytes_crlf": 227484,
+  "sha256": "3ba21c721bc3b4b25caf5e2dd8bb8a36382992ccd038ec080b1a969b97000329",
+  "sha256_crlf": "469713fc459b437e5755dea15ad7cb92ec4ed931618e5b188b8bd0de7ab5ed9d",
+  "headroom": -161949
+ },
+ "packed": {
+  "bytes_lf": 56905,
+  "bytes_crlf": 57315,
+  "sha256": "dbc18f8211a580693b2ff5f7d9c9cdc3c6860fed3994ba7bd4c51e5b4ff62193",
+  "sha256_crlf": "ec47f7fafd1f9997cd4f42d9843fd3457e7fec7f060d72df5f1f91dbd400fc77",
+  "headroom": 8220
+ },
+ "sha256": "dbc18f8211a580693b2ff5f7d9c9cdc3c6860fed3994ba7bd4c51e5b4ff62193",
+ "seed": 355491,
+ "v15": {
+  "bytes_lf": 56580,
+  "bytes_crlf": 56982,
+  "sha256": "aea5c859b38d089ce9be65668855bbefff67a8a07ce947751732193ce379d267",
+  "sha256_crlf": "6cf47937829a2c88ed536d7403811fc81ce6ce0e6b8b9ee09c37d9a2b66e9ea5",
+  "headroom": 8553
+ },
+ "patch": "9095cf60000a40e1f5302d5e7dd9e9757493b6d324157c3c6ca2466d0478759c",
+ "packer": "4e102faf0676acdf5d79a1db397242f33b60457f10141ea24ff04f980eec8e74",
+ "holdout": {
+  "fresh": 100,
+  "alternate": 96,
+  "original": 56,
+  "order_seed": 160199,
+  "replicates": 1,
+  "bootstrap": 20000,
+  "bootstrap_seed": 22911602
+ }
+}

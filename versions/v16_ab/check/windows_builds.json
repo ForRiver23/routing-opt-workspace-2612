@@ -1,0 +1,374 @@
+{
+ "ab_full_gcc14r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "d56a77394929e20bef4d7eccf3f50a489ab33b90c33ff48a086034dbcc1e234d",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "ce5d588650f6c45c53f2fa3ddeb7ab3209a9647e11b8cb01f135479aef763217",
+  "time": "2026-12-22T05:39:52.882224+00:00",
+  "build_seconds": 19.0,
+  "diagnostics": 0
+ },
+ "ab_full": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "ef33892630c7ed8ca300001c0f7bea5c3f7bfe1e182aabe33118415d5605d9dc",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "8f695ca27291eda9a27987b9a7be4d0dad02b5c31b276be90d063339ad6f5a0c",
+  "time": "2026-12-22T05:39:52.928071+00:00",
+  "build_seconds": 19.046000000089407,
+  "diagnostics": 0
+ },
+ "ab_full_gcc15r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "d56a77394929e20bef4d7eccf3f50a489ab33b90c33ff48a086034dbcc1e234d",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "96858e6347c8e93922a13bd181dd76a093a2b68b9a6a674258a76ded786a5b45",
+  "time": "2026-12-22T05:40:09.208147+00:00",
+  "build_seconds": 16.656999999890104,
+  "diagnostics": 0
+ },
+ "ab_full_gcc15p": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "ef33892630c7ed8ca300001c0f7bea5c3f7bfe1e182aabe33118415d5605d9dc",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "4c48f9124d2250b64f9860ef94cee38ffa5150049f444e6c9d2ab7c89d71693d",
+  "time": "2026-12-22T05:40:09.709618+00:00",
+  "build_seconds": 16.813000000081956,
+  "diagnostics": 0
+ },
+ "ab_full_clangr": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "d56a77394929e20bef4d7eccf3f50a489ab33b90c33ff48a086034dbcc1e234d",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "a7f4e730df628e4aadacba383d50ed7e72be3b1ffcfe2f0fd06f44836290e1e1",
+  "time": "2026-12-22T05:39:58.362243+00:00",
+  "build_seconds": 5.422000000020489,
+  "diagnostics": 0
+ },
+ "ab_full_clangp": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "ef33892630c7ed8ca300001c0f7bea5c3f7bfe1e182aabe33118415d5605d9dc",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "55eade318a578c1ba3593851b0942add774c4f3d7d0648e9d5f1ff087340479d",
+  "time": "2026-12-22T05:39:58.408852+00:00",
+  "build_seconds": 5.469000000040978,
+  "diagnostics": 0
+ },
+ "ab_arch_gcc14r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "3e37d85efce726cc0f74052e45bd088c504ab13abcfeeeeaefc8907af95ef51e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "6eaf3604a8bca21cf0136fc477098fd3d3e7a391727f48ccede8daecd63786b4",
+  "time": "2026-12-22T05:40:08.120639+00:00",
+  "build_seconds": 15.156999999890104,
+  "diagnostics": 0
+ },
+ "ab_arch": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "328f8cd9bca0d09d6ee40f5ff2240a39715a01f79563925bed02ce35b237e752",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "5890f67a346a0027c9475eb700e75d3c101e6f66808e2950caff08a1cd7e70fa",
+  "time": "2026-12-22T05:39:52.546959+00:00",
+  "build_seconds": 18.656000000191852,
+  "diagnostics": 0
+ },
+ "ab_arch_gcc15r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "3e37d85efce726cc0f74052e45bd088c504ab13abcfeeeeaefc8907af95ef51e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "6a67253e264075dcea3bb4590fdd49b8215f87f2170306eb19870a47b640d155",
+  "time": "2026-12-22T05:40:16.776934+00:00",
+  "build_seconds": 18.42200000002049,
+  "diagnostics": 0
+ },
+ "ab_arch_gcc15p": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "328f8cd9bca0d09d6ee40f5ff2240a39715a01f79563925bed02ce35b237e752",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "c560c78cb5f81f1407b4b51a817e6cefbdbc4a7339a74366afa9deccd09019ef",
+  "time": "2026-12-22T05:40:16.494357+00:00",
+  "build_seconds": 18.094000000040978,
+  "diagnostics": 0
+ },
+ "ab_arch_clangr": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "3e37d85efce726cc0f74052e45bd088c504ab13abcfeeeeaefc8907af95ef51e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "705b92ea3c717258e6ec311862259b3ea034273f56f5ec5f8331dc3981a11615",
+  "time": "2026-12-22T05:40:15.475761+00:00",
+  "build_seconds": 7.343000000109896,
+  "diagnostics": 0
+ },
+ "ab_arch_clangp": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "328f8cd9bca0d09d6ee40f5ff2240a39715a01f79563925bed02ce35b237e752",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "d0725297ef03f540fdb11bece7ff062fe157de2e1e7d6a3680d76ab2050af7ac",
+  "time": "2026-12-22T05:40:17.129741+00:00",
+  "build_seconds": 7.906999999890104,
+  "diagnostics": 0
+ },
+ "ab_fast_exact_gcc14r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "598372238f5ca74d1116425143958f9d6f5cbb81b35891be95d324dc83e810c6",
+  "time": "2026-12-22T05:40:29.152585+00:00",
+  "build_seconds": 19.437999999849126,
+  "diagnostics": 0
+ },
+ "ab_fast_exact": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Temp\\cf2291-v13-winlibs-14\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "cc": "gcc14",
+  "source": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "6da26b13ec4f6501603bcf88e5c1d776749cf19236e9e2df19d048fb2aef4b00",
+  "time": "2026-12-22T05:39:52.972330+00:00",
+  "build_seconds": 19.07800000021234,
+  "diagnostics": 0
+ },
+ "ab_fast_exact_gcc15r": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "66fa532b91fbec6edbfced7b2be03006555c3d39a9808faf28cd92820abc9f08",
+  "time": "2026-12-22T05:40:36.798685+00:00",
+  "build_seconds": 21.312000000150874,
+  "diagnostics": 0
+ },
+ "ab_fast_exact_gcc15p": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+  "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r6) 15.2.0",
+  "cc": "gcc15",
+  "source": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-static",
+   "-s"
+  ],
+  "exe": "7a645f1b08de6f7f226df102f17ef89306a1eee90bcbdc17f2f3c5a8199b8f0e",
+  "time": "2026-12-22T05:40:37.924960+00:00",
+  "build_seconds": 21.421000000089407,
+  "diagnostics": 0
+ },
+ "ab_fast_exact_clangr": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "6737c4c567068ff718f8ee444395993406a4002e9c04afcdcb9d3eefba75cd9b",
+  "time": "2026-12-22T05:40:23.487210+00:00",
+  "build_seconds": 6.702999999979511,
+  "diagnostics": 0
+ },
+ "ab_fast_exact_clangp": {
+  "compiler": "C:\\Users\\26432\\AppData\\Local\\Microsoft\\WinGet\\Packages\\MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\llvm-mingw-20260324-ucrt-x86_64\\bin\\clang++.EXE",
+  "version": "clang version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "cc": "clang",
+  "source": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "flags": [
+   "-std=c++23",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Wpedantic",
+   "-pipe",
+   "-lwinpthread"
+  ],
+  "exe": "443a6a3eb63d0f2ebb31171b563e3c132aded2af1860a17c3f1515fc9add4583",
+  "time": "2026-12-22T05:40:24.362471+00:00",
+  "build_seconds": 7.233999999938533,
+  "diagnostics": 0
+ }
+}

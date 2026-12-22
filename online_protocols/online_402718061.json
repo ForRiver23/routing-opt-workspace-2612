@@ -1,0 +1,33 @@
+{
+  "submission_id": "402718061",
+  "version": "v9",
+  "displayed_points": 902.628,
+  "total_points": 902.6266092575,
+  "tests": [
+    { "test": 1, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 47.4710952267 },
+    { "test": 2, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 43.1525668532 },
+    { "test": 3, "verdict": "OK", "time_ms": 4718, "mem_mb": 23, "points": 34.6006036425 },
+    { "test": 4, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 32.6408635657 },
+    { "test": 5, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 29.7473562194 },
+    { "test": 6, "verdict": "OK", "time_ms": 4625, "mem_mb": 24, "points": 38.4507876128 },
+    { "test": 7, "verdict": "OK", "time_ms": 4703, "mem_mb": 23, "points": 32.0924080949 },
+    { "test": 8, "verdict": "OK", "time_ms": 4703, "mem_mb": 23, "points": 39.6613063147 },
+    { "test": 9, "verdict": "OK", "time_ms": 4703, "mem_mb": 23, "points": 29.2603272644 },
+    { "test": 10, "verdict": "OK", "time_ms": 4687, "mem_mb": 24, "points": 36.1096496274 },
+    { "test": 11, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 46.7770899575 },
+    { "test": 12, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 27.391096674 },
+    { "test": 13, "verdict": "OK", "time_ms": 4718, "mem_mb": 23, "points": 25.3507723567 },
+    { "test": 14, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 46.2375786335 },
+    { "test": 15, "verdict": "OK", "time_ms": 4625, "mem_mb": 24, "points": 43.7929624158 },
+    { "test": 16, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 36.0629594765 },
+    { "test": 17, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 33.0267643953 },
+    { "test": 18, "verdict": "OK", "time_ms": 4703, "mem_mb": 23, "points": 29.9245800283 },
+    { "test": 19, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 40.0228231963 },
+    { "test": 20, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 29.2808911263 },
+    { "test": 21, "verdict": "OK", "time_ms": 4671, "mem_mb": 23, "points": 41.1088481749 },
+    { "test": 22, "verdict": "OK", "time_ms": 4718, "mem_mb": 23, "points": 29.5284710819 },
+    { "test": 23, "verdict": "OK", "time_ms": 4625, "mem_mb": 24, "points": 35.377748131 },
+    { "test": 24, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 47.7959432489 },
+    { "test": 25, "verdict": "OK", "time_ms": 4687, "mem_mb": 23, "points": 27.7611159389 }
+  ]
+}

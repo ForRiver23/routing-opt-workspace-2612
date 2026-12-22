@@ -1,0 +1,19 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -4137,9 +4137,15 @@
+                             }
+                         }
+                         uint64_t bit = 1ull << (idx + 32 * int(use_out));
+                         if (tried & bit) {
+-                            continue;
++                            if (!depth || best_key > -.00020) continue;
++                            // A repeated draw can instead inspect the first
++                            // as-yet untested rank on this side of the seam.
++                            uint32_t mask = uint32_t(~(tried >> (32 * int(use_out)))) & ((1U << csz2) - 1);
++                            if (!mask) continue;
++                            idx = __builtin_ctz(mask);
++                            bit = 1ULL << (idx + 32 * int(use_out));
+                         }
+                         tried |= bit;
+                         int cu = use_out ? c : st.pos[cand_in[w_right][idx]];
+                         int pv = use_out ? st.pos[cand_out[u_left][idx]] : (c + 1);

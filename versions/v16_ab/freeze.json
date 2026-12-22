@@ -1,0 +1,173 @@
+{
+ "version": "v16_ab",
+ "winner": "ab_fast_exact",
+ "development": {
+  "v15": 39.8471299687301,
+  "v16_a": 39.85038047525255,
+  "v16_b": 39.865471141862756,
+  "ab_full": 39.86692655108826,
+  "ab_arch": 39.87402854966939,
+  "ab_fast_exact": 39.872155859638774
+ },
+ "highest": "ab_arch",
+ "certified": {
+  "ab_fast_exact": 18,
+  "ab_arch": 13,
+  "ab_full": 18
+ },
+ "selection": "Rank the three merge variants by mean points on 196 distinct Windows development inputs. If the archive-only variant leads but its paired 95% interval against the best exact variant includes zero and it misses certified optima, prefer the leading exact variant with 18/18 certifications. Resolve numerical ties within 1e-10 in favor of the faster capacity probe, then the full exact variant. Correctness, compiler and byte-limit checks are mandatory.",
+ "readable": {
+  "bytes_lf": 236296,
+  "bytes_crlf": 241562,
+  "sha256": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "sha256_crlf": "53d642d1539d1ec07a881922fd8a17577eb3e7fc62719f32f1ec6aed12ee9bc8"
+ },
+ "packed": {
+  "bytes_lf": 60308,
+  "bytes_crlf": 60714,
+  "sha256": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "sha256_crlf": "a6867333e917862837e3819f28ccf90df2ed1034a7ad404057ef63fae924bbac"
+ },
+ "unchanged_tested_exe": "6da26b13ec4f6501603bcf88e5c1d776749cf19236e9e2df19d048fb2aef4b00",
+ "baselines": {
+  "v15": {
+   "bytes_lf": 56580,
+   "bytes_crlf": 56982,
+   "sha256": "aea5c859b38d089ce9be65668855bbefff67a8a07ce947751732193ce379d267",
+   "sha256_crlf": "6cf47937829a2c88ed536d7403811fc81ce6ce0e6b8b9ee09c37d9a2b66e9ea5"
+  },
+  "v16_a": {
+   "bytes_lf": 59706,
+   "bytes_crlf": 60116,
+   "sha256": "895dcad3e61ec6fa29fec87ab315277f202747315fac363fc44b2fbb2deee946",
+   "sha256_crlf": "648c8238f0bf6b39a40da26cc6da6e0f14399472ae6488227900c68dcc0294b8"
+  },
+  "v16_b": {
+   "bytes_lf": 56905,
+   "bytes_crlf": 57315,
+   "sha256": "dbc18f8211a580693b2ff5f7d9c9cdc3c6860fed3994ba7bd4c51e5b4ff62193",
+   "sha256_crlf": "ec47f7fafd1f9997cd4f42d9843fd3457e7fec7f060d72df5f1f91dbd400fc77"
+  }
+ },
+ "official_scorer": "5dfd18d4572ddb447f4bac85732295dedef61b5efad8162f1a436342180c1778",
+ "cores": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  14,
+  15,
+  16,
+  17
+ ],
+ "trial": {
+  "arms": [
+   "v15",
+   "v16_a",
+   "v16_b",
+   "v16_ab"
+  ],
+  "main": [
+   650001,
+   650004
+  ],
+  "alternate": [
+   660001,
+   660004
+  ],
+  "windows": "WinLibs GCC 14.2.0 static builds of the original LF submissions. Normal priority, affinity set before resume.",
+  "generation": "Both generated suites are created strictly after binary and source freeze. Check SHA-256 against prior manifests and the development panel. Start-order seeds are taken from the freeze hash.",
+  "ordered": "Balanced Williams square within each four-case template. Originals run twice on the same core with order reversed.",
+  "original": "32474de62cc8442e88597de49f71c18321200fe64334640a530fc6e1075a98ea",
+  "scorer": "5dfd18d4572ddb447f4bac85732295dedef61b5efad8162f1a436342180c1778",
+  "validation": "Official scorer plus independent reconstruction of all windows, direct arcs, cost, integer gain and risk, points.",
+  "unit": "One average per distinct input. The 56 paired original replicates are averaged before comparison. Scores belong to the unmodified submitted packages.",
+  "tiers": "v15 average points <30, 30 through 48 inclusive, >48. Also report comparator-relative tiers as sensitivity.",
+  "primary": "Mean candidate minus comparator for each of v15, v16_a and v16_b across all 252 inputs. Report fresh, alternate, generated, original and tier breakdowns.",
+  "ci": {
+   "type": "Two-sided pointwise percentile cluster bootstrap, whole template resampling with replacement. Recompute the denominator using actual multiplicities.",
+   "seed": 22911633,
+   "draws": 50000,
+   "primary": "80 clusters. Share real01..25 between original and fresh. Alternate uses alt01..24. Other originals each have their own cluster.",
+   "sensitivity": "Separate all originals (105). Group alternates by 6 families with linked originals (62). No multiple comparison adjustment."
+  },
+  "win_tolerance": 1e-10,
+  "exact": "Equality of integer (gain, risk, raw cost) with v15 independent certificates on each of 36 runs."
+ },
+ "artifacts": {
+  "AUDIT.md": "8a5852c9a39e336e753fca4c5833741e72de0afe460cf3ffd708191b8e6f0147",
+  "against_b.patch": "b3e18e08a038dccf68eaffec8e0b020136a8758fc331ce9681faafc4699dca98",
+  "bench.py": "8521006c481301c56669fa8eac665d61d24bf3b84444b896ce44bf42d208a25e",
+  "bin/ab_arch.exe": "5890f67a346a0027c9475eb700e75d3c101e6f66808e2950caff08a1cd7e70fa",
+  "bin/ab_arch.json": "e7e11813ccb319cd6f50e8cf754fd0c6eecfc6640f8461f8f5d778607cb17010",
+  "bin/ab_fast_exact.exe": "6da26b13ec4f6501603bcf88e5c1d776749cf19236e9e2df19d048fb2aef4b00",
+  "bin/ab_fast_exact.json": "032c03685612837a706b0850ffe49740184bbd5e876b6c32302a168d29c4baa6",
+  "bin/ab_full.exe": "8f695ca27291eda9a27987b9a7be4d0dad02b5c31b276be90d063339ad6f5a0c",
+  "bin/ab_full.json": "71cc344e5331991bd1f9cf6a37f1e94722555898e6f0e4a165c54e928e79f184",
+  "bin/v15.exe": "7411005cc6c4392578b085db804e075eee61875dd24892a0f2bfeea2e8e4d9b4",
+  "bin/v15.json": "5a959e3455847fc5083bf96e6449d04acf80e2df4e1ccd4338b245b6a51b0bad",
+  "bin/v16_a.exe": "6e5437125c071a78e7856d70b7a7b29b833b498d11648b01a68982213512ef75",
+  "bin/v16_a.json": "4e1cd5a312e382d1ad3586c5f38e1fed22e16db1e946574b5a71825548ab8726",
+  "bin/v16_ab.exe": "6da26b13ec4f6501603bcf88e5c1d776749cf19236e9e2df19d048fb2aef4b00",
+  "bin/v16_ab.json": "032c03685612837a706b0850ffe49740184bbd5e876b6c32302a168d29c4baa6",
+  "bin/v16_b.exe": "e7a26d0609a5cdf27f747f7b6bfb23663297cce9782e40bb97bde15ee1b47635",
+  "bin/v16_b.json": "06f39821f1c458312ee9b747264a6a3199cf83503b9bed442ca4ee0e4e43108d",
+  "check/ab_arch_audit.json": "ba0aa1292b29e689bccb9609d272055af93a88bba40098e9fc39b0bd261f18b9",
+  "check/ab_fast_exact_audit.json": "820d5f44c78ca27cf3fd9b594bf4e0da7d276dd073d5d2464ebca5d88acfb217",
+  "check/ab_full_audit.json": "710f1d355bb4fdcc730c59c82da399b1da63bfd2f12727bca3385d946c7a4a3c",
+  "check/cert_hits.json": "c7256adb99355fa09a8e682397875071e093e280541c1b3c66c53330f4edf074",
+  "check/crlf_builds.json": "22251d86ac12fb18c794d6225731d3a7806a1a5a00dd2ddc436dce8cd18ad5b6",
+  "check/dev_cases.csv": "ef9ac0244e54c68c1ea7c878f529ae3816b8deac7273aecc09e06429af0786b2",
+  "check/dev_stats.json": "f9bf03e7a5f00ee2d34ff9778cd23f603026488a4792de5d71bb2e42c805d96c",
+  "check/expire_resources.json": "ca2eebc52f2f88ff2cefd5797fdab67e065fd52c1df4f7bc007c05c9b383cf4f",
+  "check/geometry.json": "1076e0355c6cf504ff2c128ad49d8c1cb099b670e9a7344481a5b58b4d86e03d",
+  "check/guard.json": "423dcff2a0dd7d0481529a77cf7c52d351245f620d5418521baa96a414cfc225",
+  "check/linux_builds.json": "d64486a3cd72ffda09e0a0f13d0da50389ef17c6174c7976d311c56acab9fce5",
+  "check/linux_validation.json": "76afa07a4ca3dd5a4d7fe26ce5f568f313846ac4d6f569592acaaffb5a0099ae",
+  "check/parents.json": "ceca6656873ad903a33c191db1e235a6a5eaf1780513cb1054a91a7bbd7b43e5",
+  "check/sanFrontier_certs.json": "887ebbb41df7338babfe0e1135d9c61f938acf8b308c28c28e2c0bbd4a18cef5",
+  "check/sanMix.json": "6e7facdb76e2ee9f38bd10b459fa4b011465f28f21b5a4a357c062498a1880be",
+  "check/sanPrice.json": "db5747e80fb337c2a89a11fc73cd34de641f97ed43913611b85c06be43727031",
+  "check/validation.json": "d6fce7258394d26969558cc3fa9b1617a269a35302d0c2675c0371277b941f27",
+  "check/windows_builds.json": "0cac58878eee0cc8050c2029c4280b5ae3bc8226c335b46a4a3f912453cc3f3a",
+  "compose.py": "8aa2922dcc4fa2410fd3fd231ed67f70002e0f1a1f99bcddcf6284d4756057a1",
+  "freeze_ab.py": "f81e6b7e825b6a74e50337be8b2b181e9a8a4d737c823099f7afa15c797556c9",
+  "generate.py": "ef93b54e0ac3c5a434b16bdefbde07ede142044757bcc2d39b5a911acc71ff7b",
+  "holdout.py": "58eeea6cd5dd89472747e11fa2f00a4d665afccfb4d4d8800e6b653713687ffb",
+  "inputs/dev/cases.json": "497327bae2ba81baa9066dd76b9f3dcd4ad5ddb9a99bb374afdddb0ec1785bea",
+  "inputs/dev/manifest.json": "3418e6aff35a28c2da0319642745c5d2224d0ead246bbb47dca5f3cfed0b8521",
+  "integration.patch": "7c42f85db3b7b44cdf1dc410db4fb6bc28e19956c13077d5457b4d34dc76f744",
+  "integration_checks.py": "d5ced92ee71e667cf9d5bc428fd1de28aa166f635004afe47a79ec71bc267ae1",
+  "pack_submit.py": "403dab9a098850e0dd1595474da93aa9e4ba558a84f5ef9ac6729634fe88ed4d",
+  "price_oracle.py": "777636a7c3760eb40437912f4861a8d8c62227ad4b038a501687441b3bf54463",
+  "protocol.json": "6436f040564b2444add1c88d9c095c09adf9e38d46f5831ce00d44d6a770aa9a",
+  "runs/dev/complete.json": "d8414e71b8a664036c02a3cd6a6aa3827ea11e7766c3e0d53fdb59c9a8877965",
+  "runs/dev/plan.json": "6be24cf45964286630801ae348d9dda1517a75811e989464155cca146a32f4b4",
+  "runs/dev/rows.jsonl": "bbad9c22943d623ff24661117af0bc06207f2f3b1c13f417bb4e2771e6c722fd",
+  "safety.py": "98099a52fbe838a9855ff39b8ded51244c061a77cfd2c9da1d2da99aae387e9d",
+  "solver.cpp": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "solver_submit.cpp": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "src/ab_arch.cpp": "328f8cd9bca0d09d6ee40f5ff2240a39715a01f79563925bed02ce35b237e752",
+  "src/ab_fast_exact.cpp": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "src/ab_full.cpp": "ef33892630c7ed8ca300001c0f7bea5c3f7bfe1e182aabe33118415d5605d9dc",
+  "src/v15.cpp": "aea5c859b38d089ce9be65668855bbefff67a8a07ce947751732193ce379d267",
+  "src/v16_a.cpp": "895dcad3e61ec6fa29fec87ab315277f202747315fac363fc44b2fbb2deee946",
+  "src/v16_ab.cpp": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "src/v16_b.cpp": "dbc18f8211a580693b2ff5f7d9c9cdc3c6860fed3994ba7bd4c51e5b4ff62193",
+  "stats.py": "470febc2ba7bc9a9c10cfdb021ac18818033115827bf5b1c373b4ee88848c546",
+  "study.py": "6192324f94833b0d6433571a0bb6faf49a69d83e4eaf3926f5636c16abd3e29b",
+  "tests_build.py": "e86dea4be9d472067c773220cd4276a39db899a628d4fa79fd0604e77528e7d1",
+  "validate.py": "4fefb829242e6e0818e27eea1546bcf1c4a96f2c50c7513a77d216116d73ee8d",
+  "variants/ab_arch.cpp": "3e37d85efce726cc0f74052e45bd088c504ab13abcfeeeeaefc8907af95ef51e",
+  "variants/ab_arch_submit.cpp": "328f8cd9bca0d09d6ee40f5ff2240a39715a01f79563925bed02ce35b237e752",
+  "variants/ab_fast_exact.cpp": "2bda1aac6393bca130b23212cd6e90f67b19b1deb1fba94c95c89735cdb2209e",
+  "variants/ab_fast_exact_submit.cpp": "fba6930b7041fc67655d8af9d5ccbfa27d35fee74147269c8e1c25fa42ebf1b7",
+  "variants/ab_full.cpp": "d56a77394929e20bef4d7eccf3f50a489ab33b90c33ff48a086034dbcc1e234d",
+  "variants/ab_full_submit.cpp": "ef33892630c7ed8ca300001c0f7bea5c3f7bfe1e182aabe33118415d5605d9dc"
+ },
+ "frozen_utc": "2026-12-22T05:57:24.212313+00:00"
+}

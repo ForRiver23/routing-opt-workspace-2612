@@ -1,0 +1,164 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -4677,6 +4677,149 @@
+         }
+     }
+ 
++    // Exact Held-Karp over the currently open windows. A bit is reused only
++    // after its agent's deadline. A Hall block therefore forgets its interior
++    // at its right seam, retaining just the best path for each possible last
++    // agent. This works also when arbitrary chains connect neighboring blocks.
++    NOINL bool solve_pockets() {
++        using Wide = __int128_t;
++        struct Prefix {
++            uint64_t mask;
++            int produced, head;
++        };
++        struct Tail {
++            Wide value;
++            int previous, last;
++        };
++        constexpr int slots = 1 << 18;
++        constexpr int max_sets = 110000, max_layer = 940000, max_trace = 8350000;
++        std::vector<Prefix> src, dst;
++        std::vector<Tail> tails, next;
++        std::vector<int> lookup(slots);
++        std::vector<uint32_t> trace;
++        src.reserve(max_sets);
++        dst.reserve(max_sets);
++        tails.reserve(max_layer);
++        next.reserve(max_layer);
++        trace.reserve(max_trace);
++        int64_t target = 65000LL * (N - 1);
++
++        std::vector<Wide> scaled((N + 1) * (N + 1));
++        int64_t low = 0, high_gain = 100000LL * (N - 1);
++        for (int pass = 0; pass < 9; ++pass) {
++            int64_t den = Q_milli_sum + target;
++            if (!den || timer.elapsed() > 1.95) return false;
++            for (int u = 1; u <= N; ++u)
++                for (int v = 1; v <= N; ++v)
++                    scaled[u * (N + 1) + v] = Wide(B) * (500000LL * getS(v, u) - den * getR(v, u));
++            src.clear();
++            tails.clear();
++            trace.clear();
++            src.push_back({0, 0, 0});
++            tails.push_back({0, -1, 0});
++            trace.push_back(0);
++            int who[64]{};
++            uint64_t taken = 0;
++            for (int pos = 1; pos <= N; ++pos) {
++                if (timer.elapsed() > 2.25) return false;
++                uint64_t fresh = 0, due = 0, need[64]{};
++                for (int u = 1; u <= N; ++u) {
++                    if (l[u] != pos) continue;
++                    if (!~taken) return false;
++                    int b = __builtin_ctzll(~taken);
++                    who[b] = u;
++                    fresh |= 1ULL << b;
++                    taken |= 1ULL << b;
++                }
++                for (uint64_t m = taken; m; m &= m - 1) {
++                    int b = __builtin_ctzll(m), u = who[b];
++                    if (r[u] == pos) due |= 1ULL << b;
++                    for (uint64_t h = taken; h; h &= h - 1) {
++                        int z = __builtin_ctzll(h);
++                        if (anc[u].test(who[z])) need[b] |= 1ULL << z;
++                    }
++                }
++                taken &= ~due;
++                dst.clear();
++                next.clear();
++                int epoch = (pass * MAXN + pos) * slots;
++                int offset = int(trace.size() - tails.size());
++                for (const auto& group : src) {
++                    uint64_t mask = group.mask | fresh;
++                    uint64_t must = mask & due;
++                    if (must & (must - 1)) continue;
++                    for (uint64_t m = must ? must : mask; m; m &= m - 1) {
++                        int b = __builtin_ctzll(m);
++                        if (mask & need[b]) continue;
++                        int u = who[b];
++                        uint64_t rem = mask ^ (1ULL << b);
++                        int h = int((rem * 11400714819323198485ULL) >> 46);
++                        while (lookup[h] >= epoch && dst[lookup[h] - epoch].mask != rem) h = (h + 1) & (slots - 1);
++                        if (lookup[h] < epoch) {
++                            if (int(dst.size()) >= max_sets) return false;
++                            lookup[h] = epoch + int(dst.size());
++                            dst.push_back({rem, group.produced + O32[u], -1});
++                        }
++                        // The predecessor SET for (rem,u) is unique. Only its
++                        // final agent varies. The token increment is common.
++                        Wide high = 0;
++                        int from = -1;
++                        for (int k = group.head; k >= 0; k = tails[k].previous) {
++                            int v = tails[k].last;
++                            Wide z = tails[k].value + scaled[u * (N + 1) + v];
++                            if (from < 0 || z > high) {
++                                high = z;
++                                from = k;
++                            }
++                        }
++                        if (int(next.size()) >= max_layer || int(trace.size()) >= max_trace) return false;
++                        high -= Wide(den) * 500000 * group.produced * pin[u];
++                        Prefix& add = dst[lookup[h] - epoch];
++                        next.push_back({high, add.head, u});
++                        add.head = int(next.size()) - 1;
++                        trace.push_back((uint32_t(offset + from) << 9) | uint32_t(u));
++                    }
++                }
++                if (dst.empty()) return false;
++                src.swap(dst);
++                tails.swap(next);
++            }
++            int win = 0;
++            for (int k = 1; k < int(tails.size()); ++k)
++                if (tails[k].value > tails[win].value) win = k;
++            State result;
++            int t = int(trace.size() - tails.size()) + win;
++            for (int pos = N; pos; --pos) {
++                result.pi[pos] = int16_t(trace[t] & 511);
++                t = int(trace[t] >> 9);
++            }
++            eval_full(result);
++            if (!result.valid) return false;
++            update_global_best(result);
++            // Concavity makes the linearized optimum a certificate only
++            // if its gain equals the tangent point and it meets the budget.
++            if (result.G_m == target) {
++                // The assignment proved above can be closer to the incumbent
++                // than the floating-point record tolerance. Return it directly.
++                best_feas = result;
++                return true;
++            }
++            // The gain of a maximizing path cannot increase as the
++            // tangent denominator grows. Bracket a fixed point to avoid
++            // cycling between two different supporting lines.
++            if (result.G_m > target) {
++                low = target + 1;
++                high_gain = std::min(high_gain, result.G_m);
++            } else {
++                high_gain = target - 1;
++                low = std::max(low, result.G_m);
++            }
++            if (low > high_gain) break;
++            target = result.G_m < low || result.G_m > high_gain ? (low + high_gain) / 2 : result.G_m;
++        }
++        return false;
++    }
++
+     NOINL void solve() {
+         init_tables();
+         read_input();
+@@ -4698,6 +4841,11 @@
+                 std::printf("%d", fixed_st.pi[k]);
+             }
+             std::putchar('\n');
++            return;
++        }
++
++        if (avg_adj_deg <= 54.0 && timer.elapsed() < 1.95 && solve_pockets()) {
++            for (int i = 1; i <= N; ++i) std::printf("%d%c", best_feas.pi[i], i == N ? '\n' : ' ');
+             return;
+         }
+ 

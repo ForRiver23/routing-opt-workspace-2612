@@ -1,0 +1,326 @@
+[
+ {
+  "name": "bench01_tiny_n1_zeroQ",
+  "version": "probeA",
+  "core": 2,
+  "time_s": 0.7962954000104219,
+  "cpu_s": 0.015625,
+  "peak_bytes": 22892544,
+  "trace": ""
+ },
+ {
+  "name": "bench02_small_n12_exact",
+  "version": "probeA",
+  "core": 3,
+  "time_s": 0.9871962999459356,
+  "cpu_s": 0.015625,
+  "peak_bytes": 23547904,
+  "trace": "N12 deg1.33 width3 t0.0156 p0 len17 mx2 mt3 t0.0156 p1 len17 mx2 mt3 t0.0156 "
+ },
+ {
+  "name": "bench03_small_n18_tightB",
+  "version": "probeA",
+  "core": 4,
+  "time_s": 1.0934747999999672,
+  "cpu_s": 0.03125,
+  "peak_bytes": 22908928,
+  "trace": ""
+ },
+ {
+  "name": "bench04_med_n35_denseDAG",
+  "version": "probeA",
+  "core": 5,
+  "time_s": 1.091845499817282,
+  "cpu_s": 0.015625,
+  "peak_bytes": 22913024,
+  "trace": ""
+ },
+ {
+  "name": "bench05_med_n60_sidney_trap",
+  "version": "probeA",
+  "core": 6,
+  "time_s": 1.1850511999800801,
+  "cpu_s": 0.03125,
+  "peak_bytes": 23605248,
+  "trace": "N60 deg9.68 width13 t0.0067 p0 len1629 mx41 mt117 t0.0070 p1 len1629 mx41 mt117 t0.0071 p2 len1629 mx41 mt117 t0.0072 "
+ },
+ {
+  "name": "bench08_med_n120_pinned",
+  "version": "probeA",
+  "core": 7,
+  "time_s": 0.982425499940291,
+  "cpu_s": 0.03125,
+  "peak_bytes": 23777280,
+  "trace": "N120 deg4.37 width9 t0.0156 p0 len759 mx27 mt84 t0.0156 p1 len759 mx27 mt84 t0.0156 "
+ },
+ {
+  "name": "bench09_med_n150_cost_skew",
+  "version": "probeA",
+  "core": 8,
+  "time_s": 1.5048128999769688,
+  "cpu_s": 0.796875,
+  "peak_bytes": 70402048,
+  "trace": "N150 deg33.53 width31 t0.0312 p0 len6805970 mx46727 mt293473 t0.4844 p1 len6805970 mx46727 mt293473 t0.7812 "
+ },
+ {
+  "name": "bench10_med_n180_pipeline",
+  "version": "probeA",
+  "core": 9,
+  "time_s": 0.8965389998629689,
+  "cpu_s": 0.15625,
+  "peak_bytes": 28340224,
+  "trace": "N180 deg24.19 width28 t0.0312 p0 len682835 mx4313 mt21167 t0.0938 p1 len682835 mx4313 mt21167 t0.1406 "
+ },
+ {
+  "name": "bench11_lrg_n220_balanced",
+  "version": "probeA",
+  "core": 2,
+  "time_s": 1.3535251000430435,
+  "cpu_s": 0.734375,
+  "peak_bytes": 64724992,
+  "trace": "N220 deg32.70 width36 t0.0156 p0 len6880301 mx39984 mt208117 t0.3594 p1 len6880301 mx39984 mt208117 t0.7188 "
+ },
+ {
+  "name": "bench12_lrg_n250_razorB",
+  "version": "probeA",
+  "core": 3,
+  "time_s": 0.5234278000425547,
+  "cpu_s": 0.21875,
+  "peak_bytes": 43769856,
+  "trace": "N250 deg25.43 width32 t0.0156 p0 len2064464 mx22179 mt163155 t0.1094 p1 len2064464 mx22179 mt163155 t0.2031 "
+ },
+ {
+  "name": "bench13_lrg_n280_hall_blocks",
+  "version": "probeA",
+  "core": 4,
+  "time_s": 0.29786660009995103,
+  "cpu_s": 0.03125,
+  "peak_bytes": 24813568,
+  "trace": "N280 deg5.50 width12 t0.0156 p0 len3082 mx38 mt90 t0.0156 p1 len3082 mx38 mt90 t0.0156 p2 len3082 mx38 mt90 t0.0156 "
+ },
+ {
+  "name": "bench16_lrg_n380_maxM_5000",
+  "version": "probeA",
+  "core": 5,
+  "time_s": 0.47323599993251264,
+  "cpu_s": 0.046875,
+  "peak_bytes": 25874432,
+  "trace": "N380 deg3.19 width9 t0.0312 p0 len1581 mx10 mt25 t0.0312 p1 len1581 mx10 mt25 t0.0312 p2 len1581 mx10 mt25 t0.0312 "
+ },
+ {
+  "name": "bench19_max_n480_heavy_pin",
+  "version": "probeA",
+  "core": 6,
+  "time_s": 0.4596239000093192,
+  "cpu_s": 0.078125,
+  "peak_bytes": 27484160,
+  "trace": "N480 deg10.65 width20 t0.0625 p0 len35429 mx334 mt1543 t0.0625 p1 len35429 mx334 mt1543 t0.0625 p2 len35429 mx334 mt1543 t0.0625 p3 len35429 mx334 mt1543 t0.0625 "
+ },
+ {
+  "name": "bench23_max_n500_sidney_hard",
+  "version": "probeA",
+  "core": 7,
+  "time_s": 0.4562784000299871,
+  "cpu_s": 0.078125,
+  "peak_bytes": 28971008,
+  "trace": "N500 deg13.37 width25 t0.0469 p0 len193689 mx1354 mt7703 t0.0625 p1 len193689 mx1354 mt7703 t0.0781 p2 len193689 mx1354 mt7703 t0.0781 "
+ },
+ {
+  "name": "bench24_max_n500_io_stress",
+  "version": "probeA",
+  "core": 8,
+  "time_s": 0.2811600000131875,
+  "cpu_s": 0.0625,
+  "peak_bytes": 27738112,
+  "trace": "N500 deg8.18 width17 t0.0469 p0 len19681 mx154 mt688 t0.0469 p1 len19681 mx154 mt688 t0.0625 p2 len19681 mx154 mt688 t0.0625 "
+ },
+ {
+  "name": "bench25_max_n500_adversarial",
+  "version": "probeA",
+  "core": 9,
+  "time_s": 0.3930967999622226,
+  "cpu_s": 0.0625,
+  "peak_bytes": 27955200,
+  "trace": "N500 deg9.76 width19 t0.0469 p0 len40932 mx543 mt2954 t0.0469 p1 len40932 mx543 mt2954 t0.0625 p2 len40932 mx543 mt2954 t0.0625 "
+ },
+ {
+  "name": "spec05_n500_hall_pinned_bomb",
+  "version": "probeA",
+  "core": 2,
+  "time_s": 0.44437710009515285,
+  "cpu_s": 0.078125,
+  "peak_bytes": 27566080,
+  "trace": "N500 deg1.60 width4 t0.0781 p0 len1061 mx6 mt12 t0.0781 p1 len1061 mx6 mt12 t0.0781 "
+ },
+ {
+  "name": "spec06_n5_vnd_counterexample",
+  "version": "probeA",
+  "core": 3,
+  "time_s": 0.2924500999506563,
+  "cpu_s": 0.015625,
+  "peak_bytes": 22917120,
+  "trace": ""
+ },
+ {
+  "name": "hall11_n11_v0",
+  "version": "probeA",
+  "core": 4,
+  "time_s": 0.23080319981090724,
+  "cpu_s": 0.0,
+  "peak_bytes": 23764992,
+  "trace": "N11 deg10.00 width11 t0.0041 p0 len11265 mx462 mt2772 t0.0045 p1 len11265 mx462 mt2772 t0.0046 "
+ },
+ {
+  "name": "hall12_n12_v1",
+  "version": "probeA",
+  "core": 5,
+  "time_s": 0.21177239995449781,
+  "cpu_s": 0.015625,
+  "peak_bytes": 24064000,
+  "trace": "N12 deg11.00 width12 t0.0156 p0 len24577 mx924 mt5544 t0.0156 p1 len24577 mx924 mt5544 t0.0156 "
+ },
+ {
+  "name": "hall9_n18_v2",
+  "version": "probeA",
+  "core": 6,
+  "time_s": 0.28071839991025627,
+  "cpu_s": 0.0,
+  "peak_bytes": 23597056,
+  "trace": "N18 deg12.50 width9 t0.0058 p0 len4609 mx126 mt630 t0.0060 p1 len4609 mx126 mt630 t0.0061 "
+ },
+ {
+  "name": "hall12_n60_v1",
+  "version": "probeA",
+  "core": 7,
+  "time_s": 0.5908454000018537,
+  "cpu_s": 0.015625,
+  "peak_bytes": 24518656,
+  "trace": "N60 deg20.60 width12 t0.0055 p0 len122881 mx924 mt5544 t0.0156 p1 len122881 mx924 mt5544 t0.0156 "
+ },
+ {
+  "name": "hall14_n84_v0",
+  "version": "probeA",
+  "core": 8,
+  "time_s": 0.21146230003796518,
+  "cpu_s": 0.046875,
+  "peak_bytes": 28065792,
+  "trace": "N84 deg24.67 width14 t0.0156 p0 len688129 mx3432 mt24024 t0.0312 p1 len688129 mx3432 mt24024 t0.0469 "
+ },
+ {
+  "name": "hall12_n120_v2",
+  "version": "probeA",
+  "core": 9,
+  "time_s": 0.39315580017864704,
+  "cpu_s": 0.03125,
+  "peak_bytes": 25223168,
+  "trace": "N120 deg21.80 width12 t0.0064 p0 len245761 mx924 mt5544 t0.0156 p1 len245761 mx924 mt5544 t0.0156 "
+ },
+ {
+  "name": "hall12_n500_v0",
+  "version": "probeA",
+  "core": 2,
+  "time_s": 0.5083291998598725,
+  "cpu_s": 0.140625,
+  "peak_bytes": 32047104,
+  "trace": "N500 deg22.65 width12 t0.0469 p0 len1008641 mx924 mt5544 t0.0938 p1 len1008641 mx924 mt5544 t0.1250 "
+ },
+ {
+  "name": "hall12_n500_v1",
+  "version": "probeA",
+  "core": 3,
+  "time_s": 0.5084681999869645,
+  "cpu_s": 0.171875,
+  "peak_bytes": 32116736,
+  "trace": "N500 deg22.65 width12 t0.0625 p0 len1008641 mx924 mt5544 t0.1094 p1 len1008641 mx924 mt5544 t0.1406 "
+ },
+ {
+  "name": "hall15_n500_v0",
+  "version": "probeA",
+  "core": 4,
+  "time_s": 0.8603272999171168,
+  "cpu_s": 0.53125,
+  "peak_bytes": 63582208,
+  "trace": "N500 deg28.45 width15 t0.0469 p0 len8110161 mx6435 mt51480 t0.3125 p1 len8110161 mx6435 mt51480 t0.5156 "
+ },
+ {
+  "name": "hall17_n500_v1",
+  "version": "probeA",
+  "core": 5,
+  "time_s": 0.8604430998675525,
+  "cpu_s": 0.359375,
+  "peak_bytes": 75812864,
+  "trace": "N500 deg32.28 width17 t0.0469 fallback 0.34375"
+ },
+ {
+  "name": "hall19_n500_v0",
+  "version": "probeA",
+  "core": 6,
+  "time_s": 0.8578314001206309,
+  "cpu_s": 0.328125,
+  "peak_bytes": 123162624,
+  "trace": "N500 deg36.12 width19 t0.0312 fallback 0.32812"
+ },
+ {
+  "name": "hall20_n500_v1",
+  "version": "probeA",
+  "core": 7,
+  "time_s": 0.3263270000461489,
+  "cpu_s": 0.125,
+  "peak_bytes": 81129472,
+  "trace": "N500 deg38.20 width20 t0.0316 fallback 0.10938"
+ },
+ {
+  "name": "hall23_n500_v2",
+  "version": "probeA",
+  "core": 8,
+  "time_s": 0.23066610004752874,
+  "cpu_s": 0.109375,
+  "peak_bytes": 76849152,
+  "trace": "N500 deg43.74 width23 t0.0469 fallback 0.09375"
+ },
+ {
+  "name": "hall43_n500_v0",
+  "version": "probeA",
+  "core": 9,
+  "time_s": 0.3496588999405503,
+  "cpu_s": 0.015625,
+  "peak_bytes": 22925312,
+  "trace": "fallback 0.01324"
+ },
+ {
+  "name": "hall63_n500_v0",
+  "version": "probeA",
+  "core": 2,
+  "time_s": 0.3481598000507802,
+  "cpu_s": 0.015625,
+  "peak_bytes": 22925312,
+  "trace": "fallback 0.01233"
+ },
+ {
+  "name": "hall65_n500_v1",
+  "version": "probeA",
+  "core": 3,
+  "time_s": 0.3489894999656826,
+  "cpu_s": 0.109375,
+  "peak_bytes": 22921216,
+  "trace": "fallback 0.09375"
+ },
+ {
+  "name": "hall1_n500_v1",
+  "version": "probeA",
+  "core": 4,
+  "time_s": 0.1966697999741882,
+  "cpu_s": 0.078125,
+  "peak_bytes": 22925312,
+  "trace": ""
+ },
+ {
+  "name": "hall500_n500_v0",
+  "version": "probeA",
+  "core": 5,
+  "time_s": 0.14582919981330633,
+  "cpu_s": 0.03125,
+  "peak_bytes": 22925312,
+  "trace": "fallback 0.01562"
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "version": "v12",
+  "variant": "trim+bridge.19.10.3.6.3.1+price.75.all+speed.packed.span.one.prefix.fast+mass.23.112+guard+long+flow.dual20.bonus250.rank450.dist14",
+  "development_sha256": "1b18de5c75203b630363664ac356796911c931353dcb6a524303685ef18ec79f",
+  "frozen_at_utc": "2026-12-20T07:04:55.666709+00:00",
+  "files": {
+    "solver.cpp": {
+      "sha256": "55de4099bd03d2e106e484391bab4b2e5bfee22cbbda4b1f2645867c77954f1f",
+      "bytes_lf": 208925,
+      "bytes_crlf": 213680,
+      "sha256_crlf": "17de7f1b08b243529845a175ef25345dd8a1af5c218298a588a79a0b1351e4e7",
+      "ascii": true
+    },
+    "solver_submit.cpp": {
+      "sha256": "4a6bf1f99007a56def24a2069c24a79602d9f29ed98158ebae95be9688003850",
+      "bytes_lf": 57820,
+      "bytes_crlf": 58011,
+      "sha256_crlf": "7b92927219890bad85aa26dc7234b6be6d70dd545244225d59451b5127eb25ae",
+      "ascii": true
+    }
+  },
+  "baseline": {
+    "solver.cpp": "666ecfedffadfc6f858e06ce60d97b8a71b882f866efd85a194fe4ac2f145941",
+    "solver_submit.cpp": "c0ab2955d8bf6bf5f8dd808f1e6b8add64be7a9b68275bdd35f33a4dddb36f87"
+  },
+  "pack_script_sha256": "e2995f5d9b48bf2588423340d61c74d22dd180fe30d6b563e442f475098e0d1e",
+  "formatter": "clang-format version 22.1.2 (https://github.com/llvm/llvm-project.git 1ab49a973e210e97d61e5db6557180dcb92c3e98)",
+  "test_protocol": {
+    "baseline": "solver_submit_v11_backup.cpp",
+    "candidate": "v12/solver_submit.cpp",
+    "original": "all",
+    "repeats": 5,
+    "fresh": "fresh91-94",
+    "secondary": "alt9-10"
+  }
+}

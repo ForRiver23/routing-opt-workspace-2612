@@ -1,0 +1,156 @@
+--- a/solver.cpp
++++ b/solver.cpp
+@@ -992,6 +992,7 @@
+             best_feas = st;
+             best_feas.valid = true;
+             best_feas_obj = obj;
++            if (recording) capture_route(st, true);
+             last_verified_best = best_feas;
+         }
+     }
+@@ -3609,6 +3610,123 @@
+         return found;
+     }
+ 
++    // A layer is the set of visited agents. Shared prefixes may end in
++    // several different agents. Keep one best history per (set, last).
++    // The XOR indexes a bucket only. Check all 512 bits before a join.
++    static constexpr int mix_cap = 2048;
++    int16_t back_mix[MAXN][mix_cap];
++    NOINL bool mix_archive(const State& root, const int16_t** path, int count,
++                           State& child, double quote, double until) {
++        uint64_t h[mix_cap]{}, label[MAXN]{};
++        XorShift64 random(982231451);
++        for (int u = 1; u <= N; ++u) label[u] = random.next_u64();
++        Bit512 done[mix_cap];
++        double alpha = safe_inv_QG(root.G_m);
++        double score[mix_cap]{}, next[mix_cap];
++        int heads[2 * mix_cap], chain[mix_cap], group[mix_cap], links[mix_cap], win[mix_cap];
++        int produced[mix_cap]{};
++        path[0] = root.pi;
++        for (int p = 1; p <= N; ++p) {
++            if (!(p & 15) && timer.elapsed() >= until) return false;
++            std::memset(heads, -1, sizeof(heads));
++            for (int a = 0; a < count; ++a) {
++                int key = int(h[a] & (2 * mix_cap - 1));
++                int g = heads[key];
++                for (; g >= 0; g = chain[g]) {
++                    if (h[g] != h[a]) continue;
++                    int q = 0;
++                    while (q < 8 && done[g].w[q] == done[a].w[q]) ++q;
++                    if (q == 8) break;
++                }
++                if (g < 0) {
++                    g = a;
++                    links[a] = -1;
++                    chain[a] = heads[key];
++                    heads[key] = a;
++                }
++                group[a] = g;
++                int j = links[g];
++                while (j >= 0 && path[win[j]][p - 1] != path[a][p - 1])
++                    j = j == g ? -1 : chain[j];
++                if (j < 0) {
++                    if (a == g) {
++                        links[a] = a;
++                    } else {
++                        chain[a] = links[g];
++                        links[g] = a;
++                    }
++                    win[a] = a;
++                } else if (score[a] > score[win[j]]) win[j] = a;
++            }
++            for (int a = 0; a < count; ++a) {
++                int g = group[a], u = path[a][p], from = 0;
++                double high = -1.e90;
++                for (int j = links[g];; j = chain[j]) {
++                    int z = win[j];
++                    double value = score[z] + e_val(alpha, path[z][p - 1], u);
++                    if (value > high) {
++                        high = value;
++                        from = z;
++                    }
++                    if (j == g) break;
++                }
++                back_mix[p][a] = int16_t(from);
++                next[a] = high - quote * produced[a] * pin[u];
++                produced[a] += O32[u];
++                done[a].set(u);
++                h[a] ^= label[u];
++            }
++            std::memcpy(score, next, count * sizeof(double));
++        }
++        int at = 0;
++        for (int a = 1; a < count; ++a) if (score[a] > score[at]) at = a;
++        for (int p = N; p; --p) {
++            child.pi[p] = path[at][p];
++            at = back_mix[p][at];
++        }
++        eval_full(child);
++        return child.valid && exact_log_obj(child.G_m, child.E_m, child.cost)
++               > exact_log_obj(root.G_m, root.E_m, root.cost) + 1.e-13;
++    }
++
++    // Reserve separate space for improvements and intermediate routes.
++    // Use a private generator to draw a uniform sample of the entire pass.
++    static constexpr int keep_best = 256;
++    static constexpr int keep_live = mix_cap - 1 - keep_best;
++    int16_t snapshots[mix_cap][MAXN];
++    int rec_count = 0, live_size = 0, observed = 0;
++    bool recording = false;
++    XorShift64 sample_rng{42590419};
++    NOINL void capture_route(const State& s, bool improvement) {
++        int index;
++        if (improvement) {
++            index = rec_count++ % keep_best;
++        } else {
++            int j = observed < keep_live ? observed : sample_rng.randint(0, observed);
++            ++observed;
++            if (j >= keep_live) return;
++            live_size = std::max(live_size, j + 1);
++            index = keep_best + j;
++        }
++        std::memcpy(snapshots[index], s.pi, (N + 2) * sizeof(int16_t));
++    }
++
++    NOINL void finish_mix() {
++        if (!best_feas.valid || rec_count + live_size < 2) return;
++        const int16_t* route[mix_cap];
++        int n = 1;
++        for (int j = 0; j < std::min(rec_count, keep_best); ++j) route[n++] = snapshots[j];
++        for (int j = 0; j < live_size; ++j) route[n++] = snapshots[j + keep_best];
++        double until = HARD_DEADLINE_SEC - .012;
++        for (int j = 0; j < 3 && timer.elapsed() < until; ++j) {
++            State t;
++            double price = j ? (j == 1 ? 1.12 : 1.55) * inv_B : inv_B;
++            if (mix_archive(best_feas, route, n, t, price, until)) update_global_best(t);
++            if (t.cost <= B) break;
++        }
++    }
++
++
+     HOT_NOINL void run_sa(State& st, double end_sec, double t_start, double t_end, bool allow_oscillation) {
+         if (N <= 1) return;
+ 
+@@ -3728,6 +3846,10 @@
+                     // Decrease the target acceptance rate geometrically.
+                     target = 0.11 * std::pow(0.05, prog);
+                     temp *= multiplier;
++                    if (prog >= .18) {
++                        recording = true;
++                        capture_route(st, false);
++                    }
+                     relay_temp = temp;
+                     heat_unit = (prog > 0.1 && prog < 0.96) ? temp * (0.4) / 24. : 0.;
+                     if ((iter & 1023) == 0) {
+@@ -4836,8 +4958,10 @@
+                 if (work.valid) archive_elite(work);
+             }
+ 
++            recording = false;
+             // Stage 3. Polish feasible orders with local search, DP and perturbations.
+             if (best_feas.valid && timer.elapsed() < HARD_DEADLINE_SEC) {
++                finish_mix();
+                 State fin0 = best_feas;
+                 run_endgame_pass(fin0, 0, true);
+                 if (best_feas.valid && timer.elapsed() + 0.045 < HARD_DEADLINE_SEC)

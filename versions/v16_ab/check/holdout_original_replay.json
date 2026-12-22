@@ -1,0 +1,11 @@
+{
+ "permutations": 448,
+ "distinct_inputs": 56,
+ "raw": "174fb10ac07ae2502804c91a45656771d78de8f260dd54e9b481bf83a359bab5",
+ "official_all_fields_match": true,
+ "independent_integer_validation": true,
+ "decimal_precision": 45,
+ "maximum_rounding_error": 4.9773595795312866e-11,
+ "utc": "2026-12-22T06:09:38.690470+00:00",
+ "scorer": "5dfd18d4572ddb447f4bac85732295dedef61b5efad8162f1a436342180c1778"
+}
