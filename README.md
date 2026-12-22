@@ -6,24 +6,24 @@ Self-contained C++23 heuristic optimization workspace, benchmark suite, official
 
 ## 1. Quickstart for Cloud Linux / Windows Development
 
-### Build Official Scorer & Current Best Online Solver (`v15`, `913.101` pts)
+### Build Official Scorer & Current Best Online Solver (`v16_ab`, `#403146809`, `913.481` pts)
 ```bash
 # 1. Compile official local scorer
 g++ -std=c++23 -O2 -Wall -Wextra official_scorer/files/local_scorer.cpp -o official_scorer_bin
 
-# 2. Compile readable root solver (v15) or any version in versions/
+# 2. Compile readable root solver (now merged to v16_ab = 913.481 pts!)
 g++ -std=c++23 -O2 -Wall -Wextra -Werror -Wpedantic -Wno-psabi solver.cpp -o solver_bin
 
 # 3. Run on a single benchmark instance and score
 ./solver_bin < tests_real/real23_n480_coupled_workflow.in > /tmp/test.out
 ./official_scorer_bin tests_real/real23_n480_coupled_workflow.in /tmp/test.out
 
-# 4. Run full 56-test local benchmark suite (25 bench + 6 spec + 25 real)
+# 4. Run full 56-test local benchmark suite (31 in tests/ + 25 in tests_real/)
 python3 run_bench.py --solver ./solver_bin --scorer ./official_scorer_bin --pattern "tests/*.in" --jobs 8
 python3 run_bench.py --solver ./solver_bin --scorer ./official_scorer_bin --pattern "tests_real/*.in" --jobs 8
 
-# 5. Pack readable solver.cpp -> < 65,535 B pure-ASCII submission file
-python3 tools/pack_submit_v16.py
+# 5. Pack readable solver.cpp -> < 65,535 B pure-ASCII submission file (__int128_t-safe)
+python3 pack_submit.py
 ```
 
 ### Runtime & Submission Constraints
@@ -39,20 +39,20 @@ python3 tools/pack_submit_v16.py
 
 | Path | Contents |
 |---|---|
-| `solver.cpp` / `solver_submit.cpp` | Current online highest-total baseline (**v15**, `#403120788`, **`913.101`**, `56,580 B` LF / `56,982 B` CRLF) |
+| `solver.cpp` / `solver_submit.cpp` | **Current Best Online Root Baseline (`v16_ab` `ab_fast_exact`, `#403146809`, `913.481` pts / exact `913.482380`, `60,308 B` LF / `60,714 B` CRLF)** |
 | `versions/v16_a/` | **v16 Track A** (`+4.847` net / 252 holdouts, `36/36` certified optima): 2,048-parent Zobrist prefix-set DAG DP (`archive.patch`) + narrow-window rolling 64-bit exact frontier DP (`exact.patch`) |
 | `versions/v16_b/` | **v16 Track B** (`+6.130` net / 252 holdouts, `#403142984` `913.041` online probe w/ **5 new all-time test records**): `91.03%` window-implied CSR dependency filtering (`1.201x` pure speed) + odd cache-line `edge_pitch` + `Op 2` non-root duplicate-draw fallback (`track_b.patch`) |
 | `versions/v16_ab/` | **v16 A+B Merged Candidate (`ab_fast_exact`, `60,308 B` LF / `60,714 B` CRLF)**: Combines Track B `c4` + Track A `2048-archive` + fast-bailout narrow-window exact DP (`+0.0250/case` over v15 and `18/18` certified optima on 196-case 6-way dev shoot-out) |
 | `versions/v11..v15/` & `versions/backups/` | Complete readable & packed `.cpp` sources, `README.md` validation reports, `release.json` manifests, and ablation CSVs across `v4..v15` |
 | `v15_analysis/` | Dual-model mathematical & empirical bottleneck reports (`astra/` & `carbon/`), including 3/4-cycle anti-WSPT conflict packing lower bound & Hungarian Lagrangian upper bound (`bound_analyzer.cpp`, `bounds_252.csv`) |
-| `online_protocols/` | Exact 25-test Judge Protocol JSONs (`online_402645377.json` .. `online_403142984.json`) |
+| `online_protocols/` | Exact 25-test Judge Protocol JSONs (`online_402645377.json` .. `online_403146809.json`) |
 | `tests/` & `tests_real/` | 56 local benchmark instances (`bench01..25`, `spec01..06`, `sample1..2`, `real01..25`) |
 | `tools/` | `pack_submit_v16.py` (`__int128_t`-safe phrase packer), `generate_v15.py`, `varied.py` (49-template instance generators) |
 | `VERSIONS_RESULTS.md` | Detailed per-version online & local test results, per-test 25-point table, and proven vs disproven mechanisms |
 
 ---
 
-## 3. Online Evaluation Summary (`v4 → v16_b`, 25 Official Tests)
+## 3. Online Evaluation Summary (`v4 → v16_ab`, 25 Official Tests)
 
 | Version | Submission ID | Displayed Score | Exact Sum | Time Range (ms) | Peak Mem (MB) | Rank (at time) | Cumulative Envelope | Key Architectural Milestone |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -67,8 +67,9 @@ python3 tools/pack_submit_v16.py
 | **v12** | `402905423` | **`910.859`** | `910.858506` | `3046–4609` | `23` | #671 / 6674 | `910.865` | 19-step variable-depth Op 2 chain repair (+4.827 jump) |
 | **v13** | `402933093` | **`911.734`** | `911.734394` | `3343–4718` | `24` | #517 / 6709 | `912.029` | Live meeting-cost pricing + offset block swap across barriers + CPU/wall timer fix |
 | **v14** | `402963067` | **`912.226`** | `912.226044` | `4468–4718` | `24` | #467 / 6773 | `912.560` | Sinkhorn row/col scaling opportunity prices + adaptive acceptance target (Top 500) |
-| **v15** | `403120788` | **`913.101`** | `913.100903` | `4656–4734` | `25` | #360 / 7164 | `913.375` | Directed-edge frequency guidance + multi-cut acceptance bonus + LCS merge_gaps + eqf12 kernel (Current Best Online) |
-| **v16_b** | `403142984` | **`913.041`** | `913.041556` | `4656–4718` | `25` | probe | `913.487` | 91% window-implied CSR arc filtering (1.20x speed) + odd cache-line pitch + Op 2 non-root fallback (5 new test records; envelope -> 913.487) |
+| **v15** | `403120788` | **`913.101`** | `913.100903` | `4656–4734` | `25` | #360 / 7164 | `913.375` | Directed-edge frequency guidance + multi-cut acceptance bonus + LCS merge_gaps + eqf12 kernel |
+| **v16_b** | `403142984` | **`913.041`** | `913.041556` | `4656–4718` | `25` | probe | `913.487` | 91% window-implied CSR arc filtering (1.20x speed) + odd cache-line pitch + Op 2 non-root fallback (5 new test records) |
+| **v16_ab** | `403146809` | **`913.481`** | **`913.482380`** | `46–4718` | `30` | **Best Online** | **`913.751`** | **Merged Track A + Track B (`ab_fast_exact`): +0.381 over v15 (17W/7L/1T), 11 new all-time test records, #20 certified exact in 46 ms!** |
 
 ---
 
@@ -100,32 +101,32 @@ python3 tools/pack_submit_v16.py
 
 ## 5. Per-Test Online Trajectory (`#01 .. #25`)
 
-| Test | v4 | v8 | v11 | v12 | v13 | v14 | v15 | v16_b | Best (`v4..v16_b`) | Holder | `v16_b - v15` |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|
-| `#01` | 46.9484 | 47.4043 | 47.5463 | 47.9724 | 48.0951 | 48.1062 | 48.1417 | 48.1823 | **48.1823** | `v16_b` | `+0.0406` |
-| `#02` | 42.4373 | 43.1715 | 43.5905 | 43.8306 | 43.8731 | 43.9511 | 43.9363 | 43.9505 | **43.9511** | `v14` | `+0.0142` |
-| `#03` | 33.4551 | 34.5430 | 34.7105 | 35.0091 | 35.0143 | 35.0899 | 35.2127 | 35.1531 | **35.2127** | `v15` | `-0.0596` |
-| `#04` | 31.9872 | 32.6358 | 32.8170 | 33.1098 | 33.0440 | 33.0564 | 33.1303 | 33.1268 | **33.1303** | `v15` | `-0.0035` |
-| `#05` | 29.2337 | 29.8586 | 29.8795 | 30.0149 | 29.9981 | 30.0382 | 30.0765 | 30.0348 | **30.0765** | `v15` | `-0.0417` |
-| `#06` | 36.8791 | 38.1822 | 38.4255 | 38.6619 | 38.6215 | 38.6622 | 38.7454 | 38.7359 | **38.7454** | `v15` | `-0.0095` |
-| `#07` | 32.0729 | 32.0924 | 32.0924 | 32.1150 | 32.1150 | 32.1150 | 32.0924 | 32.1150 | **32.1150** | `v5` | `+0.0225` |
-| `#08` | 39.4125 | 39.6701 | 39.7195 | 39.8219 | 39.8332 | 39.8477 | 39.8292 | 39.8300 | **39.8477** | `v14` | `+0.0008` |
-| `#09` | 28.7845 | 29.2173 | 29.2499 | 29.4028 | 29.3668 | 29.3731 | 29.3876 | 29.4020 | **29.4028** | `v12` | `+0.0144` |
-| `#10` | 32.7776 | 36.4732 | 36.8235 | 37.1706 | 37.5290 | 37.6695 | 37.8699 | 37.8326 | **37.8699** | `v15` | `-0.0374` |
-| `#11` | 45.8267 | 46.5499 | 46.5934 | 46.9463 | 46.9801 | 46.8941 | 46.9276 | 46.9413 | **46.9801** | `v13` | `+0.0136` |
-| `#12` | 27.2679 | 27.4743 | 27.5475 | 27.5421 | 27.5438 | 27.5480 | 27.5397 | 27.5068 | **27.5480** | `v14` | `-0.0329` |
-| `#13` | 25.2395 | 25.3466 | 25.3706 | 25.4573 | 25.4574 | 25.4627 | 25.4642 | 25.4690 | **25.4690** | `v16_b` | `+0.0048` |
-| `#14` | 45.2713 | 46.4106 | 46.4026 | 46.8531 | 46.8992 | 46.9472 | 47.0003 | 46.9310 | **47.0003** | `v15` | `-0.0693` |
-| `#15` | 42.2108 | 44.0003 | 44.0187 | 44.4519 | 44.5885 | 44.6432 | 44.6796 | 44.6582 | **44.6796** | `v15` | `-0.0213` |
-| `#16` | 35.6257 | 36.0713 | 36.1006 | 36.1107 | 36.1044 | 36.1275 | 36.1125 | 36.1206 | **36.1275** | `v14` | `+0.0081` |
-| `#17` | 32.2260 | 33.0126 | 33.1028 | 33.4594 | 33.3511 | 33.4595 | 33.5223 | 33.5115 | **33.5223** | `v15` | `-0.0108` |
-| `#18` | 29.2807 | 29.9388 | 29.9641 | 30.1414 | 30.1746 | 30.2170 | 30.1691 | 30.1507 | **30.2170** | `v14` | `-0.0184` |
-| `#19` | 39.3644 | 40.1609 | 40.2665 | 40.3833 | 40.4548 | 40.4405 | 40.4402 | 40.4831 | **40.4831** | `v16_b` | `+0.0429` |
-| `#20` | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | **29.2809** | `v4` | `+0.0000` |
-| `#21` | 40.6445 | 41.0305 | 41.1274 | 41.1961 | 41.2246 | 41.2111 | 41.2066 | 41.2336 | **41.2336** | `v16_b` | `+0.0270` |
-| `#22` | 29.1347 | 29.5644 | 29.7255 | 29.8587 | 29.8808 | 29.8669 | 29.8795 | 29.9113 | **29.9113** | `v16_b` | `+0.0318` |
-| `#23` | 31.6809 | 35.6249 | 36.1213 | 36.4518 | 36.7017 | 36.5798 | 36.8611 | 36.8583 | **36.8611** | `v15` | `-0.0027` |
-| `#24` | 47.4091 | 47.7368 | 47.7671 | 47.8097 | 47.8106 | 47.8133 | 47.8146 | 47.8133 | **47.8146** | `v15` | `-0.0012` |
-| `#25` | 27.3371 | 27.7283 | 27.7872 | 27.8069 | 27.7915 | 27.8251 | 27.7807 | 27.8090 | **27.8251** | `v14` | `+0.0283` |
+| Test | v4 | v11 | v12 | v14 | v15 | v16_b | v16_ab | Best (`v4..v16_ab`) | Holder | `v16_ab - v15` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|
+| `#01` | 46.9484 | 47.5463 | 47.9724 | 48.1062 | 48.1417 | 48.1823 | 48.1475 | **48.1823** | `v16_b` | `+0.0058` |
+| `#02` | 42.4373 | 43.5905 | 43.8306 | 43.9511 | 43.9363 | 43.9505 | 43.9707 | **43.9707** | `v16_ab` | `+0.0344` |
+| `#03` | 33.4551 | 34.7105 | 35.0091 | 35.0899 | 35.2127 | 35.1531 | 35.3100 | **35.3100** | `v16_ab` | `+0.0973` |
+| `#04` | 31.9872 | 32.8170 | 33.1098 | 33.0564 | 33.1303 | 33.1268 | 33.1570 | **33.1570** | `v16_ab` | `+0.0266` |
+| `#05` | 29.2337 | 29.8795 | 30.0149 | 30.0382 | 30.0765 | 30.0348 | 30.0734 | **30.0765** | `v15` | `-0.0031` |
+| `#06` | 36.8791 | 38.4255 | 38.6619 | 38.6622 | 38.7454 | 38.7359 | 38.6792 | **38.7454** | `v15` | `-0.0662` |
+| `#07` | 32.0729 | 32.0924 | 32.1150 | 32.1150 | 32.0924 | 32.1150 | 32.1150 | **32.1150** | `v5` | `+0.0225` |
+| `#08` | 39.4125 | 39.7195 | 39.8219 | 39.8477 | 39.8292 | 39.8300 | 39.8723 | **39.8723** | `v16_ab` | `+0.0430` |
+| `#09` | 28.7845 | 29.2499 | 29.4028 | 29.3731 | 29.3876 | 29.4020 | 29.4250 | **29.4250** | `v16_ab` | `+0.0374` |
+| `#10` | 32.7776 | 36.8235 | 37.1706 | 37.6695 | 37.8699 | 37.8326 | 37.8026 | **37.8699** | `v15` | `-0.0673` |
+| `#11` | 45.8267 | 46.5934 | 46.9463 | 46.8941 | 46.9276 | 46.9413 | 47.0134 | **47.0134** | `v16_ab` | `+0.0858` |
+| `#12` | 27.2679 | 27.5475 | 27.5421 | 27.5480 | 27.5397 | 27.5068 | 27.5643 | **27.5643** | `v16_ab` | `+0.0247` |
+| `#13` | 25.2395 | 25.3706 | 25.4573 | 25.4627 | 25.4642 | 25.4690 | 25.4619 | **25.4690** | `v16_b` | `-0.0023` |
+| `#14` | 45.2713 | 46.4026 | 46.8531 | 46.9472 | 47.0003 | 46.9310 | 46.9810 | **47.0003** | `v15` | `-0.0193` |
+| `#15` | 42.2108 | 44.0187 | 44.4519 | 44.6432 | 44.6796 | 44.6582 | 44.6508 | **44.6796** | `v15` | `-0.0288` |
+| `#16` | 35.6257 | 36.1006 | 36.1107 | 36.1275 | 36.1125 | 36.1206 | 36.1129 | **36.1275** | `v14` | `+0.0004` |
+| `#17` | 32.2260 | 33.1028 | 33.4594 | 33.4595 | 33.5223 | 33.5115 | 33.5330 | **33.5330** | `v16_ab` | `+0.0108` |
+| `#18` | 29.2807 | 29.9641 | 30.1414 | 30.2170 | 30.1691 | 30.1507 | 30.2092 | **30.2170** | `v14` | `+0.0401` |
+| `#19` | 39.3644 | 40.2665 | 40.3833 | 40.4405 | 40.4402 | 40.4831 | 40.4888 | **40.4888** | `v16_ab` | `+0.0486` |
+| `#20` | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | 29.2809 | **29.2809** | `v4` | `+0.0000` |
+| `#21` | 40.6445 | 41.1274 | 41.1961 | 41.2111 | 41.2066 | 41.2336 | 41.2292 | **41.2336** | `v16_b` | `+0.0226` |
+| `#22` | 29.1347 | 29.7255 | 29.8587 | 29.8669 | 29.8795 | 29.9113 | 29.8962 | **29.9113** | `v16_b` | `+0.0168` |
+| `#23` | 31.6809 | 36.1213 | 36.4518 | 36.5798 | 36.8611 | 36.8583 | 36.8677 | **36.8677** | `v16_ab` | `+0.0066` |
+| `#24` | 47.4091 | 47.7671 | 47.8097 | 47.8133 | 47.8146 | 47.8133 | 47.8144 | **47.8146** | `v15` | `-0.0002` |
+| `#25` | 27.3371 | 27.7872 | 27.8069 | 27.8251 | 27.7807 | 27.8090 | 27.8261 | **27.8261** | `v16_ab` | `+0.0454` |
 
 See [`VERSIONS_RESULTS.md`](VERSIONS_RESULTS.md) and [`PROGRESS.md`](PROGRESS.md) for complete ablation logs and disproven hypotheses (so cloud experiments do not repeat dead ends).

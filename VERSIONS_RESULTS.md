@@ -44,3 +44,4 @@ All items below were tested in paired, same-core `4.68 s` experiments (`v15/READ
     - vs `v16_a`: **`+4.07685 [+1.96580, +6.39121]`** (`+0.01618/case [+0.00807, +0.02471]`, `142/85/25`)
     - vs `v16_b`: **`+2.37435 [+0.10966, +4.57603]`** (`+0.00942/case [+0.00042, +0.01797]`, `152/83/17`)
     - Certified optima **`36/36` (100%)** vs `v15` `27/36` & `v16_b` `26/36`; max CPU `4.71875 s`, peak memory `67.34 MiB`, packed size `60,308 B` LF / `60,714 B` CRLF.
+  - **Codeforces Online Submission (`#403146809`, Promoted to Root `solver.cpp` / `solver_submit.cpp`)**: **`913.481` pts** (exact **`913.482380`**, `+0.3815` over `v15` with `17 W / 7 L / 1 T`, `+0.4408` over `v16_b` with `15 W / 8 L / 2 T`; **11 new all-time test records** `#02/#03/#04/#08/#09/#11/#12/#17/#19/#23/#25`, `#20` certified exact optimum in **`46 ms`**, cumulative envelope **`913.751036`**).

@@ -20,7 +20,7 @@ RESERVED = {
     "virtual", "void", "volatile", "wchar_t", "while", "xor", "xor_eq",
     # Fundamental types & entry point
     "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t",
-    "uint32_t", "uint64_t", "size_t", "ptrdiff_t", "__int128", "main",
+    "uint32_t", "uint64_t", "size_t", "ptrdiff_t", "__int128", "__int128_t", "main",
     # Standard library & builtins used in solver.cpp
     "std", "chrono", "steady_clock", "time_point", "now", "duration", "count",
     "time_since_epoch",
@@ -95,7 +95,6 @@ WORD_MAP = {
 
 PREAMBLE_LINES = [
     "#if defined(__GNUC__)&&!defined(__clang__)",
-    '#pragma GCC diagnostic ignored "-Wmisleading-indentation"',
     "#define n_ __attribute__((noinline))",
     '#define h_ __attribute__((noinline,optimize("O3")))',
     "#else",
@@ -245,9 +244,9 @@ def need_space(cur_line: str, nxt_tok: str) -> bool:
         return True
     return False
 
-def pack_cpp(src: str) -> str:
+def compact(src: str, threshold: int) -> str:
     s = strip_comments(src)
-    s = s.replace('#pragma GCC diagnostic ignored "-Wmisleading-indentation"\n', "")
+    RESERVED = globals()["RESERVED"] | {"always_inline", "maybe_unused"} | set(re.findall(r"\bstd::([a-zA-Z_]\w*)", s)) | set(re.findall(r"\b__builtin_[A-Za-z_0-9]+", s))
     s = s.replace("#define FAST_TARGET\n", "")
     s = s.replace("#define NOINL __attribute__((noinline))\n", "")
     s = s.replace('#define HOT_NOINL __attribute__((noinline, optimize("O3")))\n', "")
@@ -538,7 +537,7 @@ def pack_cpp(src: str) -> str:
             elif (tok[0].isalpha() or tok[0] == "_") and tok in global_map:
                 tok = global_map[tok]
             elif re.fullmatch(r"0\.000+[1-9][0-9]*", tok):
-                tok = f"{float(tok):g}".replace("e-0", "e-")
+                tok = repr(float(tok)).replace("e-0", "e-")
             elif re.fullmatch(r"[0-9]+\.[0-9]+", tok):
                 if tok.startswith("0."):
                     tok = tok[1:]
@@ -558,6 +557,7 @@ def pack_cpp(src: str) -> str:
         emit_toks(post_toks)
     packed = "\n".join(out_lines) + "\n"
 
+    # Recompute the residual savings until exhausted. Identifiers may not shadow library names.
     # Safe balanced token-phrase #define compression (forbids top-level commas so macro arg counts never shift!)
     def render_seq(seq):
         cur = ""
@@ -586,51 +586,61 @@ def pack_cpp(src: str) -> str:
                 d2 += 1
             elif t == "]":
                 d2 -= 1
-                if d2 < 0:
-                    return False
+
             elif t == "{":
                 d3 += 1
             elif t == "}":
                 d3 -= 1
                 if d3 < 0:
                     return False
-        return d1 == 0 and d2 == 0 and d3 == 0
+        return d1 == 0 and d3 == 0
 
     lines = packed.splitlines()
     ns_idx = next((i for i, l in enumerate(lines) if l.startswith("namespace{")), None)
     main_idx = next((i for i, l in enumerate(lines) if l.startswith("int main(")), None)
-    if ns_idx is not None and main_idx is not None and len(packed) > 63600:
+    if ns_idx is not None and main_idx is not None and len(packed) > threshold:
         ts = TOKEN_RE.findall("\n".join(lines[ns_idx + 1 : main_idx]))
         used = set(TOKEN_RE.findall(packed)) | res_all
         pool = [c1 + c2 for c1 in alpha for c2 in alnum if (c1 + c2) not in used]
         macros = []
         m_depth = {}
+        # A body following a control header must not hide a statement
+        # boundary. Track that property through every level of the grammar.
+        ends_guard = {")","E","else","do"}
+        contains_semi = {";"}
+        hidden_semi = set()
         base_fixed = sum(len(x) + 2 for x in lines[:ns_idx]) + len(lines[ns_idx]) + sum(len(x) + 2 for x in lines[main_idx:])
         for _ in range(95):
             if not pool:
                 break
             cur_est = base_fixed + sum(11 + len(v) for _, v in macros) + len(render_seq(ts))
-            if cur_est <= 63600:
+            if cur_est <= threshold:
                 break
             n_ts = len(ts)
             counts = Counter()
-            for k in (2, 3, 4, 5, 6, 8, 10, 13, 17, 22, 28):
+            guarded_count = Counter()
+            for k in (2,3,4,5,6,7,8,9,10,11,12,14,16,19,23,29,35,46):
                 last_p = {}
                 for i_t in range(n_ts - k + 1):
                     ng = tuple(ts[i_t : i_t + k])
                     if i_t >= last_p.get(ng, -1):
                         counts[ng] += 1
+                        if i_t and ts[i_t-1] in ends_guard:
+                            guarded_count[ng]+=1
                         last_p[ng] = i_t + k
             scored = []
             for ng, cnt in counts.items():
                 if cnt < 2 or not is_safe_phrase(ng):
                     continue
+                if ng[-1] in hidden_semi or any(t in contains_semi for t in ng[:-1]):
+                    cnt-=guarded_count.get(ng,0)
+                    if cnt<2:continue
                 dep = max((m_depth.get(t, 0) for t in ng), default=0)
-                if dep >= 2:
+                if dep >= 3:
                     continue
                 s_ng = render_seq(ng)
-                gain = cnt * (len(s_ng) - 3) - (11 + len(s_ng))
-                if gain >= 5:
+                gain = cnt * (len(s_ng) - 2.65) - (13 + len(s_ng))
+                if gain >= 3:
                     scored.append((gain, ng, s_ng, dep + 1))
             if not scored:
                 break
@@ -647,6 +657,12 @@ def pack_cpp(src: str) -> str:
                 busy_bigrams |= bgs
                 mname = pool.pop(0)
                 m_depth[mname] = ndep
+                if ng[-1] in ends_guard:
+                    ends_guard.add(mname)
+                if any(t in contains_semi for t in ng):
+                    contains_semi.add(mname)
+                if ng[-1] in hidden_semi or any(t in contains_semi for t in ng[:-1]):
+                    hidden_semi.add(mname)
                 macros.append((mname, s_ng))
                 picked.append((ng, mname))
             if not picked:
@@ -657,7 +673,8 @@ def pack_cpp(src: str) -> str:
                 new_ts = []
                 i_t = 0
                 while i_t < n_ts:
-                    if i_t + k <= n_ts and tuple(ts[i_t : i_t + k]) == ng:
+                    if (i_t + k <= n_ts and tuple(ts[i_t : i_t + k]) == ng
+                            and not (mname in hidden_semi and i_t and ts[i_t-1] in ends_guard)):
                         new_ts.append(mname)
                         i_t += k
                     else:
@@ -671,22 +688,60 @@ def pack_cpp(src: str) -> str:
 
     return packed
 
-def main():
-    root = os.path.dirname(os.path.abspath(__file__))
-    in_p = os.path.join(root, "solver.cpp")
-    out_p = os.path.join(root, "solver_submit.cpp")
-    with open(in_p, "r", encoding="utf-8") as f:
-        src = f.read()
-    packed = pack_cpp(src)
-    with open(out_p, "w", encoding="ascii", newline="\n") as f:
-        f.write(packed)
-    sz = os.path.getsize(out_p)
-    n_lines = packed.count("\n")
-    crlf_sz = sz + n_lines
-    print(f"Packed {in_p} ({len(src)} B) -> {out_p} (LF={sz} B, CRLF={crlf_sz} B / 65535 B, CRLF margin = {65535 - crlf_sz} B, lines = {n_lines})")
-    if crlf_sz >= 65535:
-        print("ERROR: Exceeds 65535 byte CRLF limit!")
-        sys.exit(1)
+CONTROL=re.compile(r'^(?:Q|O|W_|L_|M_|G_|D_)\(')
 
-if __name__ == "__main__":
-    main()
+def pack_cpp(src, threshold=0):
+    body=compact(src,threshold)
+    # Follow both the first and last tokens of *nested* object-like macros.
+    # A hidden semicolon must also end a single-line conditional's body.
+    first, last = {}, {}
+    for line in body.splitlines():
+        m = re.fullmatch(r"#define (\w+) (.+)", line)
+        if m:
+            toks = TOKEN_RE.findall(m[2])
+            first[m[1]],last[m[1]]=toks[0],toks[-1]
+    def follow(x,d):
+        seen=set()
+        while x in d and x not in seen:
+            seen.add(x)
+            x=d[x]
+        return x
+    header = {"if", "for", "while", "else", "L_", "M_", "G_", "D_"}
+    lines=[]
+    for line in body.splitlines():
+        if line.startswith("#"):
+            lines.append(line)
+            continue
+        start=depth=0
+        guarded=False
+        for token in TOKEN_RE.finditer(line):
+            t=token.group()
+            if not line[start:token.start()].strip():
+                guarded=follow(t,first) in header
+            depth+=(t=="(")-(t==")")
+            end=follow(t,last)
+            if depth==0 and (end in (";","{","}")) and (guarded or token.end()-start>480):
+                lines.append(line[start:token.end()])
+                start=token.end()
+        if start<len(line):lines.append(line[start:])
+    clean="\n".join(lines)+"\n"
+    assert clean.replace("\n","")==body.replace("\n","")
+    assert TOKEN_RE.findall(clean)==TOKEN_RE.findall(body)
+    assert [s for s in lines if s.startswith("#")]==[s for s in body.splitlines() if s.startswith("#")]
+    assert 'diagnostic' not in clean and 'misleading' not in clean and max(map(len,lines))<1024
+    clean="\n".join(t.lstrip(" ") for t in lines)+"\n"
+    assert TOKEN_RE.findall(clean)==TOKEN_RE.findall(body)
+    return clean
+
+if __name__=='__main__':
+    from pathlib import Path
+    base=Path(__file__).resolve().parent
+    src=(base/'solver.cpp').read_text('ascii')
+    out=pack_cpp(src).encode('ascii')
+    if len(out)+out.count(b'\n')>=65535:raise ValueError("submission exceeds CRLF limit")
+    target=base/'solver_submit.cpp'
+    if target.exists():
+        if out!=target.read_bytes():raise ValueError("frozen package mismatch")
+        print("Reproduced",target)
+    else:target.write_bytes(out)
+    print("ASCII bytes",len(out),len(out)+out.count(b'\n'))

@@ -1,4 +1,4 @@
-// CF 2291A | Multi-Agent Collaboration Routing | v15
+// CF 2291A | Multi-Agent Collaboration Routing | v16-AB ab_fast_exact
 // Search heuristic for directed, precedence-constrained paths.
 // The global incumbent always uses the exact token cost and log objective.
 // Prices, annealing penalties and cached repair values are proposal
@@ -270,6 +270,7 @@ struct Solver {
     // Accumulate a path in separate fields. Only risk and gain affect the
     // true objective. The two high fields guide proposals.
     alignas(64) uint64_t edge_data[MAXN * MAXN]{};
+    int edge_pitch = 0;
 
     Bit512 desc[MAXN], anc[MAXN], can_adj[MAXN];
     int adj_deg_out[MAXN]{}, adj_deg_in[MAXN]{};
@@ -278,6 +279,9 @@ struct Solver {
     // Flat CSR transitive reduction graph
     int16_t red_in_csr[MAXN * MAXN]{}, red_out_csr[MAXN * MAXN]{};
     int32_t red_in_beg[MAXN + 1]{}, red_out_beg[MAXN + 1]{};
+    // The compact lists for move checks follow the complete lists in
+    // the same CSR buffers. Keep the original neighbor order for seeding.
+    int32_t scan_in_beg[MAXN + 1]{}, scan_out_beg[MAXN + 1]{};
 
     int topo_order[MAXN]{}, topo_sz = 0, topo_rank[MAXN]{};
     double sidney_rank[MAXN]{}, wspt_ratio[MAXN]{};
@@ -379,10 +383,11 @@ struct Solver {
         return static_cast<int8_t>((word + (1ULL << 35) + 32768) >> 36);
     }
     inline void set_heat(int u, int v, int z) {
-        auto& word = edge_data[(u << 9) | v];
+        auto& word = edge(u, v);
         word = (word & ~(255ULL << 36)) | (uint64_t(z) << 36);
     }
-    inline uint64_t edge(int u, int v) const { return edge_data[(u << 9) | v]; }
+    inline uint64_t& edge(int u, int v) { return edge_data[u * edge_pitch + v]; }
+    inline uint64_t edge(int u, int v) const { return edge_data[u * edge_pitch + v]; }
     inline int32_t getS(int u, int v) const { return static_cast<int32_t>((edge(u, v) >> 16) & 131071); }
     inline int32_t getR(int u, int v) const { return static_cast<int32_t>(edge(u, v) & 65535); }
     inline double e_val(double al, int u, int v) const { return al * getS(u, v) - 0.000002 * getR(u, v); }
@@ -424,6 +429,9 @@ struct Solver {
     NOINL void read_input() {
         FastScanner sc;
         N = static_cast<int>(sc.read_i64());
+        // Keep the sentinel column. Use an odd number of 64-byte lines
+        // per row to spread column accesses across cache sets (N <= 500).
+        edge_pitch = ((N + 8) & ~15) + 8;
         L0 = sc.read_i64();
         B = sc.read_i64();
 
@@ -446,12 +454,10 @@ struct Solver {
         inv_B = 1.0 / static_cast<double>(B);
 
         for (int i = 1; i <= N; ++i) {
-            int base = i << 9;
-            for (int j = 1; j <= N; ++j) edge_data[base | j] = static_cast<uint64_t>(sc.read_milli()) << 16;
+            for (int j = 1; j <= N; ++j) edge(i, j) = static_cast<uint64_t>(sc.read_milli()) << 16;
         }
         for (int i = 1; i <= N; ++i) {
-            int base = i << 9;
-            for (int j = 1; j <= N; ++j) edge_data[base | j] |= sc.read_milli();
+            for (int j = 1; j <= N; ++j) edge(i, j) |= sc.read_milli();
         }
 
         M_orig = static_cast<int>(sc.read_i64());
@@ -740,6 +746,25 @@ struct Solver {
             }
         }
 
+        // An acyclic graph has at most N*(N-1)/2 arcs. Both copies fit.
+        // Windows imply u before v if r[u] <= l[v], including equality
+        // since distinct agents cannot occupy the same position.
+        int ni = red_in_beg[N + 1], no = red_out_beg[N + 1];
+        for (int u = 1; u <= N; ++u) {
+            scan_in_beg[u] = ni;
+            scan_out_beg[u] = no;
+            for (int i = red_in_beg[u]; i < red_in_beg[u + 1]; ++i) {
+                int v = red_in_csr[i];
+                if (r[v] > l[u]) red_in_csr[ni++] = static_cast<int16_t>(v);
+            }
+            for (int i = red_out_beg[u]; i < red_out_beg[u + 1]; ++i) {
+                int v = red_out_csr[i];
+                if (r[u] > l[v]) red_out_csr[no++] = static_cast<int16_t>(v);
+            }
+        }
+        scan_in_beg[N + 1] = ni;
+        scan_out_beg[N + 1] = no;
+
         locked_cnt = 0;
         int64_t comp_pairs = 0;
         int64_t total_adj = 0;
@@ -992,6 +1017,7 @@ struct Solver {
             best_feas = st;
             best_feas.valid = true;
             best_feas_obj = obj;
+            if (recording) capture_route(st, true);
             last_verified_best = best_feas;
         }
     }
@@ -1449,7 +1475,7 @@ struct Solver {
     inline void quote_edge(int u, int v, double inv_QG) {
         double quote = e_val(inv_QG, u, v) - 0.115 * (row_top_e[u] + in_peak[v]) -
                        0.75 * (price_out[u] + price_in[v]) - 0.65 * link_credit[(u << 9) | v];
-        uint64_t& word = edge_data[(u << 9) | v];
+        uint64_t& word = edge(u, v);
         int64_t value = static_cast<int64_t>(std::clamp(quote, -.249, .249) * 2097152.);
         word = (word & ((1ULL << 44) - 1)) | (static_cast<uint64_t>(value) << 44);
     }
@@ -1750,7 +1776,7 @@ struct Solver {
     // =========================================================================
     FAST_TARGET inline bool can_move_right_to(const State& st, int u, int b) const {
         if (b < l[u] || b > r[u]) return false;
-        for (int e = red_out_beg[u], lim = red_out_beg[u + 1]; e < lim; ++e) {
+        for (int e = scan_out_beg[u], lim = scan_out_beg[u + 1]; e < lim; ++e) {
             if (st.pos[red_out_csr[e]] <= b) return false;
         }
         return true;
@@ -1758,7 +1784,7 @@ struct Solver {
 
     FAST_TARGET inline bool can_move_left_to(const State& st, int u, int b) const {
         if (b < l[u] || b > r[u]) return false;
-        for (int e = red_in_beg[u], lim = red_in_beg[u + 1]; e < lim; ++e) {
+        for (int e = scan_in_beg[u], lim = scan_in_beg[u + 1]; e < lim; ++e) {
             if (st.pos[red_in_csr[e]] >= b) return false;
         }
         return true;
@@ -1987,11 +2013,11 @@ struct Solver {
             int x = st.pi[a + t];
             int y = st.pi[b + t];
             if (b + t > r[x] || a + t < l[y]) return false;
-            for (int e = red_out_beg[x], lim = red_out_beg[x + 1]; e < lim; ++e) {
+            for (int e = scan_out_beg[x], lim = scan_out_beg[x + 1]; e < lim; ++e) {
                 int pv = st.pos[red_out_csr[e]];
                 if (pv >= a + L && pv <= endB) return false;
             }
-            for (int e = red_in_beg[y], lim = red_in_beg[y + 1]; e < lim; ++e) {
+            for (int e = scan_in_beg[y], lim = scan_in_beg[y + 1]; e < lim; ++e) {
                 int pw = st.pos[red_in_csr[e]];
                 if (pw >= a && pw <= b - 1) return false;
             }
@@ -2060,10 +2086,10 @@ struct Solver {
                 int x = st.pi[a + i], q = dest + i;
                 if (q < l[x] || q > r[x]) return false;
                 if (a > dest) {
-                    for (int j = red_in_beg[x]; j < red_in_beg[x + 1]; ++j)
+                    for (int j = scan_in_beg[x]; j < scan_in_beg[x + 1]; ++j)
                         if (mapped(st.pos[red_in_csr[j]]) >= q) return false;
                 } else {
-                    for (int j = red_out_beg[x]; j < red_out_beg[x + 1]; ++j)
+                    for (int j = scan_out_beg[x]; j < scan_out_beg[x + 1]; ++j)
                         if (mapped(st.pos[red_out_csr[j]]) <= q) return false;
                 }
             }
@@ -3444,10 +3470,10 @@ struct Solver {
             high = std::min(high, i + dir * ((dir > 0 ? r[v] : l[v]) - a));
             if (low > high || i > high) break;
             if (dir > 0) {
-                for (int e = red_in_beg[v]; e < red_in_beg[v + 1]; ++e)
+                for (int e = scan_in_beg[v]; e < scan_in_beg[v + 1]; ++e)
                     if (st.pos[red_in_csr[e]] >= a) return;
             } else {
-                for (int e = red_out_beg[v]; e < red_out_beg[v + 1]; ++e)
+                for (int e = scan_out_beg[v]; e < scan_out_beg[v + 1]; ++e)
                     if (st.pos[red_out_csr[e]] <= a) return;
             }
             dc += dir * (O[v] * sp - pin[v] * so);
@@ -3609,6 +3635,127 @@ struct Solver {
         return found;
     }
 
+    // A layer is the set of visited agents. Shared prefixes may end in
+    // several different agents. Keep one best history per (set, last).
+    // The XOR indexes a bucket only. Check all 512 bits before a join.
+    static constexpr int mix_cap = 2048;
+    int16_t back_mix[MAXN][mix_cap];
+    NOINL bool mix_archive(const State& root, const int16_t** path, int count,
+                           State& child, double quote, double until) {
+        uint64_t h[mix_cap]{}, label[MAXN]{};
+        XorShift64 random(982231451);
+        for (int u = 1; u <= N; ++u) label[u] = random.next_u64();
+        Bit512 done[mix_cap];
+        double alpha = safe_inv_QG(root.G_m);
+        double score[mix_cap]{}, next[mix_cap];
+        int heads[2 * mix_cap], chain[mix_cap], group[mix_cap], links[mix_cap], win[mix_cap];
+        int produced[mix_cap]{};
+        path[0] = root.pi;
+        for (int p = 1; p <= N; ++p) {
+            if (!(p & 15) && timer.elapsed() >= until) return false;
+            std::memset(heads, -1, sizeof(heads));
+            for (int a = 0; a < count; ++a) {
+                int key = int(h[a] & (2 * mix_cap - 1));
+                int g = heads[key];
+                for (; g >= 0; g = chain[g]) {
+                    if (h[g] != h[a]) continue;
+                    int q = 0;
+                    while (q < 8 && done[g].w[q] == done[a].w[q]) ++q;
+                    if (q == 8) break;
+                }
+                if (g < 0) {
+                    g = a;
+                    links[a] = -1;
+                    chain[a] = heads[key];
+                    heads[key] = a;
+                }
+                group[a] = g;
+                // chain[g] links bucket roots. Other chain entries link
+                // distinct endpoints for that group. Stop at the root.
+                int j = links[g];
+                while (j >= 0 && path[win[j]][p - 1] != path[a][p - 1])
+                    j = j == g ? -1 : chain[j];
+                if (j < 0) {
+                    if (a == g) {
+                        links[a] = a;
+                    } else {
+                        chain[a] = links[g];
+                        links[g] = a;
+                    }
+                    win[a] = a;
+                } else if (score[a] > score[win[j]]) win[j] = a;
+            }
+            for (int a = 0; a < count; ++a) {
+                int g = group[a], u = path[a][p], from = 0;
+                double high = -1.e90;
+                for (int j = links[g];; j = chain[j]) {
+                    int z = win[j];
+                    double value = score[z] + e_val(alpha, path[z][p - 1], u);
+                    if (value > high) {
+                        high = value;
+                        from = z;
+                    }
+                    if (j == g) break;
+                }
+                // Equal visited sets have equal output token counts,
+                // independent of the order used to reach them.
+                back_mix[p][a] = int16_t(from);
+                next[a] = high - quote * produced[a] * pin[u];
+                produced[a] += O32[u];
+                done[a].set(u);
+                h[a] ^= label[u];
+            }
+            std::memcpy(score, next, count * sizeof(double));
+        }
+        int at = 0;
+        for (int a = 1; a < count; ++a) if (score[a] > score[at]) at = a;
+        for (int p = N; p; --p) {
+            child.pi[p] = path[at][p];
+            at = back_mix[p][at];
+        }
+        eval_full(child);
+        return child.valid && exact_log_obj(child.G_m, child.E_m, child.cost)
+               > exact_log_obj(root.G_m, root.E_m, root.cost) + 1.e-13;
+    }
+
+    // Reserve separate space for improvements and intermediate routes.
+    // Use a private generator to draw a uniform sample of the entire pass.
+    static constexpr int keep_best = 256;
+    static constexpr int keep_live = mix_cap - 1 - keep_best;
+    int16_t snapshots[mix_cap][MAXN];
+    int rec_count = 0, live_size = 0, observed = 0;
+    bool recording = false;
+    XorShift64 sample_rng{42590419};
+    NOINL void capture_route(const State& s, bool improvement) {
+        int index;
+        if (improvement) {
+            index = rec_count++ % keep_best;
+        } else {
+            int j = observed < keep_live ? observed : sample_rng.randint(0, observed);
+            ++observed;
+            if (j >= keep_live) return;
+            live_size = std::max(live_size, j + 1);
+            index = keep_best + j;
+        }
+        std::memcpy(snapshots[index], s.pi, (N + 2) * sizeof(int16_t));
+    }
+
+    NOINL void finish_mix() {
+        if (!best_feas.valid || rec_count + live_size < 2) return;
+        const int16_t* route[mix_cap];
+        int n = 1;
+        for (int j = 0; j < std::min(rec_count, keep_best); ++j) route[n++] = snapshots[j];
+        for (int j = 0; j < live_size; ++j) route[n++] = snapshots[j + keep_best];
+        double until = HARD_DEADLINE_SEC - .012;
+        for (int j = 0; j < 3 && timer.elapsed() < until; ++j) {
+            State t;
+            double price = j ? (j == 1 ? 1.12 : 1.55) * inv_B : inv_B;
+            if (mix_archive(best_feas, route, n, t, price, until)) update_global_best(t);
+            if (t.cost <= B) break;
+        }
+    }
+
+
     HOT_NOINL void run_sa(State& st, double end_sec, double t_start, double t_end, bool allow_oscillation) {
         if (N <= 1) return;
 
@@ -3719,7 +3866,11 @@ struct Solver {
                 tot_evals = 0;
                 feas_evals = 0;
             }
-            if ((++iter & 255) == 0) {
+            // Sample every 384 proposals without changing the clock,
+            // cooling, heat or feedback cadence.
+            if ((++iter & 127) == 0 && recording && span > 1. && iter % 384 == 0)
+                capture_route(st, false);
+            if ((iter & 255) == 0) {
                 double now = timer.elapsed();
                 if (now >= end_sec || now >= HARD_DEADLINE_SEC) break;
                 double prog = (now - t0) / span;
@@ -3728,6 +3879,7 @@ struct Solver {
                     // Decrease the target acceptance rate geometrically.
                     target = 0.11 * std::pow(0.05, prog);
                     temp *= multiplier;
+                    if (prog >= .18) recording = true;
                     relay_temp = temp;
                     heat_unit = (prog > 0.1 && prog < 0.96) ? temp * (0.4) / 24. : 0.;
                     if ((iter & 1023) == 0) {
@@ -4114,14 +4266,20 @@ struct Solver {
                         }
                         uint64_t bit = 1ull << (idx + 32 * int(use_out));
                         if (tried & bit) {
-                            continue;
+                            if (!depth || best_key > -.00020) continue;
+                            // A repeated draw can instead inspect the first
+                            // as-yet untested rank on this side of the seam.
+                            uint32_t mask = uint32_t(~(tried >> (32 * int(use_out)))) & ((1U << csz2) - 1);
+                            if (!mask) continue;
+                            idx = __builtin_ctz(mask);
+                            bit = 1ULL << (idx + 32 * int(use_out));
                         }
                         tried |= bit;
                         int cu = use_out ? c : st.pos[cand_in[w_right][idx]];
                         int pv = use_out ? st.pos[cand_out[u_left][idx]] : (c + 1);
                         if (pv == cu + 1) continue;
-                        __builtin_prefetch(&edge_data[(st.pi[cu] << 9) | st.pi[pv]], 0, 1);
-                        __builtin_prefetch(&edge_data[(st.pi[pv - 1] << 9) | st.pi[cu + 1]], 0, 1);
+                        __builtin_prefetch(&edge(st.pi[cu], st.pi[pv]), 0, 1);
+                        __builtin_prefetch(&edge(st.pi[pv - 1], st.pi[cu + 1]), 0, 1);
                         // A forward join requires either v immediately after u
                         // or u immediately before v. Both are impossible here.
                         if (pv > cu && l[st.pi[pv]] > cu + 1 && r[st.pi[cu]] < pv - 1) continue;
@@ -4138,14 +4296,14 @@ struct Solver {
                                     if (b > N || b > r[st.pi[a]] || a < l[st.pi[b]]) right = lim + 1;
                                     else {
                                         int y = st.pi[b], x = st.pi[a];
-                                        for (int e = red_in_beg[y]; e < red_in_beg[y + 1]; ++e) {
+                                        for (int e = scan_in_beg[y]; e < scan_in_beg[y + 1]; ++e) {
                                             int z = st.pos[red_in_csr[e]];
-                                            if (z >= lo && z < hi) {
+                                            if (unsigned(z - lo) < unsigned(hi - lo)) {
                                                 right = lim + 1;
                                                 break;
                                             }
                                         }
-                                        for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
+                                        for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
                                             int z = st.pos[red_out_csr[e]];
                                             if (z < hi) right = std::max(right, z - lo + 1);
                                         }
@@ -4157,14 +4315,14 @@ struct Solver {
                                     if (a < 1 || b > r[st.pi[a]] || a < l[st.pi[b]]) left = lim + 1;
                                     else {
                                         int y = st.pi[b], x = st.pi[a];
-                                        for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
+                                        for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
                                             int z = st.pos[red_out_csr[e]];
-                                            if (z >= lo && z < hi) {
+                                            if (unsigned(z - lo) < unsigned(hi - lo)) {
                                                 left = lim + 1;
                                                 break;
                                             }
                                         }
-                                        for (int e = red_in_beg[y]; e < red_in_beg[y + 1]; ++e) {
+                                        for (int e = scan_in_beg[y]; e < scan_in_beg[y + 1]; ++e) {
                                             int z = st.pos[red_in_csr[e]];
                                             if (z >= lo) left = std::max(left, hi - z);
                                         }
@@ -4197,9 +4355,9 @@ struct Solver {
                                 int x = st.pi[b];
                                 if (l[x] > b - gap) break;
                                 bool blocked = false;
-                                for (int e = red_in_beg[x]; e < red_in_beg[x + 1]; ++e) {
+                                for (int e = scan_in_beg[x]; e < scan_in_beg[x + 1]; ++e) {
                                     int p = st.pos[red_in_csr[e]];
-                                    if (p > cu && p < pv) {
+                                    if (unsigned(p - cu - 1) < unsigned(gap)) {
                                         blocked = true;
                                         break;
                                     }
@@ -4211,9 +4369,9 @@ struct Solver {
                                 int x = st.pi[a];
                                 if (r[x] < a + gap) break;
                                 bool blocked = false;
-                                for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
+                                for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
                                     int p = st.pos[red_out_csr[e]];
-                                    if (p > cu && p < pv) {
+                                    if (unsigned(p - cu - 1) < unsigned(gap)) {
                                         blocked = true;
                                         break;
                                     }
@@ -4229,10 +4387,11 @@ struct Solver {
                             int hi = std::min(cu - 1, pv + cu - 1 - l[st.pi[cu]]);
                             hi = st.tight_R.next_one(pv, hi) - 1;
                             if (lo > hi || st.tight_L.next_one(hi + 1, cu) <= cu) continue;
-                            int slack[MAXN];
+                            // Each suffix minimum is between 0 and N.
+                            int16_t slack[MAXN];
                             slack[cu + 1] = N;
                             for (int p = cu; p > lo; --p) {
-                                slack[p] = std::min(slack[p + 1], p - l[st.pi[p]]);
+                                slack[p] = static_cast<int16_t>(std::min<int>(slack[p + 1], p - l[st.pi[p]]));
                                 if (slack[p] <= lo - pv) {
                                     lo = p;
                                     break;
@@ -4241,7 +4400,7 @@ struct Solver {
                             for (int b = pv; b <= hi && lo <= hi; ++b) {
                                 int x = st.pi[b];
                                 lo = std::max(lo, b + cu - r[x]);
-                                for (int e = red_out_beg[x]; e < red_out_beg[x + 1]; ++e) {
+                                for (int e = scan_out_beg[x]; e < scan_out_beg[x + 1]; ++e) {
                                     int p = st.pos[red_out_csr[e]];
                                     if (p <= cu) lo = std::max(lo, p);
                                 }
@@ -4256,7 +4415,7 @@ struct Solver {
                         for (int b = c + 1; b <= std::min(N, c + cap) && lo <= c; ++b) {
                             int v = st.pi[b];
                             lo = std::max(lo, c + 1 + l[v] - b);
-                            for (int j = red_in_beg[v]; j < red_in_beg[v + 1]; ++j) {
+                            for (int j = scan_in_beg[v]; j < scan_in_beg[v + 1]; ++j) {
                                 int p = st.pos[red_in_csr[j]];
                                 if (p <= c) lo = std::max(lo, p + 1);
                             }
@@ -4408,7 +4567,7 @@ struct Solver {
                 for (int b = c + 1; b <= std::min(N, c + cap) && lo <= c; ++b) {
                     int v = st.pi[b];
                     lo = std::max(lo, c + 1 + l[v] - b);
-                    for (int j = red_in_beg[v]; j < red_in_beg[v + 1]; ++j) {
+                    for (int j = scan_in_beg[v]; j < scan_in_beg[v + 1]; ++j) {
                         int p = st.pos[red_in_csr[j]];
                         if (p <= c) lo = std::max(lo, p + 1);
                     }
@@ -4677,6 +4836,176 @@ struct Solver {
         }
     }
 
+    // Exact Held-Karp over the currently open windows. A bit is reused only
+    // after its agent's deadline. A Hall block therefore forgets its interior
+    // at its right seam, retaining just the best path for each possible last
+    // agent. This works also when arbitrary chains connect neighboring blocks.
+    NOINL bool solve_pockets() {
+        // Pass zero counts reachable sets and tails without computing any
+        // objective values. This detects all capacity failures before we
+        // allocate a full trace. A slow probe only gives up the exact solver.
+        const double probe_end = timer.elapsed() + .215;
+        int occupancy[MAXN]{};
+        for (int u = 1; u <= N; ++u) {
+            ++occupancy[l[u]];
+            --occupancy[r[u] + 1];
+        }
+        for (int i = 1; i <= N; ++i)
+            if ((occupancy[i] += occupancy[i - 1]) > 64) return false;
+        // With T = Q + target, maximize the exact tangent numerator
+        // B*(500000*G - T*E) - 500000*T*(C - C0) over the relaxation.
+        // The trace packs a 9-bit vertex and a 23-bit predecessor index.
+        using Wide = __int128_t;
+        struct Prefix {
+            uint64_t mask;
+            int produced, head;
+        };
+        struct Tail {
+            Wide value;
+            int previous, last;
+        };
+        constexpr int slots = 1 << 18;
+        constexpr int max_sets = 110000, max_layer = 940000, max_trace = 8350000;
+        std::vector<Prefix> src, dst;
+        std::vector<Tail> tails, next;
+        std::vector<int> lookup(slots);
+        std::vector<uint32_t> trace;
+        src.reserve(max_sets);
+        dst.reserve(max_sets);
+        int64_t target = 65000LL * (N - 1);
+
+        std::vector<Wide> scaled((N + 1) * (N + 1));
+        int64_t low = 0, high_gain = 100000LL * (N - 1);
+        int count_trace = 1, widest = 1;
+        for (int pass = 0; pass <= 9; ++pass) {
+            int64_t den = Q_milli_sum + target;
+            if (!den || timer.elapsed() > 1.95) return false;
+            if (pass == 1) {
+                tails.reserve(widest);
+                next.reserve(widest);
+                trace.reserve(count_trace);
+            }
+            if (pass) {
+                for (int u = 1; u <= N; ++u)
+                    for (int v = 1; v <= N; ++v)
+                        scaled[u * (N + 1) + v] = Wide(B) * (500000LL * getS(v, u) - den * getR(v, u));
+            }
+            src.clear();
+            tails.clear();
+            trace.clear();
+            src.push_back({0, 0, 0});
+            tails.push_back({0, -1, 0});
+            trace.push_back(0);
+            int who[64]{};
+            uint64_t taken = 0;
+            for (int pos = 1; pos <= N; ++pos) {
+                if (timer.elapsed() > (pass ? 2.25 : probe_end)) return false;
+                int count_layer = 0;
+                uint64_t fresh = 0, due = 0, need[64]{};
+                for (int u = 1; u <= N; ++u) {
+                    if (l[u] != pos) continue;
+                    if (!~taken) return false;
+                    int b = __builtin_ctzll(~taken);
+                    who[b] = u;
+                    fresh |= 1ULL << b;
+                    taken |= 1ULL << b;
+                }
+                for (uint64_t m = taken; m; m &= m - 1) {
+                    int b = __builtin_ctzll(m), u = who[b];
+                    if (r[u] == pos) due |= 1ULL << b;
+                    for (uint64_t h = taken; h; h &= h - 1) {
+                        int z = __builtin_ctzll(h);
+                        if (anc[u].test(who[z])) need[b] |= 1ULL << z;
+                    }
+                }
+                taken &= ~due;
+                dst.clear();
+                next.clear();
+                int epoch = (pass * MAXN + pos) * slots;
+                int offset = int(trace.size() - tails.size());
+                for (const auto& group : src) {
+                    uint64_t mask = group.mask | fresh;
+                    uint64_t must = mask & due;
+                    if (must & (must - 1)) continue;
+                    for (uint64_t m = must ? must : mask; m; m &= m - 1) {
+                        int b = __builtin_ctzll(m);
+                        if (mask & need[b]) continue;
+                        int u = who[b];
+                        uint64_t rem = mask ^ (1ULL << b);
+                        int h = int((rem * 11400714819323198485ULL) >> 46);
+                        while (lookup[h] >= epoch && dst[lookup[h] - epoch].mask != rem) h = (h + 1) & (slots - 1);
+                        if (lookup[h] < epoch) {
+                            if (int(dst.size()) >= max_sets) return false;
+                            lookup[h] = epoch + int(dst.size());
+                            dst.push_back({rem, group.produced + O32[u], -1});
+                        }
+                        if (!pass) {
+                            if (++count_layer > max_layer || ++count_trace > max_trace) return false;
+                            if (!(count_trace & 65535) && timer.elapsed() > probe_end) return false;
+                            continue;
+                        }
+                        // The predecessor SET for (rem,u) is unique. Only its
+                        // final agent varies. The token increment is common.
+                        Wide high = 0;
+                        int from = -1;
+                        for (int k = group.head; k >= 0; k = tails[k].previous) {
+                            int v = tails[k].last;
+                            Wide z = tails[k].value + scaled[u * (N + 1) + v];
+                            if (from < 0 || z > high) {
+                                high = z;
+                                from = k;
+                            }
+                        }
+                        if (int(next.size()) >= max_layer || int(trace.size()) >= max_trace) return false;
+                        high -= Wide(den) * 500000 * group.produced * pin[u];
+                        Prefix& add = dst[lookup[h] - epoch];
+                        next.push_back({high, add.head, u});
+                        add.head = int(next.size()) - 1;
+                        trace.push_back((uint32_t(offset + from) << 9) | uint32_t(u));
+                    }
+                }
+                if (dst.empty()) return false;
+                src.swap(dst);
+                if (pass) tails.swap(next);
+                else widest = std::max(widest, count_layer);
+            }
+            if (!pass) continue;
+            int win = 0;
+            for (int k = 1; k < int(tails.size()); ++k)
+                if (tails[k].value > tails[win].value) win = k;
+            State result;
+            int t = int(trace.size() - tails.size()) + win;
+            for (int pos = N; pos; --pos) {
+                result.pi[pos] = int16_t(trace[t] & 511);
+                t = int(trace[t] >> 9);
+            }
+            eval_full(result);
+            if (!result.valid) return false;
+            update_global_best(result);
+            // Concavity makes the linearized optimum a certificate only
+            // if its gain equals the tangent point and it meets the budget.
+            if (result.G_m == target) {
+                // The assignment proved above can be closer to the incumbent
+                // than the floating-point record tolerance. Return it directly.
+                best_feas = result;
+                return true;
+            }
+            // The gain of a maximizing path cannot increase as the
+            // tangent denominator grows. Bracket a fixed point to avoid
+            // cycling between two different supporting lines.
+            if (result.G_m > target) {
+                low = target + 1;
+                high_gain = std::min(high_gain, result.G_m);
+            } else {
+                high_gain = target - 1;
+                low = std::max(low, result.G_m);
+            }
+            if (low > high_gain) break;
+            target = result.G_m < low || result.G_m > high_gain ? (low + high_gain) / 2 : result.G_m;
+        }
+        return false;
+    }
+
     NOINL void solve() {
         init_tables();
         read_input();
@@ -4698,6 +5027,11 @@ struct Solver {
                 std::printf("%d", fixed_st.pi[k]);
             }
             std::putchar('\n');
+            return;
+        }
+
+        if (avg_adj_deg <= 54.0 && timer.elapsed() < 1.95 && solve_pockets()) {
+            for (int i = 1; i <= N; ++i) std::printf("%d%c", best_feas.pi[i], i == N ? '\n' : ' ');
             return;
         }
 
@@ -4836,8 +5170,10 @@ struct Solver {
                 if (work.valid) archive_elite(work);
             }
 
+            recording = false;
             // Stage 3. Polish feasible orders with local search, DP and perturbations.
             if (best_feas.valid && timer.elapsed() < HARD_DEADLINE_SEC) {
+                finish_mix();
                 State fin0 = best_feas;
                 run_endgame_pass(fin0, 0, true);
                 if (best_feas.valid && timer.elapsed() + 0.045 < HARD_DEADLINE_SEC)
